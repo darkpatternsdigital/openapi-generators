@@ -67,5 +67,33 @@ public class OpenApiValidationShould
 	}
 
 	private static void FormHandler([OpenApiParameter("nickname", EmptyIsMissing = true), MinLength(2)] string? nickname) => GC.KeepAlive(nickname);
+
+	[Fact]
+	public void Validate_enums_by_their_schema_values()
+	{
+		var parameter = typeof(OpenApiValidationShould).GetMethod(nameof(EnumHandler), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.GetParameters()[0];
+		var options = new ValidationOptions();
+		options.Resolvers.Insert(0, new OpenApiValidatableInfoResolver());
+		var context = new ValidateContext { ValidationOptions = options, ServiceProvider = new ServiceCollection().BuildServiceProvider() };
+		Assert.True(options.TryGetValidatableParameterInfo(parameter, out var parameterInfo));
+
+		parameterInfo.Validate(Color.DarkRed, context);
+
+		Assert.Null(context.ValidationErrors);
+	}
+
+	private static void EnumHandler([OpenApiParameter("color"), RegularExpression("^[a-z-]+$"), MaxLength(8)] Color color) => GC.KeepAlive(color);
+
+	// A generated enum: its TypeConverter reads and writes its schema values
+	[System.ComponentModel.TypeConverter(typeof(ColorConverter))]
+	private enum Color { DarkRed }
+
+	private sealed class ColorConverter : System.ComponentModel.TypeConverter
+	{
+		public override bool CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, Type? destinationType) => destinationType == typeof(string);
+
+		public override object? ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, Type destinationType) =>
+			value is Color.DarkRed ? "dark-red" : base.ConvertTo(context, culture, value, destinationType);
+	}
 }
 #endif

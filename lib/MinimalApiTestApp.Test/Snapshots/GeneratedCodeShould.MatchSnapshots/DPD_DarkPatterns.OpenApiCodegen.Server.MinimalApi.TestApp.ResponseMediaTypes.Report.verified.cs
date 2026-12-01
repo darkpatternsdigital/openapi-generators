@@ -15,4 +15,16 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTyp
     public partial record Report(
         [property: global::System.Text.Json.Serialization.JsonPropertyName("name")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] string Name
     );
+#if NET11_0_OR_GREATER
+
+    // Validation for the Minimal API output, with AddOpenApiValidation
+    partial record Report : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<Report> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<Report>[]
+        {
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

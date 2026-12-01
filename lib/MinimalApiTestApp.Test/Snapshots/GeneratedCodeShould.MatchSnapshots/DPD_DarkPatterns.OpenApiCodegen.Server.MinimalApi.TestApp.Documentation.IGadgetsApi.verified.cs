@@ -131,7 +131,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
             return group;
         }
 
-        // Names the query, header or cookie value that RequestValue reads
         [global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
         private sealed class RequestValueAttribute : global::System.Attribute
         {
@@ -146,9 +145,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
             public bool Required { get; set; }
         }
 
-        // Reads cookies (Minimal API has no [FromCookie]) and optional query and header values (Minimal API rejects empty
-        // ones), and converts them as MVC's model binding does. An optional value that is missing or empty has no value. A
-        // missing required value or one that can't be converted binds null, which Minimal API rejects with 400 Bad Request.
         private sealed class RequestValue<T>
         {
             private RequestValue(bool hasValue, T value)

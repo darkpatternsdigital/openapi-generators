@@ -17,7 +17,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
         /// <param name="postOptionalBody"></param>
         // Generated from operation: ../../schemas/oas-server-request-bodies.yml#/paths/~1optional/post
         global::System.Threading.Tasks.Task<PostOptionalResult> PostOptional(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note> postOptionalBody);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note>? postOptionalBody);
 
         public readonly struct PostOptionalResult : global::Microsoft.AspNetCore.Http.IResult
         {

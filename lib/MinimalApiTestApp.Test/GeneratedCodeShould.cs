@@ -39,6 +39,25 @@ public partial class GeneratedCodeShould
 		text.Clear().Append(result);
 	}
 
+	// An omitted value is null, so implementations see the difference from a value sent as null
+	[Fact]
+	public void Declare_optional_values_as_nullable()
+	{
+		var nullability = new System.Reflection.NullabilityInfoContext();
+		var optionalParameters = (
+			from type in typeof(Program).Assembly.GetTypes()
+			where type.IsInterface && type.Namespace?.StartsWith("DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp", StringComparison.Ordinal) == true
+			from method in type.GetMethods()
+			from parameter in method.GetParameters()
+			where parameter.ParameterType.IsGenericType && parameter.ParameterType.GetGenericTypeDefinition() == typeof(Json.Extensions.IOptional<>)
+			select parameter
+		).ToArray();
+
+		Assert.NotEmpty(optionalParameters);
+		Assert.All(optionalParameters, parameter =>
+			Assert.True(nullability.Create(parameter).ReadState == System.Reflection.NullabilityState.Nullable, $"{parameter.Member.DeclaringType}.{parameter.Member.Name}({parameter.Name})"));
+	}
+
 	[GeneratedRegex(@" v\d+(\.\d+){3}\)")]
 	private static partial Regex GeneratorVersion();
 

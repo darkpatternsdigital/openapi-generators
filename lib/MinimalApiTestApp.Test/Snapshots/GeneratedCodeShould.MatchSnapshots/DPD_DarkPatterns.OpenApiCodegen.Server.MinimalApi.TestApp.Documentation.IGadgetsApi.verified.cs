@@ -24,8 +24,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
         /// <param name="legacyFilter">Use color instead</param>
         // Generated from operation: ../../schemas/oas-server-documentation.yml#/paths/~1gadgets/get
         global::System.Threading.Tasks.Task<ListGadgetsResult> ListGadgets(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> color, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> legacyFilter);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? color, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? legacyFilter);
 
         public readonly struct ListGadgetsResult : global::Microsoft.AspNetCore.Http.IResult
         {

@@ -23,7 +23,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Form
         // Generated from operation: ../../schemas/form.yaml#/paths/~1basic/post
         global::System.Threading.Tasks.Task<PostBasicFormResult> PostBasicForm(
             string name, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> tag, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? tag, 
             bool hasIdTag);
 
         public readonly struct PostBasicFormResult : global::Microsoft.AspNetCore.Http.IResult

@@ -19,7 +19,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.CookieParameters
         // Generated from operation: ../../schemas/oas-server-cookie-parameters.yml#/paths/~1session/get
         global::System.Threading.Tasks.Task<GetSessionResult> GetSession(
             string sessionId, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> theme);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? theme);
 
         public readonly struct GetSessionResult : global::Microsoft.AspNetCore.Http.IResult
         {

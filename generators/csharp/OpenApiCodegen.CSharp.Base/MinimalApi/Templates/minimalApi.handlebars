@@ -28,8 +28,8 @@ namespace {{PackageName}}
         /// "}}</param>{{/each}}
         // Generated from operation: {{{Operation.SourceReference}}}
         global::System.Threading.Tasks.Task<{{Operation.Name}}Result> {{RequestBody.Name}}({{#each RequestBody.AllParams}}
-            {{#if IsOptionalParameter}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<{{{NonNullableDataType}}}>{{else}}{{#unless Optional}}{{{DataType}}}{{else
-            }}global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<{{{DataType}}}>{{/unless}}{{/if}} {{ParamName}}{{#unless @last}}, {{/unless}}{{/each}});
+            {{#if IsOptionalParameter}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<{{{NonNullableDataType}}}>?{{else}}{{#unless Optional}}{{{DataType}}}{{else
+            }}global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<{{{DataType}}}>?{{/unless}}{{/if}} {{ParamName}}{{#unless @last}}, {{/unless}}{{/each}});
         {{/each}}
 
         public readonly struct {{Name}}Result : global::Microsoft.AspNetCore.Http.IResult

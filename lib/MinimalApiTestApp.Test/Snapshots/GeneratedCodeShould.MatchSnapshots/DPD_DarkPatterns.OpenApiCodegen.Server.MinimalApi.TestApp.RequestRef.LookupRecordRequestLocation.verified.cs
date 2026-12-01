@@ -18,7 +18,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef
     );
 #if NET11_0_OR_GREATER
 
-    // Validation for the Minimal API output, with AddOpenApiValidation
     partial record LookupRecordRequestLocation : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
     {
         private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<LookupRecordRequestLocation> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<LookupRecordRequestLocation>[]

@@ -17,7 +17,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
     );
 #if NET11_0_OR_GREATER
 
-    // Validation for the Minimal API output, with AddOpenApiValidation
     partial record Note : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
     {
         private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<Note> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<Note>[]

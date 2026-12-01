@@ -65,6 +65,10 @@ Lib-level shared assemblies (Json.*, OpenApi.*) are versioned together; bump `Sh
 
 Consumers reference `OpenApiCodegen.Json.Extensions` themselves; the C# package doesn't depend on it. The same goes for `lib/OpenApiCodegen.AspNetCore.Extensions` (ASP.NET Core runtime support, such as OpenAPI security requirements), which the Minimal API output uses; a missing reference is warning `DPDAPI006`. When C# templates start using a newer `Json.Extensions` API, raise `MinimumJsonExtensionsVersion` in `OpenApiCSharpGenerator.cs`, so older references get warning `DPDAPI002` instead of a compile error.
 
+## Templates
+
+Generated code carries only what its readers use: `///` docs on public members and the `// Generated from …` source references. Explain template choices in Handlebars comments (`{{! … }}`), which stay out of the output. A comment in emitted code repeats in every generated file, and in every snapshot.
+
 ## Testing conventions
 
 - `schemas/` holds the shared OpenAPI fixtures used by every test suite. Adding a feature usually means adding a schema here and wiring it into the relevant consumers.

@@ -18,8 +18,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
         /// <param name="choice"></param>
         // Generated from operation: ../../schemas/form-and-cookie-types.yaml#/paths/~1cookie-types/get
         global::System.Threading.Tasks.Task<GetCookieTypesResult> GetCookieTypes(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int> count, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice> choice);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? count, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>? choice);
 
         public readonly struct GetCookieTypesResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -54,8 +54,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
                 }
             }
 
-            // The helper classes start with __ so they can't share a name with the result type, such as an operation named header
-            // Writes a response body: streams as they are, strings as text unless the media type is JSON, and anything else as JSON
             private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
@@ -76,7 +74,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {
@@ -126,7 +125,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             return group;
         }
 
-        // Names the query, header or cookie value that RequestValue reads
         [global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
         private sealed class RequestValueAttribute : global::System.Attribute
         {
@@ -141,9 +139,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             public bool Required { get; set; }
         }
 
-        // Reads cookies (Minimal API has no [FromCookie]) and optional query and header values (Minimal API rejects empty
-        // ones), and converts them as MVC's model binding does. An optional value that is missing or empty has no value. A
-        // missing required value or one that can't be converted binds null, which Minimal API rejects with 400 Bad Request.
         private sealed class RequestValue<T> : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue
         {
             private RequestValue(bool hasValue, T value)

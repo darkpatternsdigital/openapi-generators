@@ -20,10 +20,10 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
         /// <param name="exclusive"></param>
         // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1numbers/get
         global::System.Threading.Tasks.Task<GetNumbersResult> GetNumbers(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int> multipleOfFive, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int> atLeastOne, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int> atMostTen, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int> exclusive);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? multipleOfFive, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? atLeastOne, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? atMostTen, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? exclusive);
 
         public readonly struct GetNumbersResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -58,8 +58,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 }
             }
 
-            // The helper classes start with __ so they can't share a name with the result type, such as an operation named header
-            // Writes a response body: streams as they are, strings as text unless the media type is JSON, and anything else as JSON
             private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
@@ -80,7 +78,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {
@@ -132,7 +131,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
             return group;
         }
 
-        // Names the query, header or cookie value that RequestValue reads
         [global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
         private sealed class RequestValueAttribute : global::System.Attribute
         {
@@ -147,9 +145,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
             public bool Required { get; set; }
         }
 
-        // Reads cookies (Minimal API has no [FromCookie]) and optional query and header values (Minimal API rejects empty
-        // ones), and converts them as MVC's model binding does. An optional value that is missing or empty has no value. A
-        // missing required value or one that can't be converted binds null, which Minimal API rejects with 400 Bad Request.
         private sealed class RequestValue<T> : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue
         {
             private RequestValue(bool hasValue, T value)

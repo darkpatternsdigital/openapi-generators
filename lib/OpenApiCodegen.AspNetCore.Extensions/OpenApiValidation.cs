@@ -148,6 +148,9 @@ namespace DarkPatterns.OpenApiCodegen.AspNetCore.Extensions
 		{
 			if (attributes.Length == 0)
 				return;
+			// String keywords on an enum apply to its schema value, which a generated enum's TypeConverter writes
+			if (value is Enum)
+				value = System.ComponentModel.TypeDescriptor.GetConverter(value).ConvertToInvariantString(value);
 			var validationContext = new ValidationContext(container, context.ServiceProvider, null) { DisplayName = name, MemberName = name };
 			foreach (var attribute in attributes)
 			{

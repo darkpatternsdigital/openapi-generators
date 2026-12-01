@@ -22,9 +22,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
         // Generated from operation: ../../schemas/form-and-cookie-types.yaml#/paths/~1form-types/post
         global::System.Threading.Tasks.Task<PostFormTypesResult> PostFormTypes(
             global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice choice, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice> optionalChoice, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>? optionalChoice, 
             byte[] data, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<byte[]> optionalData, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<byte[]>? optionalData, 
             string? note);
 
         public readonly struct PostFormTypesResult : global::Microsoft.AspNetCore.Http.IResult
@@ -60,8 +60,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
                 }
             }
 
-            // The helper classes start with __ so they can't share a name with the result type, such as an operation named header
-            // Writes a response body: streams as they are, strings as text unless the media type is JSON, and anything else as JSON
             private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
@@ -82,7 +80,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {
@@ -136,7 +135,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             return group;
         }
 
-        // Minimal API binds types with a TryParse method, and rejects values it can't parse with 400 Bad Request
         private sealed class Base64Value : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue
         {
             private Base64Value(byte[] bytes) => Bytes = bytes;
@@ -160,7 +158,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             }
         }
 
-        // Generated enums read their schema values through their TypeConverter, which Minimal API doesn't use
         private sealed class EnumValue<T> : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue
             where T : struct
         {

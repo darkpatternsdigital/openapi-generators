@@ -135,7 +135,7 @@ public record OperationResponseContentOption(
 	string? DataType
 );
 
-public record OperationRequestBody(string Name, string? RequestBodyType, IEnumerable<OperationParameter> AllParams)
+public record OperationRequestBody(string Name, string? RequestBodyType, IEnumerable<OperationParameter> AllParams, bool BodyRequired = false)
 {
 	/// <summary>The parameters MVC binds for the action</summary>
 	public IEnumerable<OperationParameter> EntryParams => AllParams.Where(p => !p.IsReadFromRequest);
@@ -143,7 +143,7 @@ public record OperationRequestBody(string Name, string? RequestBodyType, IEnumer
 	public bool RequiresBodyFromRequest => AllParams.Any(p => p.IsReadFromRequest && p.Required);
 	// For Minimal API's Accepts metadata: the type of the body, or object for a form, and whether a request can leave it out
 	public string AcceptsType => AllParams.FirstOrDefault(p => p.IsBodyParam || p.IsReadFromRequest)?.DataType.TrimEnd('?') ?? "object";
-	public bool BodyOptional => !AllParams.Any(p => (p.IsBodyParam || p.IsReadFromRequest || p.IsFormParam) && p.Required);
+	public bool BodyOptional => !BodyRequired && !AllParams.Any(p => (p.IsBodyParam || p.IsReadFromRequest || p.IsFormParam) && p.Required);
 }
 
 public record OperationSecurityRequirement(

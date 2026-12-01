@@ -89,7 +89,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
     }
 #if NET11_0_OR_GREATER
 
-    // Validation for the Minimal API output, with AddOpenApiValidation: the models of the case that is set
     partial record IdOrName : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
     {
         private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<IdOrName> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<IdOrName>[]

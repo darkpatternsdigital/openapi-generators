@@ -138,7 +138,7 @@ public class CSharpGenerator : IOpenApiCodeGenerator
 			new DiagnosticOnlySourceProvider([.. AspNetCoreExtensionsDiagnostics(docs.Select(e => e.document), additionalTextInfos)]),
 			new DiagnosticOnlySourceProvider([.. MinimalApiValidationDiagnostics(docs.Select(e => e.document), additionalTextInfos)]),
 			new DiagnosticOnlySourceProvider([.. JsonUnionsDiagnostics(allSchemasOptions, additionalTextInfos)]),
-			new CSharpSchemaSourceProvider(settings, allSchemasOptions, useJsonUnions: UseJsonUnions(allSchemasOptions, additionalTextInfos), useOpenApiValidation: docs.Any(e => e.document.Types.Contains(typeMinimalApi))),
+			new CSharpSchemaSourceProvider(settings, allSchemasOptions, useJsonUnions: UseJsonUnions(allSchemasOptions, additionalTextInfos), useOpenApiValidation: UseOpenApiValidation(docs.Select(e => e.document), additionalTextInfos)),
 		]);
 
 		var result = sourceProvider.GetSources();
@@ -188,6 +188,12 @@ public class CSharpGenerator : IOpenApiCodeGenerator
 			  where document.Types.Contains(typeMinimalApi)
 			  select new IncludeAspNetCoreExtensionsDiagnostic(new Location(ToInternalUri(document)))
 			: [];
+
+	// Models implement DarkPatterns.OpenApiCodegen.AspNetCore.Extensions interfaces for the Minimal API output's validation, so
+	// without the reference (DPDAPI006) they don't, rather than breaking the build
+	private static bool UseOpenApiValidation(IEnumerable<AdditionalTextInfo> documents, IEnumerable<AdditionalTextInfo> additionalTextInfos) =>
+		documents.Any(document => document.Types.Contains(typeMinimalApi))
+			&& GetCompilationFact(additionalTextInfos, propCompilationAspNetCoreExtensions) != false;
 
 	// On when the framework supports unions (.NET 11+); an options file's jsonUnions sets it either way
 	private static bool UseJsonUnions(CSharpSchemaOptions options, IEnumerable<AdditionalTextInfo> additionalTextInfos) =>

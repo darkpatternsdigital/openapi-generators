@@ -23,7 +23,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Form
         // Generated from operation: ../../schemas/form.yaml#/paths/~1basic/post
         global::System.Threading.Tasks.Task<PostBasicFormResult> PostBasicForm(
             string name, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> tag, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? tag, 
             bool hasIdTag);
 
         public readonly struct PostBasicFormResult : global::Microsoft.AspNetCore.Http.IResult
@@ -59,8 +59,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Form
                 }
             }
 
-            // The helper classes start with __ so they can't share a name with the result type, such as an operation named header
-            // Writes a response body: streams as they are, strings as text unless the media type is JSON, and anything else as JSON
             private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
@@ -81,7 +79,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Form
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {

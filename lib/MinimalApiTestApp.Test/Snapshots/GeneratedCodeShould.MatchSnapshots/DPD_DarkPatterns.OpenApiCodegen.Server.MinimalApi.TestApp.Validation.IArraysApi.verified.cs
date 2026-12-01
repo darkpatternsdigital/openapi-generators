@@ -114,7 +114,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
             
             // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1arrays/post
             var PostArrayEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/validation/arrays", new[] { "POST" }, static async (
-                [global::Microsoft.AspNetCore.Mvc.FromBody] global::System.Collections.Generic.IEnumerable<string> postArrayBody,
+                [global::Microsoft.AspNetCore.Mvc.FromBody, global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("postArrayBody"), global::System.ComponentModel.DataAnnotations.MinLength(1), global::System.ComponentModel.DataAnnotations.MaxLength(3), global::DarkPatterns.OpenApiCodegen.Json.Extensions.UniqueItems] global::System.Collections.Generic.IEnumerable<string> postArrayBody,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IArraysApi __api
             ) => await __api.PostArray(postArrayBody));

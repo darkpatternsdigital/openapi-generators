@@ -2,6 +2,8 @@ Adds ASP.NET Core support leveraged by servers that the DarkPatterns.OpenApiCode
 
 - `OpenApiSecurityRequirement` and `RequireOpenApiSecurity`
     - Requires a request to satisfy any one of an operation's OpenAPI security requirements, with OAuth2 and OpenID Connect scopes. Generated Minimal API endpoints use it when ASP.NET Core's `RequireAuthorization` can't express the requirements.
+- `AddOpenApiValidation` (.NET 11 and later)
+    - Validates generated Minimal API endpoints and models against their schemas with Microsoft.Extensions.Validation, so invalid requests get 400 Bad Request without calling the handler. Call it with the other services: `builder.Services.AddOpenApiValidation();`. Below .NET 11, the Minimal API output doesn't validate requests.
 
 ## Documentation
 

@@ -114,7 +114,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RegexEscape
             
             // Generated from operation: ../../schemas/regex-escape.yaml#/paths/~1/post
             var TestForRegexEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/regex-escape/", new[] { "POST" }, static async (
-                [global::Microsoft.AspNetCore.Mvc.FromBody] string testForRegexBody,
+                [global::Microsoft.AspNetCore.Mvc.FromBody, global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("testForRegexBody"), global::System.ComponentModel.DataAnnotations.RegularExpression(@".*""foo"".*")] string testForRegexBody,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IApi __api
             ) => await __api.TestForRegex(testForRegexBody));

@@ -178,5 +178,20 @@ namespace {{this.PackageName}}
             new global::System.Text.Json.JsonException($"The value matches more than one case of {{ClassName}}: {string.Join(", ", global::System.Linq.Enumerable.Select(matches, t => t.Name))}");
 {{/if}}
     }
+{{#if OpenApiValidation}}
+#if NET11_0_OR_GREATER
+
+    // Validation for the Minimal API output, with AddOpenApiValidation: the models of the case that is set
+    partial record {{ClassName}} : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<{{ClassName}}> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<{{ClassName}}>[]
+        {
+{{#each TypeEntries}}            new("", value => value.{{Identifier}}),
+{{/each}}        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
+{{/if}}
 {{/with}}
 }

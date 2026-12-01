@@ -15,4 +15,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Annotations
         [property: global::System.Text.Json.Serialization.JsonPropertyName("breed")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute][global::System.ComponentModel.DataAnnotations.RegularExpression(@".*^[A-Za-z]+.*")][global::System.ComponentModel.DataAnnotations.MinLength(3)][global::System.ComponentModel.DataAnnotations.MaxLength(10)] string Breed, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("lifeExpectancy")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute][global::System.ComponentModel.DataAnnotations.Range(5, 25)] int LifeExpectancy
     );
+#if NET11_0_OR_GREATER
+
+    // Validation for the Minimal API output, with AddOpenApiValidation
+    partial record Dog : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<Dog> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<Dog>[]
+        {
+            new("breed", value => value.Breed, new global::System.ComponentModel.DataAnnotations.RegularExpressionAttribute(@".*^[A-Za-z]+.*"), new global::System.ComponentModel.DataAnnotations.MinLengthAttribute(3), new global::System.ComponentModel.DataAnnotations.MaxLengthAttribute(10)),
+            new("lifeExpectancy", value => value.LifeExpectancy, new global::System.ComponentModel.DataAnnotations.RangeAttribute(5, 25)),
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

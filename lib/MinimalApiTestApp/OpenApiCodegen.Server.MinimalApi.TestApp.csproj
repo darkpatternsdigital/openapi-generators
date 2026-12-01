@@ -11,6 +11,8 @@
     <!-- Generated code doesn't depend on the target framework, so write it once rather than having both builds write the same files -->
     <EmitCompilerGeneratedFiles Condition=" '$(TargetFramework)' == 'net10.0' ">true</EmitCompilerGeneratedFiles>
     <CompilerGeneratedFilesOutputPath>generated</CompilerGeneratedFilesOutputPath>
+    <!-- The net10.0 build pins that .NET 10 has no validation, which DPDAPI007 warns about -->
+    <NoWarn Condition=" '$(TargetFramework)' == 'net10.0' ">$(NoWarn);DPDAPI007</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

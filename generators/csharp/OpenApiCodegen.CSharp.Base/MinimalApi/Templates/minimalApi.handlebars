@@ -161,6 +161,18 @@ namespace {{PackageName}}
                 }}{{#if IsHeaderParam}}global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "{{RawName}}"){{/if}}{{!
                 }}{{#if IsBodyParam}}global::Microsoft.AspNetCore.Mvc.FromBody{{#unless Required}}(EmptyBodyBehavior = global::Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow){{/unless}}{{/if}}{{!
                 }}{{#if IsFormParam}}global::Microsoft.AspNetCore.Mvc.FromForm(Name = "{{RawName}}"){{/if}}{{/if}}{{!
+                Validated on .NET 11 by AddOpenApiValidation, with the same attributes as the MVC output
+                }}{{#if HasValidation}}, global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("{{ValidationName}}"{{#if IsFormParam}}{{#if Optional}}, EmptyIsMissing = true{{/if}}{{/if}}){{!
+                }}{{#if Pattern}}, global::System.ComponentModel.DataAnnotations.RegularExpression(@".*{{{escapeverbatimstring Pattern}}}.*"){{/if}}{{!
+                }}{{#if HasMinLength}}, global::System.ComponentModel.DataAnnotations.MinLength({{MinLength}}){{/if}}{{!
+                }}{{#if HasMaxLength}}, global::System.ComponentModel.DataAnnotations.MaxLength({{MaxLength}}){{/if}}{{!
+                }}{{#if HasRange}}, global::System.ComponentModel.DataAnnotations.Range({{RangeMinimumText}}, {{RangeMaximumText}}){{/if}}{{!
+                }}{{#if MinimumText}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.Minimum({{MinimumText}}{{#if ExclusiveMinimum}}, Exclusive = true{{/if}}){{/if}}{{!
+                }}{{#if MaximumText}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.Maximum({{MaximumText}}{{#if ExclusiveMaximum}}, Exclusive = true{{/if}}){{/if}}{{!
+                }}{{#if MultipleOfText}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.MultipleOf({{MultipleOfText}}){{/if}}{{!
+                }}{{#if UniqueItems}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.UniqueItems{{/if}}{{!
+                }}{{#if HasMinProperties}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.MinProperties({{MinProperties}}){{/if}}{{!
+                }}{{#if HasMaxProperties}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.MaxProperties({{MaxProperties}}){{/if}}{{/if}}{{!
                 }}] {{#if UsesRequestValue}}RequestValue<{{#if Required}}{{{DataType}}}{{else}}{{{NonNullableDataType}}}{{/if}}>{{else}}{{#if IsBase64}}Base64Value{{#unless Required}}?{{/unless}}{{else}}{{#if EnumType}}EnumValue<{{{EnumType}}}>{{#if DataTypeEnumerable}}[]{{/if}}{{#unless Required}}?{{/unless}}{{else}}{{{DataType}}}{{#if Optional}}{{#unless DataTypeNullable}}?{{/unless}}{{/if}}{{/if}}{{/if}}{{/if}} {{ParamName}},
                 {{/each}}global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] {{@root.InterfaceName}} __api
@@ -195,11 +207,13 @@ namespace {{PackageName}}
         }{{#if HasBase64Params}}
 
         // Minimal API binds types with a TryParse method, and rejects values it can't parse with 400 Bad Request
-        private sealed class Base64Value
+        private sealed class Base64Value : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue
         {
             private Base64Value(byte[] bytes) => Bytes = bytes;
 
             public byte[] Bytes { get; }
+            bool global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue.HasValue => true;
+            object? global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue.Value => Bytes;
 
             public static bool TryParse(string? value, out Base64Value? result)
             {
@@ -217,12 +231,14 @@ namespace {{PackageName}}
         }{{/if}}{{#if HasEnumParams}}
 
         // Generated enums read their schema values through their TypeConverter, which Minimal API doesn't use
-        private sealed class EnumValue<T>
+        private sealed class EnumValue<T> : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue
             where T : struct
         {
             private EnumValue(T value) => Value = value;
 
             public T Value { get; }
+            bool global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue.HasValue => true;
+            object? global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue.Value => Value;
 
             public static bool TryParse(string? value, out EnumValue<T>? result)
             {
@@ -251,7 +267,7 @@ namespace {{PackageName}}
         // Reads cookies (Minimal API has no [FromCookie]) and optional query and header values (Minimal API rejects empty
         // ones), and converts them as MVC's model binding does. An optional value that is missing or empty has no value. A
         // missing required value or one that can't be converted binds null, which Minimal API rejects with 400 Bad Request.
-        private sealed class RequestValue<T>
+        private sealed class RequestValue<T> : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue
         {
             private RequestValue(bool hasValue, T value)
             {
@@ -261,6 +277,7 @@ namespace {{PackageName}}
 
             public bool HasValue { get; }
             public T Value { get; }
+            object? global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue.Value => Value;
 
             public static global::System.Threading.Tasks.ValueTask<RequestValue<T>?> BindAsync(global::Microsoft.AspNetCore.Http.HttpContext context, global::System.Reflection.ParameterInfo parameter)
             {

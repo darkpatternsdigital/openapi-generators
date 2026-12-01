@@ -17,4 +17,16 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
         [property: global::System.Text.Json.Serialization.JsonPropertyName("name")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] string Name, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("password")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] string Password
     );
+#if NET11_0_OR_GREATER
+
+    // Validation for the Minimal API output, with AddOpenApiValidation
+    partial record ReadWrite : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<ReadWrite> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<ReadWrite>[]
+        {
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

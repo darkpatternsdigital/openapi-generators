@@ -17,4 +17,17 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart
         [property: global::System.Text.Json.Serialization.JsonPropertyName("file")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] global::System.IO.Stream File, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("metadata")][property: global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart.Metadata>? Metadata
     );
+#if NET11_0_OR_GREATER
+
+    // Validation for the Minimal API output, with AddOpenApiValidation
+    partial record UploadRequest : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<UploadRequest> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<UploadRequest>[]
+        {
+            new("metadata", value => value.Metadata),
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

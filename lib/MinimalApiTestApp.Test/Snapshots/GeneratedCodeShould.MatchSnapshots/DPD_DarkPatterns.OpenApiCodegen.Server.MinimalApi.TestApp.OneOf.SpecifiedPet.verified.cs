@@ -78,4 +78,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
         private static global::System.Text.Json.JsonException UnknownDiscriminator(string discriminatorValue) =>
             new global::System.Text.Json.JsonException($"Unknown \"petType\" value \"{discriminatorValue}\" for SpecifiedPet");
     }
+#if NET11_0_OR_GREATER
+
+    // Validation for the Minimal API output, with AddOpenApiValidation: the models of the case that is set
+    partial record SpecifiedPet : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<SpecifiedPet> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<SpecifiedPet>[]
+        {
+            new("", value => value.Cat),
+            new("", value => value.Dog),
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

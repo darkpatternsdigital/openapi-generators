@@ -114,7 +114,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationMinMax
             
             // Generated from operation: ../../schemas/validation-min-max.yaml#/paths/~1colors/get
             var GetColorEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/validation-min-max/colors", new[] { "GET" }, static async (
-                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "id")] long id,
+                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "id"), global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("id"), global::System.ComponentModel.DataAnnotations.Range(1, 10000)] long id,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IColorsApi __api
             ) => await __api.GetColor(id));

@@ -87,4 +87,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
         private static global::System.Text.Json.JsonException SeveralMatches(global::System.Collections.Generic.IEnumerable<global::System.Type> matches) =>
             new global::System.Text.Json.JsonException($"The value matches more than one case of IdOrName: {string.Join(", ", global::System.Linq.Enumerable.Select(matches, t => t.Name))}");
     }
+#if NET11_0_OR_GREATER
+
+    // Validation for the Minimal API output, with AddOpenApiValidation: the models of the case that is set
+    partial record IdOrName : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<IdOrName> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<IdOrName>[]
+        {
+            new("", value => value._0),
+            new("", value => value._1),
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

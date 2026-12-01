@@ -35,6 +35,7 @@ public class CSharpGenerator : IOpenApiCodeGenerator
 	const string propCompilationFrameworkUnionTypes = "compilation.frameworkUnionTypes";
 	const string propCompilationUnionTypes = "compilation.unionTypes";
 	const string propCompilationAspNetCoreExtensions = "compilation.aspNetCoreExtensions";
+	const string propCompilationValidationApi = "compilation.validationApi";
 
 	const string typeMvcServer = "MvcServer";
 	const string typeMinimalApi = "MinimalApi";
@@ -135,8 +136,9 @@ public class CSharpGenerator : IOpenApiCodeGenerator
 			.. modelsDiagnostics,
 			new DiagnosticOnlySourceProvider(metadataDiagnostics),
 			new DiagnosticOnlySourceProvider([.. AspNetCoreExtensionsDiagnostics(docs.Select(e => e.document), additionalTextInfos)]),
+			new DiagnosticOnlySourceProvider([.. MinimalApiValidationDiagnostics(docs.Select(e => e.document), additionalTextInfos)]),
 			new DiagnosticOnlySourceProvider([.. JsonUnionsDiagnostics(allSchemasOptions, additionalTextInfos)]),
-			new CSharpSchemaSourceProvider(settings, allSchemasOptions, useJsonUnions: UseJsonUnions(allSchemasOptions, additionalTextInfos)),
+			new CSharpSchemaSourceProvider(settings, allSchemasOptions, useJsonUnions: UseJsonUnions(allSchemasOptions, additionalTextInfos), useOpenApiValidation: docs.Any(e => e.document.Types.Contains(typeMinimalApi))),
 		]);
 
 		var result = sourceProvider.GetSources();
@@ -170,6 +172,14 @@ public class CSharpGenerator : IOpenApiCodeGenerator
 
 		return result;
 	}
+
+	// The Minimal API output validates requests with the Microsoft.Extensions.Validation APIs of .NET 11; reported at each Minimal API document below it
+	private static IEnumerable<DiagnosticBase> MinimalApiValidationDiagnostics(IEnumerable<AdditionalTextInfo> documents, IEnumerable<AdditionalTextInfo> additionalTextInfos) =>
+		GetCompilationFact(additionalTextInfos, propCompilationValidationApi) == false
+			? from document in documents
+			  where document.Types.Contains(typeMinimalApi)
+			  select new MinimalApiValidationRequiresNet11Diagnostic(new Location(ToInternalUri(document)))
+			: [];
 
 	// The Minimal API output uses DarkPatterns.OpenApiCodegen.AspNetCore.Extensions; reported at each Minimal API document
 	private static IEnumerable<DiagnosticBase> AspNetCoreExtensionsDiagnostics(IEnumerable<AdditionalTextInfo> documents, IEnumerable<AdditionalTextInfo> additionalTextInfos) =>

@@ -16,4 +16,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum
         [property: global::System.Text.Json.Serialization.JsonPropertyName("player1")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.Option Player1, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("player2")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.Option Player2
     );
+#if NET11_0_OR_GREATER
+
+    // Validation for the Minimal API output, with AddOpenApiValidation
+    partial record PlayRockPaperScissorsRequest : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<PlayRockPaperScissorsRequest> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<PlayRockPaperScissorsRequest>[]
+        {
+            new("player1", value => value.Player1),
+            new("player2", value => value.Player2),
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

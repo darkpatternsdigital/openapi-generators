@@ -16,4 +16,17 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef
         [property: global::System.Text.Json.Serialization.JsonPropertyName("formattedAddress")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] string FormattedAddress, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("location")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordRequestLocation Location
     );
+#if NET11_0_OR_GREATER
+
+    // Validation for the Minimal API output, with AddOpenApiValidation
+    partial record LookupRecordRequest : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<LookupRecordRequest> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<LookupRecordRequest>[]
+        {
+            new("location", value => value.Location),
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

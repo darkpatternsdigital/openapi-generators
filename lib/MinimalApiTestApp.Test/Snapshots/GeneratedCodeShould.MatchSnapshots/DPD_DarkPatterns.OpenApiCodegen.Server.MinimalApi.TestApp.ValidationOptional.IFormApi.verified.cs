@@ -120,9 +120,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOption
             
             // Generated from operation: ../../schemas/validation-optional.yaml#/paths/~1form/post
             var PostFormEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/validation-optional/form", new[] { "POST" }, static async (
-                [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "name")] string? name,
-                [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "code")] string? code,
-                [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "count")] int? count,
+                [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "name"), global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("name", EmptyIsMissing = true), global::System.ComponentModel.DataAnnotations.MinLength(2), global::System.ComponentModel.DataAnnotations.MaxLength(4)] string? name,
+                [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "code"), global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("code", EmptyIsMissing = true), global::System.ComponentModel.DataAnnotations.RegularExpression(@".*^[A-Z]+$.*")] string? code,
+                [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "count"), global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("count", EmptyIsMissing = true), global::System.ComponentModel.DataAnnotations.Range(1, 10)] int? count,
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "note")] string? note,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IFormApi __api

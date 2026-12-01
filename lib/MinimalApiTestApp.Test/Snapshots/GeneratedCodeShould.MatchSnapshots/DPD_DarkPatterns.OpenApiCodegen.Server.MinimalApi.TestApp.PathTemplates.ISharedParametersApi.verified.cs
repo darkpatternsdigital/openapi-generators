@@ -144,7 +144,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
         // Reads cookies (Minimal API has no [FromCookie]) and optional query and header values (Minimal API rejects empty
         // ones), and converts them as MVC's model binding does. An optional value that is missing or empty has no value. A
         // missing required value or one that can't be converted binds null, which Minimal API rejects with 400 Bad Request.
-        private sealed class RequestValue<T>
+        private sealed class RequestValue<T> : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue
         {
             private RequestValue(bool hasValue, T value)
             {
@@ -154,6 +154,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
 
             public bool HasValue { get; }
             public T Value { get; }
+            object? global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue.Value => Value;
 
             public static global::System.Threading.Tasks.ValueTask<RequestValue<T>?> BindAsync(global::Microsoft.AspNetCore.Http.HttpContext context, global::System.Reflection.ParameterInfo parameter)
             {

@@ -120,10 +120,10 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
             
             // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1numbers/get
             var GetNumbersEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/validation/numbers", new[] { "GET" }, static async (
-                [RequestValue("query", "multipleOfFive")] RequestValue<int> multipleOfFive,
-                [RequestValue("query", "atLeastOne")] RequestValue<int> atLeastOne,
-                [RequestValue("query", "atMostTen")] RequestValue<int> atMostTen,
-                [RequestValue("query", "exclusive")] RequestValue<int> exclusive,
+                [RequestValue("query", "multipleOfFive"), global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("multipleOfFive"), global::DarkPatterns.OpenApiCodegen.Json.Extensions.MultipleOf(5)] RequestValue<int> multipleOfFive,
+                [RequestValue("query", "atLeastOne"), global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("atLeastOne"), global::DarkPatterns.OpenApiCodegen.Json.Extensions.Minimum(1)] RequestValue<int> atLeastOne,
+                [RequestValue("query", "atMostTen"), global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("atMostTen"), global::DarkPatterns.OpenApiCodegen.Json.Extensions.Maximum(10)] RequestValue<int> atMostTen,
+                [RequestValue("query", "exclusive"), global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("exclusive"), global::DarkPatterns.OpenApiCodegen.Json.Extensions.Minimum(0, Exclusive = true), global::DarkPatterns.OpenApiCodegen.Json.Extensions.Maximum(10, Exclusive = true)] RequestValue<int> exclusive,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] INumbersApi __api
             ) => await __api.GetNumbers(multipleOfFive.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(multipleOfFive.Value) : null, atLeastOne.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(atLeastOne.Value) : null, atMostTen.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(atMostTen.Value) : null, exclusive.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(exclusive.Value) : null));
@@ -150,7 +150,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
         // Reads cookies (Minimal API has no [FromCookie]) and optional query and header values (Minimal API rejects empty
         // ones), and converts them as MVC's model binding does. An optional value that is missing or empty has no value. A
         // missing required value or one that can't be converted binds null, which Minimal API rejects with 400 Bad Request.
-        private sealed class RequestValue<T>
+        private sealed class RequestValue<T> : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue
         {
             private RequestValue(bool hasValue, T value)
             {
@@ -160,6 +160,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
 
             public bool HasValue { get; }
             public T Value { get; }
+            object? global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue.Value => Value;
 
             public static global::System.Threading.Tasks.ValueTask<RequestValue<T>?> BindAsync(global::Microsoft.AspNetCore.Http.HttpContext context, global::System.Reflection.ParameterInfo parameter)
             {

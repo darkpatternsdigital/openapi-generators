@@ -137,11 +137,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
         }
 
         // Minimal API binds types with a TryParse method, and rejects values it can't parse with 400 Bad Request
-        private sealed class Base64Value
+        private sealed class Base64Value : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue
         {
             private Base64Value(byte[] bytes) => Bytes = bytes;
 
             public byte[] Bytes { get; }
+            bool global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue.HasValue => true;
+            object? global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue.Value => Bytes;
 
             public static bool TryParse(string? value, out Base64Value? result)
             {
@@ -159,12 +161,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
         }
 
         // Generated enums read their schema values through their TypeConverter, which Minimal API doesn't use
-        private sealed class EnumValue<T>
+        private sealed class EnumValue<T> : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue
             where T : struct
         {
             private EnumValue(T value) => Value = value;
 
             public T Value { get; }
+            bool global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue.HasValue => true;
+            object? global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValue.Value => Value;
 
             public static bool TryParse(string? value, out EnumValue<T>? result)
             {

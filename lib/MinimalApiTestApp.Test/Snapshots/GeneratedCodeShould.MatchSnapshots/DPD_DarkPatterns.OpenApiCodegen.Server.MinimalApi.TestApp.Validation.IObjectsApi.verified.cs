@@ -114,7 +114,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
             
             // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1objects/post
             var PostObjectEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/validation/objects", new[] { "POST" }, static async (
-                [global::Microsoft.AspNetCore.Mvc.FromBody] global::System.Collections.Generic.Dictionary<string, string> postObjectBody,
+                [global::Microsoft.AspNetCore.Mvc.FromBody, global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("postObjectBody"), global::DarkPatterns.OpenApiCodegen.Json.Extensions.MinProperties(1), global::DarkPatterns.OpenApiCodegen.Json.Extensions.MaxProperties(2)] global::System.Collections.Generic.Dictionary<string, string> postObjectBody,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IObjectsApi __api
             ) => await __api.PostObject(postObjectBody));

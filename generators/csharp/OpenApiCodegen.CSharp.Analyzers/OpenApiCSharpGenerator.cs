@@ -74,6 +74,8 @@ public sealed class OpenApiCSharpGenerator() : BaseGenerator("DarkPatterns.OpenA
 			new("compilation.frameworkUnionTypes", ToMetadata(frameworkUnionTypes)),
 			new("compilation.unionTypes", ToMetadata(unionTypes)),
 			new("compilation.aspNetCoreExtensions", ToMetadata(compilation.ReferencedAssemblyNames.Any(static ai => ai.Name.Equals("DarkPatterns.OpenApiCodegen.AspNetCore.Extensions", StringComparison.OrdinalIgnoreCase)))),
+			// The Minimal API output's validation is compiled only for .NET 11, whose Microsoft.Extensions.Validation APIs it uses
+			new("compilation.validationApi", ToMetadata(compilation.SyntaxTrees.Any(static tree => tree.Options.PreprocessorSymbolNames.Contains("NET11_0_OR_GREATER")))),
 		];
 
 		static string ToMetadata(bool value) => value ? "true" : "false";

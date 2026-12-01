@@ -14,4 +14,16 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
         [property: global::System.Text.Json.Serialization.JsonPropertyName("petType")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] string PetType, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("hunts")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] bool Hunts
     );
+#if NET11_0_OR_GREATER
+
+    // Validation for the Minimal API output, with AddOpenApiValidation
+    partial record DeclaredCat : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<DeclaredCat> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<DeclaredCat>[]
+        {
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

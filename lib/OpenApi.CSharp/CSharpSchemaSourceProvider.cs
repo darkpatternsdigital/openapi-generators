@@ -22,7 +22,9 @@ public class CSharpSchemaSourceProvider(
 	CSharpSchemaOptions options,
 	HandlebarsFactory? handlebarsFactory = null,
 	// Generate oneOf models as union types for System.Text.Json 11, which keeps the path of errors inside a case
-	bool useJsonUnions = false
+	bool useJsonUnions = false,
+	// Generates validation on object models for the Minimal API output
+	bool useOpenApiValidation = false
 ) : SchemaSourceProvider(settings.SchemaRegistry)
 {
 	private readonly HandlebarsFactory handlebarsFactory = handlebarsFactory ?? HandlebarsFactoryDefaults.Default;
@@ -133,7 +135,8 @@ public class CSharpSchemaSourceProvider(
 			Description: schema.TryGetAnnotation<DescriptionKeyword>()?.Description,
 			ClassName: className,
 			Parent: null, // TODO - if "all of" and only one was a reference, we should be able to use inheritance.
-			Vars: vars.ToArray()
+			Vars: vars.ToArray(),
+			OpenApiValidation: useOpenApiValidation
 		);
 	}
 
@@ -183,7 +186,8 @@ public class CSharpSchemaSourceProvider(
 			AllowAnyOf: false,
 			DiscriminatorProperty: discriminator?.PropertyName,
 			TypeEntries: typeEntries,
-			UseJsonUnion: useJsonUnions && CanUseJsonUnion(oneOf, discriminator, typeEntries)
+			UseJsonUnion: useJsonUnions && CanUseJsonUnion(oneOf, discriminator, typeEntries),
+			OpenApiValidation: useOpenApiValidation
 		);
 	}
 

@@ -51,6 +51,9 @@ internal class DynamicCompilation
 
 		typeof(DarkPatterns.OpenApiCodegen.Json.Extensions.JsonStringEnumPropertyNameConverter).Assembly.Location,
 		typeof(DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityRequirement).Assembly.Location,
+#if NET11_0_OR_GREATER
+		typeof(Microsoft.Extensions.Validation.IValidatableTypeInfo).Assembly.Location,
+#endif
 	};
 
 	/// <summary>Generated source text by file name, for checking what the generated code says (such as documentation)</summary>
@@ -63,7 +66,7 @@ internal class DynamicCompilation
 
 		var transformer = TransformSettings.BuildComposite(registry, "", [
 			(s) => minimalApi ? new MinimalApiTransformerFactory(s).Build(docResult, options) : new PathControllerTransformerFactory(s).Build(docResult, options),
-			(s) => new CSharpSchemaSourceProvider(s, options, useJsonUnions: jsonUnions)
+			(s) => new CSharpSchemaSourceProvider(s, options, useJsonUnions: jsonUnions, useOpenApiValidation: minimalApi)
 		]);
 
 		var generated = transformer.GetSources();
@@ -80,7 +83,7 @@ internal class DynamicCompilation
 
 		var transformer = TransformSettings.BuildComposite(registry, "", [
 			(s) => minimalApi ? new MinimalApiTransformerFactory(s).Build(docResult, options) : new PathControllerTransformerFactory(s).Build(docResult, options),
-			(s) => new CSharpSchemaSourceProvider(s, options, useJsonUnions: jsonUnions)
+			(s) => new CSharpSchemaSourceProvider(s, options, useJsonUnions: jsonUnions, useOpenApiValidation: minimalApi)
 		]);
 		registry.DocumentRegistry.Register(docResult.Result);
 		var newDiagnostics = registry.RecursivelyFixupAll();
@@ -96,7 +99,12 @@ internal class DynamicCompilation
 	/// <summary>Compiles generated sources, such as the output of <see cref="CSharpGenerator"/>, and fails on any error</summary>
 	public static byte[] Compile(System.Collections.Generic.IEnumerable<(string Key, string SourceText)> sources)
 	{
-		var parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.CSharp11);
+		// On .NET 11, the generated code for its APIs, such as Minimal API validation, is compiled too
+		var parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.CSharp11)
+#if NET11_0_OR_GREATER
+			.WithPreprocessorSymbols("NET11_0_OR_GREATER")
+#endif
+			;
 		var syntaxTrees = sources.Select(e => CSharpSyntaxTree.ParseText(e.SourceText, options: parseOptions, path: e.Key)).ToArray();
 
 		string assemblyName = Path.GetRandomFileName();

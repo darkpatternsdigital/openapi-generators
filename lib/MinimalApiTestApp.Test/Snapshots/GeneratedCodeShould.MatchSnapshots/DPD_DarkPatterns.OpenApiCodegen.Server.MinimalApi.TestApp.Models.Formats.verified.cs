@@ -21,4 +21,16 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
         [property: global::System.Text.Json.Serialization.JsonPropertyName("uuid")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] global::System.Guid Uuid, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("byte")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] byte[] Byte
     );
+#if NET11_0_OR_GREATER
+
+    // Validation for the Minimal API output, with AddOpenApiValidation
+    partial record Formats : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<Formats> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<Formats>[]
+        {
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

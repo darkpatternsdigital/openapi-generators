@@ -123,7 +123,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IMultipleApi __api
             ) => await __api.PostMultipleapplicationJson(postMultipleBody));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostMultipleapplicationJsonEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostMultipleapplicationJsonEndpoint, 204);
             
@@ -133,7 +132,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IMultipleApi __api
             ) => await __api.PostMultipleapplicationXWwwFormUrlencoded(text));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostMultipleapplicationXWwwFormUrlencodedEndpoint, typeof(object), false, "application/x-www-form-urlencoded");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostMultipleapplicationXWwwFormUrlencodedEndpoint, 204);
             

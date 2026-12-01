@@ -118,7 +118,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOption
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IJsonApi __api
             ) => await __api.PostJson(postJsonBody));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostJsonEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOptional.OptionalValues), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostJsonEndpoint, 204);
             

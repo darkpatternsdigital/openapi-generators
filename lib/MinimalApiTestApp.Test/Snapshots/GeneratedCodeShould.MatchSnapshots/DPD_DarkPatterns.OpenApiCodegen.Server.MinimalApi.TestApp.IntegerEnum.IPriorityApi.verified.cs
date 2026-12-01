@@ -118,7 +118,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.IntegerEnum
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPriorityApi __api
             ) => await __api.SetPriority(setPriorityBody));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(SetPriorityEndpoint, typeof(int), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(SetPriorityEndpoint, 204);
             

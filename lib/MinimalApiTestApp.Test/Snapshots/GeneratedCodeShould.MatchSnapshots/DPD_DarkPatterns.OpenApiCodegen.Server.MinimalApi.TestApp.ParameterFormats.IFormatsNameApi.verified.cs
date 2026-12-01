@@ -248,7 +248,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IFormatsNameApi __api
             ) => await __api.PostFormats(name, size.Value, when is { } whenValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.DateTimeOffset>(whenValue) : null, flag is { } flagValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<bool>(flagValue) : null, __httpRequest.HasFormContentType && __httpRequest.Form.ContainsKey("tags") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.Collections.Generic.IEnumerable<string>>(tags) : null, __httpRequest.HasFormContentType && __httpRequest.Form.ContainsKey("note") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string?>(global::System.String.IsNullOrEmpty(note) ? null : note) : null));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostFormatsEndpoint, typeof(object), false, "application/x-www-form-urlencoded");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostFormatsEndpoint, 204);
             

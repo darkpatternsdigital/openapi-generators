@@ -118,7 +118,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IOptionalApi __api
             ) => await __api.PostOptional(postOptionalBody is { } postOptionalBodyValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note>(postOptionalBodyValue) : null));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostOptionalEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note), true, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostOptionalEndpoint, 204);
             

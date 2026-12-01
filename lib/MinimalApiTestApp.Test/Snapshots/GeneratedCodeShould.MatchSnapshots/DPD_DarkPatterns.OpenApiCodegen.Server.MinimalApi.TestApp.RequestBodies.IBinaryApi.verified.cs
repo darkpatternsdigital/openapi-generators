@@ -117,7 +117,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IBinaryApi __api
             ) => __httpRequest.ContentType == null ? IBinaryApi.PostBinaryResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(415)) : await __api.PostBinary(__httpRequest.Body));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostBinaryEndpoint, typeof(global::System.IO.Stream), false, "application/octet-stream");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostBinaryEndpoint, 200, typeof(int), "application/json");
             

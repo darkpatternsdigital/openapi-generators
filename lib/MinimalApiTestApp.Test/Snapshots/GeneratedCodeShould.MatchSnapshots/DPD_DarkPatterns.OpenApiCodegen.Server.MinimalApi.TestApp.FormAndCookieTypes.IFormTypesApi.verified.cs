@@ -130,7 +130,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IFormTypesApi __api
             ) => await __api.PostFormTypes(choice.Value, optionalChoice is { } optionalChoiceValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>(optionalChoiceValue.Value) : null, data.Bytes, optionalData is { } optionalDataValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<byte[]>(optionalDataValue.Bytes) : null, global::System.String.IsNullOrEmpty(note) ? null : note));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostFormTypesEndpoint, typeof(object), false, "application/x-www-form-urlencoded");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostFormTypesEndpoint, 204);
             

@@ -77,6 +77,33 @@ public class ResponsesShould
 	}
 
 	[Fact]
+	public async Task Write_and_dispose_stream_bodies()
+	{
+		var stream = new TrackingStream([1, 2, 3]);
+		var api = new Mock<ResponseMediaTypes.IReportApi>();
+		api.Setup(a => a.GetReport()).ReturnsAsync(ResponseMediaTypes.IReportApi.GetReportResult.ApplicationOctetStreamOk(stream));
+
+		await SendAsync(api, client => client.GetAsync("/response-media-types/report"), async response =>
+		{
+			Assert.Equal(200, (int)response.StatusCode);
+			Assert.Equal("application/octet-stream", response.Content.Headers.ContentType?.MediaType);
+			Assert.Equal([1, 2, 3], await response.Content.ReadAsByteArrayAsync());
+		});
+		Assert.True(stream.Disposed);
+	}
+
+	private sealed class TrackingStream(byte[] buffer) : System.IO.MemoryStream(buffer)
+	{
+		public bool Disposed { get; private set; }
+
+		protected override void Dispose(bool disposing)
+		{
+			Disposed = true;
+			base.Dispose(disposing);
+		}
+	}
+
+	[Fact]
 	public async Task Write_status_codes_without_a_body()
 	{
 		var api = new Mock<Headers.IRedirectApi>();

@@ -20,10 +20,10 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
         /// <param name="exclusive"></param>
         // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1numbers/get
         global::System.Threading.Tasks.Task<GetNumbersResult> GetNumbers(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int> multipleOfFive, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int> atLeastOne, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int> atMostTen, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int> exclusive);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? multipleOfFive, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? atLeastOne, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? atMostTen, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? exclusive);
 
         public readonly struct GetNumbersResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -80,7 +80,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {

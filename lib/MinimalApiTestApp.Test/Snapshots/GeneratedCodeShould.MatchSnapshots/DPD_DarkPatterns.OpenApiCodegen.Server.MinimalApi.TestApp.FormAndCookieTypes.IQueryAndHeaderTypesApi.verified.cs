@@ -20,10 +20,10 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
         /// <param name="xNote"></param>
         // Generated from operation: ../../schemas/form-and-cookie-types.yaml#/paths/~1query-and-header-types/get
         global::System.Threading.Tasks.Task<GetQueryAndHeaderTypesResult> GetQueryAndHeaderTypes(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int> count, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice> choice, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>> choices, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> xNote);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? count, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>? choice, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>>? choices, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? xNote);
 
         public readonly struct GetQueryAndHeaderTypesResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -80,7 +80,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {

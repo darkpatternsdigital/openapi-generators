@@ -19,7 +19,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
         // Generated from operation: ../../schemas/oas-server-paths.yml#/paths/~1shared-parameters/get
         global::System.Threading.Tasks.Task<GetWithSharedParametersResult> GetWithSharedParameters(
             int limit, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> xTraceId);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? xTraceId);
 
         public readonly struct GetWithSharedParametersResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -76,7 +76,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {

@@ -19,7 +19,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.CookieParameters
         // Generated from operation: ../../schemas/oas-server-cookie-parameters.yml#/paths/~1session/get
         global::System.Threading.Tasks.Task<GetSessionResult> GetSession(
             string sessionId, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> theme);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? theme);
 
         public readonly struct GetSessionResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -76,7 +76,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.CookieParameters
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {

@@ -19,7 +19,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
         // Generated from operation: ../../schemas/path-level-parameters.yaml#/paths/~1widgets~1{widgetId}/get
         global::System.Threading.Tasks.Task<GetWidgetResult> GetWidget(
             string widgetId, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<bool> verbose);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<bool>? verbose);
 
         public readonly struct GetWidgetResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -76,7 +76,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {
@@ -112,7 +113,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
         global::System.Threading.Tasks.Task<DeleteWidgetResult> DeleteWidget(
             string widgetId, 
             bool verbose, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> reason);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? reason);
 
         public readonly struct DeleteWidgetResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -169,7 +170,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {

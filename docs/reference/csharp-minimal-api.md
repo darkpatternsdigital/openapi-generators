@@ -43,7 +43,7 @@ resolves it from the request's services, so it can be scoped:
 ```csharp
 public class PetsApi(PetStore store) : IPetsApi
 {
-	public async Task<IPetsApi.FindPetsResult> FindPets(IOptional<IEnumerable<string>> tags, IOptional<int> limit)
+	public async Task<IPetsApi.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit)
 	{
 		var pets = await store.FindPets(tags, limit);
 		return IPetsApi.FindPetsResult.Ok(pets);
@@ -65,7 +65,7 @@ conventions to all of its routes, such as `RequireRateLimiting(…)` or
 ## Optional values
 
 Every optional value reaches the handler as
-`IOptional<T>` from `DarkPatterns.OpenApiCodegen.Json.Extensions`: `null` when
+`IOptional<T>?` from `DarkPatterns.OpenApiCodegen.Json.Extensions`: `null` when
 it was omitted, and `Optional.Create(value)` when it was sent, even when the
 value itself is `null`. This covers optional bodies, form fields, and query,
 header and cookie parameters. An empty query, header or cookie value counts as
@@ -91,7 +91,9 @@ MVC output. Policies must be registered before the routes are mapped.
 ## Validation
 
 On .NET 11 and later, requests are validated against their schemas with
-Microsoft.Extensions.Validation. Add it with the other services:
+Microsoft.Extensions.Validation. `AddOpenApiValidation` comes from
+`DarkPatterns.OpenApiCodegen.AspNetCore.Extensions`; without that package,
+models aren't generated with validation. Add it with the other services:
 
 ```csharp
 builder.Services.AddOpenApiValidation();
@@ -128,7 +130,7 @@ Without either, form requests fail with 500 Internal Server Error.
 | Missing required JSON body | 415 Unsupported Media Type | 400 Bad Request |
 | Form field that can't be parsed | The action is called, with an error in `ModelState` | 400 Bad Request |
 | Form post with no fields (an empty body) | The action is called, with every field missing | 400 Bad Request |
-| Optional query, header or cookie parameter | A nullable value | `IOptional<T>`, with an empty value omitted |
+| Optional query, header or cookie parameter | A nullable value | `IOptional<T>?`, with an empty value omitted |
 | Form endpoints | No antiforgery by default | Need antiforgery set up, or `DisableAntiforgery()` |
 
 ## Known gaps

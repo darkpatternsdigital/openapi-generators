@@ -21,6 +21,7 @@
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-http-methods.yml" Link="HttpMethods\oas-server-http-methods.yml" PathPrefix="/http-methods" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-http-trace.yml" Link="HttpTrace\oas-server-http-trace.yml" PathPrefix="/http-trace" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\enum.yaml" Link="Enum\enum.yaml" PathPrefix="/enum" />
+    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\response-media-types.yaml" Link="ResponseMediaTypes\response-media-types.yaml" PathPrefix="/response-media-types" />
 
     <Compile Remove="generated/**/*" />
     <Clean Include="generated/**/*" />

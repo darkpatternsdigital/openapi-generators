@@ -6,7 +6,7 @@ every section between your version and the new one.
 
 Releases before C# 0.25.4 and TypeScript 0.13.0 aren't covered.
 
-## Unreleased
+## C# 0.35.0
 
 **New: a Minimal API server output.** List a document as
 `OpenApiSchemaMinimalApi` to generate ASP.NET Core Minimal API endpoints

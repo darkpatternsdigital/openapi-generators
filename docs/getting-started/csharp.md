@@ -47,6 +47,7 @@ add `Namespace` or `Link` metadata. See
 | Item | Generates |
 | :--- | :-------- |
 | `OpenApiSchemaMvcServer` | Abstract controllers, models, an `AddOpenApi…` service registration method and security policies |
+| `OpenApiSchemaMinimalApi` | A Minimal API server: an interface and a `Map…` method for each group of operations, and models. See [Minimal API server](../reference/csharp-minimal-api.md) |
 | `OpenApiSchemaClient` | Extension methods on `HttpMessageInvoker` (and so `HttpClient`) for each operation, and models |
 | `OpenApiSchemaWebhookClient` | Extension methods for calling the document's webhooks and callbacks, and models |
 | `OpenApiSchemaModels` | Only the models in `components/schemas`, for documents shared by other documents |
@@ -110,6 +111,7 @@ request yourself.
 ## Next steps
 
 - [MSBuild items and metadata](../reference/csharp-msbuild.md)
+- [Minimal API server](../reference/csharp-minimal-api.md), an alternative to MVC controllers
 - [Options and schema extensions](../reference/csharp-options.md)
 - To see generated code, set `EmitCompilerGeneratedFiles` to `true` in the
   project. The files are written under `obj/`.

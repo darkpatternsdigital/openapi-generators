@@ -5,8 +5,8 @@ Generates C# and TypeScript code from OpenAPI and JSON Schema documents.
 ## Language
 
 **Output**:
-One kind of code generated from a document: a Server, a Client, a Webhook Client, or Models (models only, for documents that supply shared schemas).
-_Avoid_: File type, generator, MvcServer (in prose)
+One kind of code generated from a document: an MVC Server, a Minimal API Server, a Client, a Webhook Client, or Models (models only, for documents that supply shared schemas).
+_Avoid_: File type, generator, MvcServer or MinimalApi (in prose)
 
 **Options file**:
 A YAML file that overrides a language's default generation options.

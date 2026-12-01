@@ -26,6 +26,7 @@
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-cookie-parameters.yml" Link="CookieParameters\oas-server-cookie-parameters.yml" PathPrefix="/cookie-parameters" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-request-bodies.yml" Link="RequestBodies\oas-server-request-bodies.yml" PathPrefix="/request-bodies" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\form-and-cookie-types.yaml" Link="FormAndCookieTypes\form-and-cookie-types.yaml" PathPrefix="/form-and-cookie-types" />
+    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\response-media-types.yaml" Link="ResponseMediaTypes\response-media-types.yaml" PathPrefix="/response-media-types" />
 
     <Compile Remove="generated/**/*" />
     <Clean Include="generated/**/*" />

@@ -124,7 +124,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] ISearchApi __api
             ) => await __api.Search(searchBody));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(SearchEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.SearchRequest), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(SearchEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.SearchResponseItem>), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(SearchEndpoint, 400, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.Error), "application/json");

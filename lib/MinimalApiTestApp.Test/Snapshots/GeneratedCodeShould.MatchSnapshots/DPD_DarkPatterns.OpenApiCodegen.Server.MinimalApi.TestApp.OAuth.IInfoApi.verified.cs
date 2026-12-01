@@ -116,6 +116,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OAuth
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IInfoApi __api
             ) => await __api.GetInfo());
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetInfoEndpoint, 200, typeof(string), "application/json");
+            global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.AllowAnonymous(GetInfoEndpoint);
+            global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetInfoEndpoint, "ApiKeyAuth");
             
             return group;
         }

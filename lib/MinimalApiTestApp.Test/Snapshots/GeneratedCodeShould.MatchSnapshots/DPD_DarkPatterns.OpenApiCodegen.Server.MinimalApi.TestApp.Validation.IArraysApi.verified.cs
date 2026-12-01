@@ -118,7 +118,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IArraysApi __api
             ) => await __api.PostArray(postArrayBody));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostArrayEndpoint, typeof(global::System.Collections.Generic.IEnumerable<string>), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostArrayEndpoint, 204);
             

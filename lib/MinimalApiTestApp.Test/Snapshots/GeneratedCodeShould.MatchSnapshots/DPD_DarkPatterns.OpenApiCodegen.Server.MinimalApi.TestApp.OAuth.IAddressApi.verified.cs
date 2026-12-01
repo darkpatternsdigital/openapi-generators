@@ -116,6 +116,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OAuth
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IAddressApi __api
             ) => await __api.GetAddress());
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetAddressEndpoint, 200, typeof(string), "application/json");
+            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetAddressEndpoint, endpoints.ServiceProvider, "[{\u0022ApiKeyAuth\u0022:[]},{\u0022OAuth2\u0022:[\u0022read:user\u0022,\u0022user:email\u0022]}]");
             
             return group;
         }

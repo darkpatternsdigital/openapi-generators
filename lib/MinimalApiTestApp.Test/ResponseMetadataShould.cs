@@ -1,6 +1,9 @@
 using System.Linq;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Metadata;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
@@ -31,5 +34,15 @@ public class ResponseMetadataShould
 		var description = Describe("/responses/default");
 
 		Assert.Contains(description.SupportedResponseTypes, r => r.IsDefaultResponse && r.Type == typeof(Responses.Error));
+	}
+
+	[Fact]
+	public void Describe_a_required_form_body_without_required_fields_as_required()
+	{
+		using var factory = new WebApplicationFactory<Program>();
+		var endpoint = factory.Services.GetRequiredService<EndpointDataSource>().Endpoints
+			.OfType<RouteEndpoint>().Single(e => e.RoutePattern.RawText == "/validation-optional/form");
+
+		Assert.False(endpoint.Metadata.GetRequiredMetadata<IAcceptsMetadata>().IsOptional);
 	}
 }

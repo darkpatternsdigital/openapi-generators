@@ -86,7 +86,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {
@@ -125,10 +126,10 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
         global::System.Threading.Tasks.Task<PostFormatsResult> PostFormats(
             string name, 
             global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size size, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.DateTimeOffset> when, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<bool> flag, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.Collections.Generic.IEnumerable<string>> tags, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?> note);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.DateTimeOffset>? when, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<bool>? flag, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.Collections.Generic.IEnumerable<string>>? tags, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?>? note);
 
         public readonly struct PostFormatsResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -185,7 +186,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {

@@ -17,7 +17,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
         /// <param name="postOptionalBody"></param>
         // Generated from operation: ../../schemas/oas-server-request-bodies.yml#/paths/~1optional/post
         global::System.Threading.Tasks.Task<PostOptionalResult> PostOptional(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note> postOptionalBody);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note>? postOptionalBody);
 
         public readonly struct PostOptionalResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -74,7 +74,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {

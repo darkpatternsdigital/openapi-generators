@@ -59,6 +59,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp
 			Responses.MediaTypesApiEndpoints.MapMediaTypesApi(endpoints);
 			Responses.RangesApiEndpoints.MapRangesApi(endpoints);
 			Responses.RefApiEndpoints.MapRefApi(endpoints);
+			ResponseMediaTypes.ReportApiEndpoints.MapReportApi(endpoints);
 		}
 	}
 }

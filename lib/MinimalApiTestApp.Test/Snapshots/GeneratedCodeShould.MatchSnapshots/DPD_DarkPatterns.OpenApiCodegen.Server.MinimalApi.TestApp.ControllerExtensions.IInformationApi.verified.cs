@@ -17,7 +17,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ControllerExtens
         /// <param name="data">base-64 encoded data</param>
         // Generated from operation: ../../schemas/controller-extension.yaml#/paths/~1api~1info/get
         global::System.Threading.Tasks.Task<GetInfoResult> GetInfo(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<byte[]> data);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<byte[]>? data);
 
         public readonly struct GetInfoResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -74,7 +74,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ControllerExtens
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {

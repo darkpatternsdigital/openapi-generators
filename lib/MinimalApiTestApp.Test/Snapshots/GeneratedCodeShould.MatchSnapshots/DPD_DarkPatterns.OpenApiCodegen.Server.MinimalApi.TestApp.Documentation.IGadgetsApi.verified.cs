@@ -24,8 +24,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
         /// <param name="legacyFilter">Use color instead</param>
         // Generated from operation: ../../schemas/oas-server-documentation.yml#/paths/~1gadgets/get
         global::System.Threading.Tasks.Task<ListGadgetsResult> ListGadgets(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> color, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> legacyFilter);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? color, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? legacyFilter);
 
         public readonly struct ListGadgetsResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -82,7 +82,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
                     if (value is global::System.IO.Stream stream)
                     {
                         httpContext.Response.ContentType = mediaType;
-                        await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
+                        await using (stream)
+                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
                     }
                     else if (value is string text && !isJson)
                     {

@@ -73,6 +73,7 @@ public sealed class OpenApiCSharpGenerator() : BaseGenerator("DarkPatterns.OpenA
 			new("compilation.jsonTypeClassifier", ToMetadata(jsonTypeClassifier)),
 			new("compilation.frameworkUnionTypes", ToMetadata(frameworkUnionTypes)),
 			new("compilation.unionTypes", ToMetadata(unionTypes)),
+			new("compilation.aspNetCoreExtensions", ToMetadata(compilation.ReferencedAssemblyNames.Any(static ai => ai.Name.Equals("DarkPatterns.OpenApiCodegen.AspNetCore.Extensions", StringComparison.OrdinalIgnoreCase)))),
 		];
 
 		static string ToMetadata(bool value) => value ? "true" : "false";

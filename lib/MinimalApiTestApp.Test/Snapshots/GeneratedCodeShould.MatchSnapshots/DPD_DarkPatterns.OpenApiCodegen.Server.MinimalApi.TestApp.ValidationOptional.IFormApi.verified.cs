@@ -127,7 +127,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOption
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IFormApi __api
             ) => await __api.PostForm(name is { } nameValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(nameValue) : null, code is { } codeValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(codeValue) : null, count is { } countValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(countValue) : null, __httpRequest.HasFormContentType && __httpRequest.Form.ContainsKey("note") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string?>(global::System.String.IsNullOrEmpty(note) ? null : note) : null));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostFormEndpoint, typeof(object), true, "application/x-www-form-urlencoded");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostFormEndpoint, 204);
             

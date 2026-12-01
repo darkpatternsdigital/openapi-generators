@@ -117,7 +117,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] ITextApi __api
             ) => __httpRequest.ContentType == null ? ITextApi.PostTextResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(415)) : await __api.PostText(await new global::System.IO.StreamReader(__httpRequest.Body).ReadToEndAsync()));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostTextEndpoint, typeof(string), false, "text/plain");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostTextEndpoint, 200, typeof(string), "application/json");
             

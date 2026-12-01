@@ -26,6 +26,9 @@
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-cookie-parameters.yml" Link="CookieParameters\oas-server-cookie-parameters.yml" PathPrefix="/cookie-parameters" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-request-bodies.yml" Link="RequestBodies\oas-server-request-bodies.yml" PathPrefix="/request-bodies" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\form-and-cookie-types.yaml" Link="FormAndCookieTypes\form-and-cookie-types.yaml" PathPrefix="/form-and-cookie-types" />
+    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-security.yml" Link="ServerSecurity\oas-server-security.yml" PathPrefix="/security" />
+    <!-- The same test authentication schemes and policies as TestApp: one per security scheme in oas-server-security.yml -->
+    <Compile Include="..\TestApp\ServerSecurity\PolicyExtensions.cs" Link="ServerSecurity\PolicyExtensions.cs" />
 
     <Compile Remove="generated/**/*" />
     <Clean Include="generated/**/*" />
@@ -37,6 +40,7 @@
       OutputItemType="Analyzer"
       ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\OpenApiCodegen.Json.Extensions\OpenApiCodegen.Json.Extensions.csproj" />
+    <ProjectReference Include="..\OpenApiCodegen.AspNetCore.Extensions\OpenApiCodegen.AspNetCore.Extensions.csproj" />
   </ItemGroup>
 
   <!-- The project reference won't include this due to the multi-version targeting trick -->

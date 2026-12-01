@@ -127,7 +127,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Form
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IBasicApi __api
             ) => await __api.PostBasicForm(name, tag is { } tagValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(tagValue) : null, hasIdTag));
-            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostBasicFormEndpoint, typeof(object), false, "application/x-www-form-urlencoded");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostBasicFormEndpoint, 200, typeof(int), "application/json");
             

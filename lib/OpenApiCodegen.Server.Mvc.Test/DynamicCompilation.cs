@@ -50,6 +50,7 @@ internal class DynamicCompilation
 		Path.Combine(Path.GetDirectoryName(typeof(object).Assembly.Location)!, "System.Memory.dll"),
 
 		typeof(DarkPatterns.OpenApiCodegen.Json.Extensions.JsonStringEnumPropertyNameConverter).Assembly.Location,
+		typeof(DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityRequirement).Assembly.Location,
 	};
 
 	/// <summary>Generated source text by file name, for checking what the generated code says (such as documentation)</summary>

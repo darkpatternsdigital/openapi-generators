@@ -3,6 +3,9 @@ using DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp;
 var builder = WebApplication.CreateBuilder(args);
 // So tests can check the response metadata that OpenAPI documents are built from
 builder.Services.AddEndpointsApiExplorer();
+// The test authentication schemes and policies for oas-server-security.yml, shared with TestApp
+builder.Services.AddAuthentication().AddServerSecurityPolicies();
+builder.Services.AddAuthorizationBuilder().AddServerSecurityPolicies();
 var app = builder.Build();
 app.MapTestApis();
 app.Run();
@@ -34,6 +37,19 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp
 			FormAndCookieTypes.FormTypesApiEndpoints.MapFormTypesApi(endpoints).DisableAntiforgery();
 			FormAndCookieTypes.CookieTypesApiEndpoints.MapCookieTypesApi(endpoints);
 			FormAndCookieTypes.QueryAndHeaderTypesApiEndpoints.MapQueryAndHeaderTypesApi(endpoints);
+			ServerSecurity.AllOfApiEndpoints.MapAllOfApi(endpoints);
+			ServerSecurity.AnyOfApiEndpoints.MapAnyOfApi(endpoints);
+			ServerSecurity.ApiKeyScopesApiEndpoints.MapApiKeyScopesApi(endpoints);
+			ServerSecurity.BasicApiEndpoints.MapBasicApi(endpoints);
+			ServerSecurity.BearerApiEndpoints.MapBearerApi(endpoints);
+			ServerSecurity.CookieKeyApiEndpoints.MapCookieKeyApi(endpoints);
+			ServerSecurity.DocumentLevelApiEndpoints.MapDocumentLevelApi(endpoints);
+			ServerSecurity.DuplicateRequirementsApiEndpoints.MapDuplicateRequirementsApi(endpoints);
+			ServerSecurity.OauthAlternativesApiEndpoints.MapOauthAlternativesApi(endpoints);
+			ServerSecurity.OauthScopesApiEndpoints.MapOauthScopesApi(endpoints);
+			ServerSecurity.OpenIdConnectApiEndpoints.MapOpenIdConnectApi(endpoints);
+			ServerSecurity.PublicApiEndpoints.MapPublicApi(endpoints);
+			ServerSecurity.QueryKeyApiEndpoints.MapQueryKeyApi(endpoints);
 			OneOf.DeclaredPetApiEndpoints.MapDeclaredPetApi(endpoints);
 			OneOf.IdOrNameApiEndpoints.MapIdOrNameApi(endpoints);
 			OneOf.PetApiEndpoints.MapPetApi(endpoints);

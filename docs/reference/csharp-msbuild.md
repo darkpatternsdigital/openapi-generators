@@ -118,3 +118,4 @@ document's location. The generator also reports:
 | `DPDAPI003` | Code generation failed with an exception, so generated code may be missing. The message has the whole exception; include it when reporting a bug. |
 | `DPDAPI004` | An options file sets [`jsonUnions`](./csharp-options.md#oneof-and-systemtextjson-unions), but the project doesn't reference System.Text.Json 11.0.0 or later. Reference the `System.Text.Json` package, or remove `jsonUnions`. Reported at the options file. |
 | `DPDAPI005` | An options file sets [`jsonUnions`](./csharp-options.md#oneof-and-systemtextjson-unions), but `UnionAttribute` and `IUnion` aren't available. Target .NET 11, reference PolySharp 1.17.0 or later, or remove `jsonUnions`. Reported at the options file. |
+| `DPDAPI006` | A document is listed as `OpenApiSchemaMinimalApi`, but the project doesn't reference `DarkPatterns.OpenApiCodegen.AspNetCore.Extensions`, which the generated endpoints use. Reported at the document. |

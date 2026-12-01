@@ -34,6 +34,7 @@ public class CSharpGenerator : IOpenApiCodeGenerator
 	const string propCompilationJsonTypeClassifier = "compilation.jsonTypeClassifier";
 	const string propCompilationFrameworkUnionTypes = "compilation.frameworkUnionTypes";
 	const string propCompilationUnionTypes = "compilation.unionTypes";
+	const string propCompilationAspNetCoreExtensions = "compilation.aspNetCoreExtensions";
 
 	const string typeMvcServer = "MvcServer";
 	const string typeMinimalApi = "MinimalApi";
@@ -133,6 +134,7 @@ public class CSharpGenerator : IOpenApiCodeGenerator
 			.. webhookTransforms,
 			.. modelsDiagnostics,
 			new DiagnosticOnlySourceProvider(metadataDiagnostics),
+			new DiagnosticOnlySourceProvider([.. AspNetCoreExtensionsDiagnostics(docs.Select(e => e.document), additionalTextInfos)]),
 			new DiagnosticOnlySourceProvider([.. JsonUnionsDiagnostics(allSchemasOptions, additionalTextInfos)]),
 			new CSharpSchemaSourceProvider(settings, allSchemasOptions, useJsonUnions: UseJsonUnions(allSchemasOptions, additionalTextInfos)),
 		]);
@@ -168,6 +170,14 @@ public class CSharpGenerator : IOpenApiCodeGenerator
 
 		return result;
 	}
+
+	// The Minimal API output uses DarkPatterns.OpenApiCodegen.AspNetCore.Extensions; reported at each Minimal API document
+	private static IEnumerable<DiagnosticBase> AspNetCoreExtensionsDiagnostics(IEnumerable<AdditionalTextInfo> documents, IEnumerable<AdditionalTextInfo> additionalTextInfos) =>
+		GetCompilationFact(additionalTextInfos, propCompilationAspNetCoreExtensions) == false
+			? from document in documents
+			  where document.Types.Contains(typeMinimalApi)
+			  select new IncludeAspNetCoreExtensionsDiagnostic(new Location(ToInternalUri(document)))
+			: [];
 
 	// On when the framework supports unions (.NET 11+); an options file's jsonUnions sets it either way
 	private static bool UseJsonUnions(CSharpSchemaOptions options, IEnumerable<AdditionalTextInfo> additionalTextInfos) =>

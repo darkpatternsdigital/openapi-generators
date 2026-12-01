@@ -107,13 +107,65 @@ public class MinimalApiShould
 		DynamicCompilation.Compile(result.Sources.Select(s => (s.Key, s.SourceText)));
 	}
 
-	private static GenerationResult GenerateMinimalApi(string yaml) =>
+	[Fact]
+	public void Allow_anonymous_requests_when_a_requirement_is_empty()
+	{
+		// An empty requirement makes the others optional; the policies still authenticate the user when they can
+		var result = GenerateMinimalApi("""
+			openapi: 3.0.3
+			info: { title: Optional, version: 1.0.0 }
+			components:
+			  securitySchemes:
+			    Key: { type: apiKey, in: header, name: X-Key }
+			paths:
+			  /optional:
+			    get:
+			      operationId: getOptional
+			      security:
+			        - {}
+			        - Key: []
+			      responses:
+			        '204': { description: OK }
+			""");
+
+		Assert.Empty(result.Diagnostics);
+		var source = result.Sources.Single(s => s.Key == "DPD.Controller.IOptionalApi.cs").SourceText;
+		Assert.Contains("AuthorizationEndpointConventionBuilderExtensions.AllowAnonymous(GetOptionalEndpoint);", source);
+		Assert.Contains("AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetOptionalEndpoint, \"Key\");", source);
+		Assert.DoesNotContain("RequireOpenApiSecurity", source);
+		DynamicCompilation.Compile(result.Sources.Select(s => (s.Key, s.SourceText)));
+	}
+
+	[Theory]
+	[InlineData("false", true)]
+	[InlineData("true", false)]
+	// As when the generator runs without Roslyn
+	[InlineData(null, false)]
+	public void Report_a_missing_reference_to_AspNetCore_Extensions(string? referenced, bool expected)
+	{
+		var result = GenerateMinimalApi("""
+			openapi: 3.0.3
+			info: { title: Reference, version: 1.0.0 }
+			paths:
+			  /value:
+			    get:
+			      operationId: getValue
+			      responses:
+			        '204': { description: OK }
+			""", referenced == null ? [] : new() { ["compilation.aspNetCoreExtensions"] = referenced });
+
+		var diagnostics = result.Diagnostics.Where(d => d.Id == "DarkPatterns.OpenApiCodegen.CSharp.IncludeAspNetCoreExtensionsDiagnostic").ToArray();
+		Assert.Equal(expected, diagnostics.Length == 1);
+		Assert.All(diagnostics, d => Assert.EndsWith("minimal-api.yaml", d.Location.FilePath));
+	}
+
+	private static GenerationResult GenerateMinimalApi(string yaml, Dictionary<string, string?>? compilationMetadata = null) =>
 		new CSharpGenerator().Generate([
 			new AdditionalTextInfo(
 				Path: Path.Combine(Path.GetTempPath(), "minimal-api.yaml"),
 				Contents: yaml,
 				Types: ["MinimalApi"],
-				Metadata: new Dictionary<string, string?> { ["Namespace"] = "DPD.Controller" }
+				Metadata: new Dictionary<string, string?>(compilationMetadata ?? []) { ["Namespace"] = "DPD.Controller" }
 			),
 		]);
 

@@ -40,6 +40,7 @@ public class CSharpMinimalApiTransformer(TransformSettings settings, OpenApiDocu
 			InterfaceName: interfaceName,
 			EndpointsClassName: CSharpNaming.ToClassName(groupName + " endpoints", options.ReservedIdentifiers()),
 			MapMethodName: CSharpNaming.ToMethodName("map " + groupName, options.ReservedIdentifiers()),
+			SecurityAttribute: options.SecurityAttribute,
 
 			Summary: summary,
 			Description: description,

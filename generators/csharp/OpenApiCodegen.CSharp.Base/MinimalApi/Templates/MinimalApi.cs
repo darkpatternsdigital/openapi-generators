@@ -12,6 +12,7 @@ public record MinimalApiTemplate(
 	string InterfaceName,
 	string EndpointsClassName,
 	string MapMethodName,
+	string? SecurityAttribute,
 
 	string? Summary,
 	string? Description,

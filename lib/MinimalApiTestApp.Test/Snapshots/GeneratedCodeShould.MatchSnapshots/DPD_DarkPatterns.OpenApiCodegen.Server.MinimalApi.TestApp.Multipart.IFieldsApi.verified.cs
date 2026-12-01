@@ -118,6 +118,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IFieldsApi __api
             ) => await __api.PostFields(postFieldsBody));
+            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostFieldsEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart.PostFieldsRequest), false, "multipart/form-data");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostFieldsEndpoint, 200, typeof(string), "application/json");
             
             return group;

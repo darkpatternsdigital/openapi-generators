@@ -38,6 +38,7 @@
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\controller-extension.yaml" Link="ControllerExtensions\controller-extension.yaml" PathPrefix="/controller-extensions" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\csharp-name-override.yaml" Link="CSharpNameOverride\csharp-name-override.yaml" PathPrefix="/csharp-name-override" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\validation-min-max.yaml" Link="ValidationMinMax\validation-min-max.yaml" PathPrefix="/validation-min-max" />
+    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\parameter-formats.yaml" Link="ParameterFormats\parameter-formats.yaml" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\regex-escape.yaml" Link="RegexEscape\regex-escape.yaml" PathPrefix="/regex-escape" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oauth.yaml" Link="OAuth\oauth.yaml" PathPrefix="/oauth" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\nullable-vs-optional-legacy.yaml" Link="LegacyOptional\nullable-vs-optional-legacy.yaml" PathPrefix="/nullable-vs-optional-legacy" />
@@ -61,7 +62,6 @@
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-documentation.yml" Link="Documentation\oas-server-documentation.yml" PathPrefix="/documentation" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-servers.yml" Link="Servers\oas-server-servers.yml" PathPrefix="/servers" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-xml.yml" Link="Xml\oas-server-xml.yml" PathPrefix="/xml" />
-    <!-- Forms, cookies, and text and binary bodies don't compile yet: validation-optional.yaml, form.yaml, parameter-formats.yaml, oas-server-cookie-parameters.yml, oas-server-request-bodies.yml -->
   </ItemGroup>
 
   <ItemGroup>

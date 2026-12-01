@@ -118,6 +118,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.NullableVsOption
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IContrivedApi __api
             ) => await __api.Contrived(contrivedBody));
+            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(ContrivedEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.NullableVsOptional.ContrivedRequest), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(ContrivedEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.NullableVsOptional.ContrivedResponse), "application/json");
             
             return group;

@@ -130,6 +130,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IAddressApi __api
             ) => await __api.LookupRecord(lookupRecordBody));
+            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(LookupRecordEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordRequest), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(LookupRecordEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordResponse), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(LookupRecordEndpoint, 409, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordConflictResponse), "application/json");
             global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata(LookupRecordEndpoint, new global::Microsoft.AspNetCore.Mvc.ProducesDefaultResponseTypeAttribute(typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordOtherResponse)));

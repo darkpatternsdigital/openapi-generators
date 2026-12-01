@@ -212,6 +212,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IDataApi __api
             ) => await __api.PutData(putDataBody));
+            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PutDataEndpoint, typeof(global::System.Text.Json.Nodes.JsonNode), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PutDataEndpoint, 200);
             
             return group;

@@ -118,6 +118,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IOpenObjectApi __api
             ) => await __api.EchoOpenObject(echoOpenObjectBody));
+            // Selects this endpoint by the request's Content-Type, and rejects others with 415 Unsupported Media Type, as MVC's [Consumes] does
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(EchoOpenObjectEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.OpenObject), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(EchoOpenObjectEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.OpenObject), "application/json");
             
             return group;

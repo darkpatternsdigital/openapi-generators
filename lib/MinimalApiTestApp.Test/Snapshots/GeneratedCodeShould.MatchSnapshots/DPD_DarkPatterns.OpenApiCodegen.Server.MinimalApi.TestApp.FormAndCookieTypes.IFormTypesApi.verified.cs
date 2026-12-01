@@ -60,8 +60,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
                 }
             }
 
-            // The helper classes start with __ so they can't share a name with the result type, such as an operation named header
-            // Writes a response body: streams as they are, strings as text unless the media type is JSON, and anything else as JSON
             private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
@@ -137,7 +135,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             return group;
         }
 
-        // Minimal API binds types with a TryParse method, and rejects values it can't parse with 400 Bad Request
         private sealed class Base64Value
         {
             private Base64Value(byte[] bytes) => Bytes = bytes;
@@ -159,7 +156,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             }
         }
 
-        // Generated enums read their schema values through their TypeConverter, which Minimal API doesn't use
         private sealed class EnumValue<T>
             where T : struct
         {

@@ -30,70 +30,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
 
             /// <summary>The result before the response headers are added: a generated body or status code result, or the result passed to Unsafe</summary>
-            public global::Microsoft.AspNetCore.Http.IResult UnderlyingResult => (Result as __HeaderResult)?.Original;
+            public global::Microsoft.AspNetCore.Http.IResult UnderlyingResult => (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Original;
 
             /// <summary>The response headers this result adds</summary>
             public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> Headers =>
-                (Result as __HeaderResult)?.Headers ?? global::System.Linq.Enumerable.Empty<global::System.Collections.Generic.KeyValuePair<string, string>>();
+                (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Headers ?? global::System.Linq.Enumerable.Empty<global::System.Collections.Generic.KeyValuePair<string, string>>();
 
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetQueryAndHeaderTypesResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
-            {
-                public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
-                {
-                    Original = original;
-                    Headers = headers;
-                }
-
-                public global::Microsoft.AspNetCore.Http.IResult Original { get; }
-                public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> Headers { get; }
-
-                public global::System.Threading.Tasks.Task ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext)
-                {
-                    foreach (var header in Headers)
-                        httpContext.Response.Headers[header.Key] = global::Microsoft.Extensions.Primitives.StringValues.Concat(httpContext.Response.Headers[header.Key], header.Value);
-                    return Original.ExecuteAsync(httpContext);
-                }
-            }
-
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
-            {
-                private readonly int statusCode;
-                private readonly string mediaType;
-                private readonly T value;
-
-                public __BodyResult(int statusCode, string mediaType, T value)
-                {
-                    this.statusCode = statusCode;
-                    this.mediaType = mediaType;
-                    this.value = value;
-                }
-
-                public async global::System.Threading.Tasks.Task ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext)
-                {
-                    httpContext.Response.StatusCode = statusCode;
-                    var isJson = mediaType == "application/json" || mediaType == "text/json" || mediaType.EndsWith("+json", global::System.StringComparison.Ordinal);
-                    if (value is global::System.IO.Stream stream)
-                    {
-                        httpContext.Response.ContentType = mediaType;
-                        await using (stream)
-                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
-                    }
-                    else if (value is string text && !isJson)
-                    {
-                        httpContext.Response.ContentType = mediaType;
-                        await global::Microsoft.AspNetCore.Http.HttpResponseWritingExtensions.WriteAsync(httpContext.Response, text, httpContext.RequestAborted);
-                    }
-                    else
-                        await global::Microsoft.AspNetCore.Http.HttpResponseJsonExtensions.WriteAsJsonAsync<T>(httpContext.Response, value, (global::System.Text.Json.JsonSerializerOptions?)null, mediaType, httpContext.RequestAborted);
-                }
-            }
-
             private GetQueryAndHeaderTypesResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
-                Result = new __HeaderResult(result, headers);
+                Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
             
             /// <summary>
@@ -119,97 +67,16 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             
             // Generated from operation: ../../schemas/form-and-cookie-types.yaml#/paths/~1query-and-header-types/get
             var GetQueryAndHeaderTypesEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/form-and-cookie-types/query-and-header-types", new[] { "GET" }, static async (
-                [RequestValue("query", "count")] RequestValue<int> count,
-                [RequestValue("query", "choice")] RequestValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice> choice,
-                [RequestValue("query", "choices")] RequestValue<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>> choices,
-                [RequestValue("header", "X-Note")] RequestValue<string> xNote,
+                [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromQueryValue(Name = "count")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<int> count,
+                [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromQueryValue(Name = "choice")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice> choice,
+                [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromQueryValue(Name = "choices")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>> choices,
+                [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromHeaderValue(Name = "X-Note")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<string> xNote,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IQueryAndHeaderTypesApi __api
             ) => await __api.GetQueryAndHeaderTypes(count.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(count.Value) : null, choice.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>(choice.Value) : null, choices.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>>(choices.Value) : null, xNote.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(xNote.Value) : null));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetQueryAndHeaderTypesEndpoint, 204);
             
             return group;
-        }
-
-        [global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
-        private sealed class RequestValueAttribute : global::System.Attribute
-        {
-            public RequestValueAttribute(string source, string name)
-            {
-                Source = source;
-                Name = name;
-            }
-
-            public string Source { get; }
-            public string Name { get; }
-            public bool Required { get; set; }
-        }
-
-        private sealed class RequestValue<T>
-        {
-            private RequestValue(bool hasValue, T value)
-            {
-                HasValue = hasValue;
-                Value = value;
-            }
-
-            public bool HasValue { get; }
-            public T Value { get; }
-
-            public static global::System.Threading.Tasks.ValueTask<RequestValue<T>?> BindAsync(global::Microsoft.AspNetCore.Http.HttpContext context, global::System.Reflection.ParameterInfo parameter)
-            {
-                var attribute = (RequestValueAttribute)global::System.Attribute.GetCustomAttribute(parameter, typeof(RequestValueAttribute))!;
-                var values = attribute.Source switch
-                {
-                    "query" => context.Request.Query[attribute.Name],
-                    "header" => context.Request.Headers[attribute.Name],
-                    _ => context.Request.Cookies.TryGetValue(attribute.Name, out var cookie) ? new global::Microsoft.Extensions.Primitives.StringValues(cookie) : global::Microsoft.Extensions.Primitives.StringValues.Empty,
-                };
-                if (values.Count == 0 || (!attribute.Required && global::Microsoft.Extensions.Primitives.StringValues.IsNullOrEmpty(values)))
-                    return new(attribute.Required ? null : new RequestValue<T>(false, default!));
-                return new(TryConvert(values, out var value) ? new RequestValue<T>(true, value) : null);
-            }
-
-            private static bool TryConvert(global::Microsoft.Extensions.Primitives.StringValues values, out T value)
-            {
-                value = default!;
-                var type = typeof(T);
-                var elementType = type.IsArray ? type.GetElementType()
-                    : type.IsGenericType && type.GetGenericTypeDefinition() == typeof(global::System.Collections.Generic.IEnumerable<>) ? type.GetGenericArguments()[0]
-                    : null;
-                if (elementType != null && elementType != typeof(byte))
-                {
-                    var array = global::System.Array.CreateInstance(elementType, values.Count);
-                    for (var i = 0; i < values.Count; i++)
-                    {
-                        if (!TryConvertOne(values[i] ?? "", elementType, out var item))
-                            return false;
-                        array.SetValue(item, i);
-                    }
-                    value = (T)(object)array;
-                    return true;
-                }
-                if (!TryConvertOne(values[0] ?? "", type, out var single) || single is not T converted)
-                    return false;
-                value = converted;
-                return true;
-            }
-
-            private static bool TryConvertOne(string text, global::System.Type type, out object? value)
-            {
-                try
-                {
-                    value = type == typeof(byte[])
-                        ? global::System.Convert.FromBase64String(text)
-                        : global::System.ComponentModel.TypeDescriptor.GetConverter(type).ConvertFromInvariantString(text);
-                    return value != null;
-                }
-                catch (global::System.Exception)
-                {
-                    value = null;
-                    return false;
-                }
-            }
         }
     }
 }

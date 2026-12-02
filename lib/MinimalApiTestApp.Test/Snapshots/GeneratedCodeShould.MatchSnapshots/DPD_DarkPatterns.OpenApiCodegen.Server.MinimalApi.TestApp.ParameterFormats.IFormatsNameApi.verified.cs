@@ -36,70 +36,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
 
             /// <summary>The result before the response headers are added: a generated body or status code result, or the result passed to Unsafe</summary>
-            public global::Microsoft.AspNetCore.Http.IResult UnderlyingResult => (Result as __HeaderResult)?.Original;
+            public global::Microsoft.AspNetCore.Http.IResult UnderlyingResult => (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Original;
 
             /// <summary>The response headers this result adds</summary>
             public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> Headers =>
-                (Result as __HeaderResult)?.Headers ?? global::System.Linq.Enumerable.Empty<global::System.Collections.Generic.KeyValuePair<string, string>>();
+                (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Headers ?? global::System.Linq.Enumerable.Empty<global::System.Collections.Generic.KeyValuePair<string, string>>();
 
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetFormatsResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
-            {
-                public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
-                {
-                    Original = original;
-                    Headers = headers;
-                }
-
-                public global::Microsoft.AspNetCore.Http.IResult Original { get; }
-                public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> Headers { get; }
-
-                public global::System.Threading.Tasks.Task ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext)
-                {
-                    foreach (var header in Headers)
-                        httpContext.Response.Headers[header.Key] = global::Microsoft.Extensions.Primitives.StringValues.Concat(httpContext.Response.Headers[header.Key], header.Value);
-                    return Original.ExecuteAsync(httpContext);
-                }
-            }
-
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
-            {
-                private readonly int statusCode;
-                private readonly string mediaType;
-                private readonly T value;
-
-                public __BodyResult(int statusCode, string mediaType, T value)
-                {
-                    this.statusCode = statusCode;
-                    this.mediaType = mediaType;
-                    this.value = value;
-                }
-
-                public async global::System.Threading.Tasks.Task ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext)
-                {
-                    httpContext.Response.StatusCode = statusCode;
-                    var isJson = mediaType == "application/json" || mediaType == "text/json" || mediaType.EndsWith("+json", global::System.StringComparison.Ordinal);
-                    if (value is global::System.IO.Stream stream)
-                    {
-                        httpContext.Response.ContentType = mediaType;
-                        await using (stream)
-                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
-                    }
-                    else if (value is string text && !isJson)
-                    {
-                        httpContext.Response.ContentType = mediaType;
-                        await global::Microsoft.AspNetCore.Http.HttpResponseWritingExtensions.WriteAsync(httpContext.Response, text, httpContext.RequestAborted);
-                    }
-                    else
-                        await global::Microsoft.AspNetCore.Http.HttpResponseJsonExtensions.WriteAsJsonAsync<T>(httpContext.Response, value, (global::System.Text.Json.JsonSerializerOptions?)null, mediaType, httpContext.RequestAborted);
-                }
-            }
-
             private GetFormatsResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
-                Result = new __HeaderResult(result, headers);
+                Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
             
             /// <summary>
@@ -134,70 +82,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
 
             /// <summary>The result before the response headers are added: a generated body or status code result, or the result passed to Unsafe</summary>
-            public global::Microsoft.AspNetCore.Http.IResult UnderlyingResult => (Result as __HeaderResult)?.Original;
+            public global::Microsoft.AspNetCore.Http.IResult UnderlyingResult => (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Original;
 
             /// <summary>The response headers this result adds</summary>
             public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> Headers =>
-                (Result as __HeaderResult)?.Headers ?? global::System.Linq.Enumerable.Empty<global::System.Collections.Generic.KeyValuePair<string, string>>();
+                (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Headers ?? global::System.Linq.Enumerable.Empty<global::System.Collections.Generic.KeyValuePair<string, string>>();
 
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("PostFormatsResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
-            {
-                public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
-                {
-                    Original = original;
-                    Headers = headers;
-                }
-
-                public global::Microsoft.AspNetCore.Http.IResult Original { get; }
-                public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> Headers { get; }
-
-                public global::System.Threading.Tasks.Task ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext)
-                {
-                    foreach (var header in Headers)
-                        httpContext.Response.Headers[header.Key] = global::Microsoft.Extensions.Primitives.StringValues.Concat(httpContext.Response.Headers[header.Key], header.Value);
-                    return Original.ExecuteAsync(httpContext);
-                }
-            }
-
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
-            {
-                private readonly int statusCode;
-                private readonly string mediaType;
-                private readonly T value;
-
-                public __BodyResult(int statusCode, string mediaType, T value)
-                {
-                    this.statusCode = statusCode;
-                    this.mediaType = mediaType;
-                    this.value = value;
-                }
-
-                public async global::System.Threading.Tasks.Task ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext)
-                {
-                    httpContext.Response.StatusCode = statusCode;
-                    var isJson = mediaType == "application/json" || mediaType == "text/json" || mediaType.EndsWith("+json", global::System.StringComparison.Ordinal);
-                    if (value is global::System.IO.Stream stream)
-                    {
-                        httpContext.Response.ContentType = mediaType;
-                        await using (stream)
-                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
-                    }
-                    else if (value is string text && !isJson)
-                    {
-                        httpContext.Response.ContentType = mediaType;
-                        await global::Microsoft.AspNetCore.Http.HttpResponseWritingExtensions.WriteAsync(httpContext.Response, text, httpContext.RequestAborted);
-                    }
-                    else
-                        await global::Microsoft.AspNetCore.Http.HttpResponseJsonExtensions.WriteAsJsonAsync<T>(httpContext.Response, value, (global::System.Text.Json.JsonSerializerOptions?)null, mediaType, httpContext.RequestAborted);
-                }
-            }
-
             private PostFormatsResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
-                Result = new __HeaderResult(result, headers);
+                Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
             
             /// <summary>
@@ -227,9 +123,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "when")] global::System.DateTimeOffset when,
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "amount")] double amount,
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "flag")] bool flag,
-                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "size")] EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size> size,
-                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "data")] Base64Value data,
-                [global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "X-Size")] EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size> xSize,
+                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "size")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size> size,
+                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "data")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.Base64Value data,
+                [global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "X-Size")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size> xSize,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IFormatsNameApi __api
             ) => await __api.GetFormats(name, when, amount, flag, size.Value, data.Bytes, xSize.Value));
@@ -238,7 +134,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
             // Generated from operation: ../../schemas/parameter-formats.yaml#/paths/~1formats~1{name}/post
             var PostFormatsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/formats/{name}", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "name")] string name,
-                [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "size")] EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size> size,
+                [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "size")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size> size,
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "when")] global::System.DateTimeOffset? when,
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "flag")] bool? flag,
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "tags")] global::System.Collections.Generic.IEnumerable<string>? tags,
@@ -250,43 +146,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostFormatsEndpoint, 204);
             
             return group;
-        }
-
-        private sealed class Base64Value
-        {
-            private Base64Value(byte[] bytes) => Bytes = bytes;
-
-            public byte[] Bytes { get; }
-
-            public static bool TryParse(string? value, out Base64Value? result)
-            {
-                try
-                {
-                    result = new Base64Value(global::System.Convert.FromBase64String(value ?? ""));
-                    return value != null;
-                }
-                catch (global::System.FormatException)
-                {
-                    result = null;
-                    return false;
-                }
-            }
-        }
-
-        private sealed class EnumValue<T>
-            where T : struct
-        {
-            private EnumValue(T value) => Value = value;
-
-            public T Value { get; }
-
-            public static bool TryParse(string? value, out EnumValue<T>? result)
-            {
-                result = value != null && global::System.ComponentModel.TypeDescriptor.GetConverter(typeof(T)).ConvertFromInvariantString(value) is T converted
-                    ? new EnumValue<T>(converted)
-                    : null;
-                return result != null;
-            }
         }
     }
 }

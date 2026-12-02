@@ -107,13 +107,36 @@ public class MinimalApiShould
 		DynamicCompilation.Compile(result.Sources.Select(s => (s.Key, s.SourceText)));
 	}
 
-	private static GenerationResult GenerateMinimalApi(string yaml) =>
+	[Theory]
+	[InlineData("false", true)]
+	[InlineData("true", false)]
+	// As when the generator runs without Roslyn
+	[InlineData(null, false)]
+	public void Report_a_missing_reference_to_AspNetCore_Extensions(string? referenced, bool expected)
+	{
+		var result = GenerateMinimalApi("""
+			openapi: 3.0.3
+			info: { title: Reference, version: 1.0.0 }
+			paths:
+			  /value:
+			    get:
+			      operationId: getValue
+			      responses:
+			        '204': { description: OK }
+			""", referenced == null ? [] : new() { ["compilation.aspNetCoreExtensions"] = referenced });
+
+		var diagnostics = result.Diagnostics.Where(d => d.Id == "DarkPatterns.OpenApiCodegen.CSharp.IncludeAspNetCoreExtensionsDiagnostic").ToArray();
+		Assert.Equal(expected, diagnostics.Length == 1);
+		Assert.All(diagnostics, d => Assert.EndsWith("minimal-api.yaml", d.Location.FilePath));
+	}
+
+	private static GenerationResult GenerateMinimalApi(string yaml, Dictionary<string, string?>? compilationMetadata = null) =>
 		new CSharpGenerator().Generate([
 			new AdditionalTextInfo(
 				Path: Path.Combine(Path.GetTempPath(), "minimal-api.yaml"),
 				Contents: yaml,
 				Types: ["MinimalApi"],
-				Metadata: new Dictionary<string, string?> { ["Namespace"] = "DPD.Controller" }
+				Metadata: new Dictionary<string, string?>(compilationMetadata ?? []) { ["Namespace"] = "DPD.Controller" }
 			),
 		]);
 

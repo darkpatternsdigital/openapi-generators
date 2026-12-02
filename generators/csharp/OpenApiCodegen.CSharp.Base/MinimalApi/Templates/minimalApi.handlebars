@@ -37,72 +37,18 @@ namespace {{PackageName}}
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
 
             /// <summary>The result before the response headers are added: a generated body or status code result, or the result passed to Unsafe</summary>
-            public global::Microsoft.AspNetCore.Http.IResult UnderlyingResult => (Result as __HeaderResult)?.Original;
+            public global::Microsoft.AspNetCore.Http.IResult UnderlyingResult => (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Original;
 
             /// <summary>The response headers this result adds</summary>
             public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> Headers =>
-                (Result as __HeaderResult)?.Headers ?? global::System.Linq.Enumerable.Empty<global::System.Collections.Generic.KeyValuePair<string, string>>();
+                (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Headers ?? global::System.Linq.Enumerable.Empty<global::System.Collections.Generic.KeyValuePair<string, string>>();
 
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("{{Name}}Result was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
-            {
-                public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
-                {
-                    Original = original;
-                    Headers = headers;
-                }
-
-                public global::Microsoft.AspNetCore.Http.IResult Original { get; }
-                public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> Headers { get; }
-
-                public global::System.Threading.Tasks.Task ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext)
-                {
-                    foreach (var header in Headers)
-                        httpContext.Response.Headers[header.Key] = global::Microsoft.Extensions.Primitives.StringValues.Concat(httpContext.Response.Headers[header.Key], header.Value);
-                    return Original.ExecuteAsync(httpContext);
-                }
-            }
-
-            {{! The helper classes start with __ so they can't share a name with the result type, such as an operation named header }}
-            {{! Writes a response body: streams as they are, strings as text unless the media type is JSON, and anything else as JSON }}
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
-            {
-                private readonly int statusCode;
-                private readonly string mediaType;
-                private readonly T value;
-
-                public __BodyResult(int statusCode, string mediaType, T value)
-                {
-                    this.statusCode = statusCode;
-                    this.mediaType = mediaType;
-                    this.value = value;
-                }
-
-                public async global::System.Threading.Tasks.Task ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext)
-                {
-                    httpContext.Response.StatusCode = statusCode;
-                    var isJson = mediaType == "application/json" || mediaType == "text/json" || mediaType.EndsWith("+json", global::System.StringComparison.Ordinal);
-                    if (value is global::System.IO.Stream stream)
-                    {
-                        httpContext.Response.ContentType = mediaType;
-                        await using (stream)
-                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
-                    }
-                    else if (value is string text && !isJson)
-                    {
-                        httpContext.Response.ContentType = mediaType;
-                        await global::Microsoft.AspNetCore.Http.HttpResponseWritingExtensions.WriteAsync(httpContext.Response, text, httpContext.RequestAborted);
-                    }
-                    else
-                        await global::Microsoft.AspNetCore.Http.HttpResponseJsonExtensions.WriteAsJsonAsync<T>(httpContext.Response, value, (global::System.Text.Json.JsonSerializerOptions?)null, mediaType, httpContext.RequestAborted);
-                }
-            }
-
             private {{Name}}Result(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
-                Result = new __HeaderResult(result, headers);
+                Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
             {{#each Responses.StatusResponse as |Response Code|}}{{#each Content}}
             {{#if Response.Description}}/// <summary>
@@ -112,7 +58,7 @@ namespace {{PackageName}}
             public static {{../../Name}}Result {{ResponseMethodName}}({{#if DataType}}{{{DataType}}} result{{#if ../Headers.Length}},
                 {{/if}}{{/if}}{{#each ../Headers}}{{#unless @first}},
                 {{/unless}}string {{ParamName}}{{/each}}) =>
-                new {{../../Name}}Result({{#if DataType}}new __BodyResult<{{{DataType}}}>({{Code}}, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode({{Code}}){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Headers}}
+                new {{../../Name}}Result({{#if DataType}}new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<{{{DataType}}}>({{Code}}, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode({{Code}}){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Headers}}
                     new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", {{ParamName}}),{{/each}} });
             {{/each}}{{/each}}{{#each Responses.RangeResponse as |Response Range|}}{{#each Content}}
             {{#if Response.Description}}/// <summary>
@@ -125,7 +71,7 @@ namespace {{PackageName}}
             {
                 if (statusCode / 100 != {{Range}})
                     throw new global::System.ArgumentOutOfRangeException(nameof(statusCode));
-                return new {{../../Name}}Result({{#if DataType}}new __BodyResult<{{{DataType}}}>(statusCode, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode(statusCode){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Headers}}
+                return new {{../../Name}}Result({{#if DataType}}new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<{{{DataType}}}>(statusCode, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode(statusCode){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Headers}}
                     new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", {{ParamName}}),{{/each}} });
             }
             {{/each}}{{/each}}{{#if Responses.DefaultResponse}}{{#each Responses.DefaultResponse.Content}}
@@ -135,7 +81,7 @@ namespace {{PackageName}}
             /// </summary>{{/if}}
             public static {{../Name}}Result {{ResponseMethodName}}(int statusCode{{#if DataType}}, {{{DataType}}} result{{/if}}{{#each ../Responses.DefaultResponse.Headers}},
                 string {{ParamName}}{{/each}}) =>
-                new {{../Name}}Result({{#if DataType}}new __BodyResult<{{{DataType}}}>(statusCode, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode(statusCode){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Responses.DefaultResponse.Headers}}
+                new {{../Name}}Result({{#if DataType}}new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<{{{DataType}}}>(statusCode, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode(statusCode){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Responses.DefaultResponse.Headers}}
                     new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", {{ParamName}}),{{/each}} });
             {{/each}}{{/if}}
 
@@ -156,13 +102,13 @@ namespace {{PackageName}}
             {{#each Operations as |Operation|}}{{#each RequestBodies as |RequestBody|}}
             // Generated from operation: {{{Operation.SourceReference}}}
             var {{RequestBody.Name}}Endpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "{{{Operation.Path}}}", new[] { "{{Operation.HttpMethodName}}" }, static async (
-                {{#each RequestBody.EntryParams}}[{{#if UsesRequestValue}}RequestValue("{{RequestValueSource}}", "{{RawName}}"{{#if Required}}, Required = true{{/if}}){{else}}{{!
+                {{#each RequestBody.EntryParams}}[{{#if UsesRequestValue}}global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.From{{#if IsQueryParam}}Query{{/if}}{{#if IsHeaderParam}}Header{{/if}}{{#if IsCookieParam}}Cookie{{/if}}Value(Name = "{{RawName}}"{{#if Required}}, Required = true{{/if}}){{else}}{{!
                 }}{{#if IsPathParam}}global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "{{RawName}}"){{/if}}{{!
                 }}{{#if IsQueryParam}}global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "{{RawName}}"){{/if}}{{!
                 }}{{#if IsHeaderParam}}global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "{{RawName}}"){{/if}}{{!
                 }}{{#if IsBodyParam}}global::Microsoft.AspNetCore.Mvc.FromBody{{#unless Required}}(EmptyBodyBehavior = global::Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow){{/unless}}{{/if}}{{!
                 }}{{#if IsFormParam}}global::Microsoft.AspNetCore.Mvc.FromForm(Name = "{{RawName}}"){{/if}}{{/if}}{{!
-                }}] {{#if UsesRequestValue}}RequestValue<{{#if Required}}{{{DataType}}}{{else}}{{{NonNullableDataType}}}{{/if}}>{{else}}{{#if IsBase64}}Base64Value{{#unless Required}}?{{/unless}}{{else}}{{#if EnumType}}EnumValue<{{{EnumType}}}>{{#if DataTypeEnumerable}}[]{{/if}}{{#unless Required}}?{{/unless}}{{else}}{{{DataType}}}{{#if Optional}}{{#unless DataTypeNullable}}?{{/unless}}{{/if}}{{/if}}{{/if}}{{/if}} {{ParamName}},
+                }}] {{#if UsesRequestValue}}global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<{{#if Required}}{{{DataType}}}{{else}}{{{NonNullableDataType}}}{{/if}}>{{else}}{{#if IsBase64}}global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.Base64Value{{#unless Required}}?{{/unless}}{{else}}{{#if EnumType}}global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<{{{EnumType}}}>{{#if DataTypeEnumerable}}[]{{/if}}{{#unless Required}}?{{/unless}}{{else}}{{{DataType}}}{{#if Optional}}{{#unless DataTypeNullable}}?{{/unless}}{{/if}}{{/if}}{{/if}}{{/if}} {{ParamName}},
                 {{/each}}global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] {{@root.InterfaceName}} __api
             ) => {{#if RequestBody.RequiresBodyFromRequest}}__httpRequest.ContentType == null ? {{@root.InterfaceName}}.{{Operation.Name}}Result.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(415)) : {{/if}}await __api.{{RequestBody.Name}}({{#each RequestBody.AllParams}}{{#if IsReadFromRequest}}{{!
@@ -186,131 +132,7 @@ namespace {{PackageName}}
             global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata({{RequestBody.Name}}Endpoint, new global::Microsoft.AspNetCore.Mvc.ProducesDefaultResponseTypeAttribute({{#if DataType}}typeof({{{DataType}}}){{/if}}));{{/each}}{{/if}}
             {{/each}}{{/each}}
             return group;
-        }{{#if HasBase64Params}}
-
-        {{! Minimal API binds types with a TryParse method, and rejects values it can't parse with 400 Bad Request }}
-        private sealed class Base64Value
-        {
-            private Base64Value(byte[] bytes) => Bytes = bytes;
-
-            public byte[] Bytes { get; }
-
-            public static bool TryParse(string? value, out Base64Value? result)
-            {
-                try
-                {
-                    result = new Base64Value(global::System.Convert.FromBase64String(value ?? ""));
-                    return value != null;
-                }
-                catch (global::System.FormatException)
-                {
-                    result = null;
-                    return false;
-                }
-            }
-        }{{/if}}{{#if HasEnumParams}}
-
-        {{! Generated enums read their schema values through their TypeConverter, which Minimal API doesn't use }}
-        private sealed class EnumValue<T>
-            where T : struct
-        {
-            private EnumValue(T value) => Value = value;
-
-            public T Value { get; }
-
-            public static bool TryParse(string? value, out EnumValue<T>? result)
-            {
-                result = value != null && global::System.ComponentModel.TypeDescriptor.GetConverter(typeof(T)).ConvertFromInvariantString(value) is T converted
-                    ? new EnumValue<T>(converted)
-                    : null;
-                return result != null;
-            }
-        }{{/if}}{{#if HasRequestValueParams}}
-
-        {{! Names the query, header or cookie value that RequestValue reads }}
-        [global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
-        private sealed class RequestValueAttribute : global::System.Attribute
-        {
-            public RequestValueAttribute(string source, string name)
-            {
-                Source = source;
-                Name = name;
-            }
-
-            public string Source { get; }
-            public string Name { get; }
-            public bool Required { get; set; }
         }
-
-        {{!-- Reads cookies (Minimal API has no [FromCookie]) and optional query and header values (Minimal API rejects empty
-             ones), and converts them as MVC's model binding does. An optional value that is missing or empty has no value. A
-             missing required value or one that can't be converted binds null, which Minimal API rejects with 400 Bad Request. --}}
-        private sealed class RequestValue<T>
-        {
-            private RequestValue(bool hasValue, T value)
-            {
-                HasValue = hasValue;
-                Value = value;
-            }
-
-            public bool HasValue { get; }
-            public T Value { get; }
-
-            public static global::System.Threading.Tasks.ValueTask<RequestValue<T>?> BindAsync(global::Microsoft.AspNetCore.Http.HttpContext context, global::System.Reflection.ParameterInfo parameter)
-            {
-                var attribute = (RequestValueAttribute)global::System.Attribute.GetCustomAttribute(parameter, typeof(RequestValueAttribute))!;
-                var values = attribute.Source switch
-                {
-                    "query" => context.Request.Query[attribute.Name],
-                    "header" => context.Request.Headers[attribute.Name],
-                    _ => context.Request.Cookies.TryGetValue(attribute.Name, out var cookie) ? new global::Microsoft.Extensions.Primitives.StringValues(cookie) : global::Microsoft.Extensions.Primitives.StringValues.Empty,
-                };
-                if (values.Count == 0 || (!attribute.Required && global::Microsoft.Extensions.Primitives.StringValues.IsNullOrEmpty(values)))
-                    return new(attribute.Required ? null : new RequestValue<T>(false, default!));
-                return new(TryConvert(values, out var value) ? new RequestValue<T>(true, value) : null);
-            }
-
-            private static bool TryConvert(global::Microsoft.Extensions.Primitives.StringValues values, out T value)
-            {
-                value = default!;
-                var type = typeof(T);
-                var elementType = type.IsArray ? type.GetElementType()
-                    : type.IsGenericType && type.GetGenericTypeDefinition() == typeof(global::System.Collections.Generic.IEnumerable<>) ? type.GetGenericArguments()[0]
-                    : null;
-                if (elementType != null && elementType != typeof(byte))
-                {
-                    var array = global::System.Array.CreateInstance(elementType, values.Count);
-                    for (var i = 0; i < values.Count; i++)
-                    {
-                        if (!TryConvertOne(values[i] ?? "", elementType, out var item))
-                            return false;
-                        array.SetValue(item, i);
-                    }
-                    value = (T)(object)array;
-                    return true;
-                }
-                if (!TryConvertOne(values[0] ?? "", type, out var single) || single is not T converted)
-                    return false;
-                value = converted;
-                return true;
-            }
-
-            private static bool TryConvertOne(string text, global::System.Type type, out object? value)
-            {
-                try
-                {
-                    value = type == typeof(byte[])
-                        ? global::System.Convert.FromBase64String(text)
-                        : global::System.ComponentModel.TypeDescriptor.GetConverter(type).ConvertFromInvariantString(text);
-                    return value != null;
-                }
-                catch (global::System.Exception)
-                {
-                    value = null;
-                    return false;
-                }
-            }
-        }{{/if}}
     }
 {{/if}}
 }

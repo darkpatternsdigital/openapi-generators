@@ -1,4 +1,3 @@
-using System.Linq;
 using DarkPatterns.OpenApiCodegen.CSharp.MvcServer.Templates;
 using DarkPatterns.OpenApiCodegen.Handlebars.Templates;
 
@@ -19,9 +18,4 @@ public record MinimalApiTemplate(
 
 	// The same operations as the MVC output
 	ControllerOperation[] Operations
-)
-{
-	public bool HasBase64Params => Operations.Any(o => o.RequestBodies.Any(b => b.AllParams.Any(p => p.IsBase64)));
-	public bool HasEnumParams => Operations.Any(o => o.RequestBodies.Any(b => b.AllParams.Any(p => p.EnumType != null && !p.UsesRequestValue)));
-	public bool HasRequestValueParams => Operations.Any(o => o.RequestBodies.Any(b => b.AllParams.Any(p => p.UsesRequestValue)));
-}
+);

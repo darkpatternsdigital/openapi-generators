@@ -91,7 +91,6 @@ public record OperationParameter(
 	public bool IsOptionalParameter => (IsQueryParam || IsHeaderParam || IsCookieParam) && !Required;
 	// Minimal API reads cookies and optional query and header parameters itself, since its binding rejects empty values
 	public bool UsesRequestValue => IsCookieParam || IsOptionalParameter;
-	public string RequestValueSource => IsQueryParam ? "query" : IsHeaderParam ? "header" : "cookie";
 	public string NonNullableDataType => DataType.TrimEnd('?');
 
 	public bool HasMinLength => MinLength.HasValue;

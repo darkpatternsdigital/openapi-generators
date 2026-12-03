@@ -43,9 +43,9 @@ public class ValidationShould
 	[InlineData("exclusive=10", Invalid)]
 	public async Task Validate_parameters(string query, int expectedStatusCode)
 	{
-		var api = new Mock<INumbersApi>();
+		var api = new Mock<IGetNumbersHandler>();
 		api.Setup(a => a.GetNumbers(It.IsAny<IOptional<int>>(), It.IsAny<IOptional<int>>(), It.IsAny<IOptional<int>>(), It.IsAny<IOptional<int>>()))
-			.ReturnsAsync(INumbersApi.GetNumbersResult.NoContent());
+			.ReturnsAsync(IGetNumbersHandler.GetNumbersResult.NoContent());
 
 		await SendAsync(api, client => client.GetAsync("/validation/numbers?" + query), VerifyResponse(expectedStatusCode));
 	}
@@ -56,8 +56,8 @@ public class ValidationShould
 	[InlineData("10001", false)]
 	public async Task Validate_required_parameters(string id, bool valid)
 	{
-		var api = new Mock<ValidationMinMax.IColorsApi>();
-		api.Setup(a => a.GetColor(It.IsAny<long>())).ReturnsAsync(ValidationMinMax.IColorsApi.GetColorResult.Ok("red"));
+		var api = new Mock<ValidationMinMax.IGetColorHandler>();
+		api.Setup(a => a.GetColor(It.IsAny<long>())).ReturnsAsync(ValidationMinMax.IGetColorHandler.GetColorResult.Ok("red"));
 
 		await SendAsync(api, client => client.GetAsync("/validation-min-max/colors?id=" + id), VerifyResponse(valid || !Validates ? 200 : 400));
 	}
@@ -69,8 +69,8 @@ public class ValidationShould
 	[InlineData("""["a","a"]""", Invalid)]
 	public async Task Validate_array_bodies(string json, int expectedStatusCode)
 	{
-		var api = new Mock<IArraysApi>();
-		api.Setup(a => a.PostArray(It.IsAny<IEnumerable<string>>())).ReturnsAsync(IArraysApi.PostArrayResult.NoContent());
+		var api = new Mock<IPostArrayHandler>();
+		api.Setup(a => a.PostArray(It.IsAny<IEnumerable<string>>())).ReturnsAsync(IPostArrayHandler.PostArrayResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation/arrays", Json(json)), VerifyResponse(expectedStatusCode));
 	}
@@ -81,8 +81,8 @@ public class ValidationShould
 	[InlineData("""{"a":"1","b":"2","c":"3"}""", Invalid)]
 	public async Task Validate_object_bodies(string json, int expectedStatusCode)
 	{
-		var api = new Mock<IObjectsApi>();
-		api.Setup(a => a.PostObject(It.IsAny<Dictionary<string, string>>())).ReturnsAsync(IObjectsApi.PostObjectResult.NoContent());
+		var api = new Mock<IPostObjectHandler>();
+		api.Setup(a => a.PostObject(It.IsAny<Dictionary<string, string>>())).ReturnsAsync(IPostObjectHandler.PostObjectResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation/objects", Json(json)), VerifyResponse(expectedStatusCode));
 	}
@@ -96,8 +96,8 @@ public class ValidationShould
 	[InlineData("""{"multipleOfFive":5,"atLeastOne":1,"atMostTen":10,"tags":["a","b","c"]}""", Invalid)]
 	public async Task Validate_model_properties(string json, int expectedStatusCode)
 	{
-		var api = new Mock<IPropertiesApi>();
-		api.Setup(a => a.PostProperties(It.IsAny<Measurements>())).ReturnsAsync(IPropertiesApi.PostPropertiesResult.NoContent());
+		var api = new Mock<IPostPropertiesHandler>();
+		api.Setup(a => a.PostProperties(It.IsAny<Measurements>())).ReturnsAsync(IPostPropertiesHandler.PostPropertiesResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation/properties", Json(json)), VerifyResponse(expectedStatusCode));
 	}
@@ -110,8 +110,8 @@ public class ValidationShould
 	[InlineData("""{"count":11}""", Invalid)]
 	public async Task Validate_optional_model_properties(string json, int expectedStatusCode)
 	{
-		var api = new Mock<ValidationOptional.IJsonApi>();
-		api.Setup(a => a.PostJson(It.IsAny<ValidationOptional.OptionalValues>())).ReturnsAsync(ValidationOptional.IJsonApi.PostJsonResult.NoContent());
+		var api = new Mock<ValidationOptional.IPostJsonHandler>();
+		api.Setup(a => a.PostJson(It.IsAny<ValidationOptional.OptionalValues>())).ReturnsAsync(ValidationOptional.IPostJsonHandler.PostJsonResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation-optional/json", Json(json)), VerifyResponse(expectedStatusCode));
 	}
@@ -122,9 +122,9 @@ public class ValidationShould
 	[InlineData("a", Invalid)]
 	public async Task Validate_optional_form_fields_and_treat_empty_ones_as_missing(string name, int expectedStatusCode)
 	{
-		var api = new Mock<ValidationOptional.IFormApi>();
+		var api = new Mock<ValidationOptional.IPostFormHandler>();
 		api.Setup(a => a.PostForm(It.IsAny<IOptional<string>>(), It.IsAny<IOptional<string>>(), It.IsAny<IOptional<int>>(), It.IsAny<IOptional<string?>>()))
-			.ReturnsAsync(ValidationOptional.IFormApi.PostFormResult.NoContent());
+			.ReturnsAsync(ValidationOptional.IPostFormHandler.PostFormResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation-optional/form", new FormUrlEncodedContent(new Dictionary<string, string> { ["name"] = name })), VerifyResponse(expectedStatusCode));
 	}
@@ -133,7 +133,7 @@ public class ValidationShould
 	[Fact]
 	public async Task Report_each_invalid_property_by_its_JSON_name()
 	{
-		var api = new Mock<IPropertiesApi>(MockBehavior.Strict);
+		var api = new Mock<IPostPropertiesHandler>(MockBehavior.Strict);
 
 		await SendAsync(api, client => client.PostAsync("/validation/properties", Json("""{"multipleOfFive":7,"atLeastOne":0,"atMostTen":10,"tags":["a"]}""")), async response =>
 		{

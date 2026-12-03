@@ -55,14 +55,35 @@ public class MinimalApiShould
 	}
 
 	[Fact]
-	public void Generate_an_interface_and_a_map_method_per_group()
+	public void Generate_a_handler_per_operation_and_a_map_method_per_document()
 	{
 		var sources = DynamicCompilation.GetGeneratedSources("one-of.yaml", minimalApi: true);
 
-		var source = sources["DPD.Controller.IPetApi.cs"];
-		Assert.Contains("public interface IPetApi", source);
-		Assert.Contains("public static global::Microsoft.AspNetCore.Routing.RouteGroupBuilder MapPetApi(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)", source);
+		Assert.Equal(
+			["DPD.Controller.IAddDeclaredPetHandler.cs", "DPD.Controller.IAddPetHandler.cs", "DPD.Controller.IGetIdOrNameHandler.cs", "DPD.Controller.IGetRandomPetHandler.cs", "DPD.Controller.OneOfExampleApiEndpoints.cs"],
+			sources.Keys.Where(k => k.EndsWith("Handler.cs", StringComparison.Ordinal) || k.EndsWith("Endpoints.cs", StringComparison.Ordinal)).Order());
+		Assert.Contains("public interface IAddPetHandler", sources["DPD.Controller.IAddPetHandler.cs"]);
+		var endpoints = sources["DPD.Controller.OneOfExampleApiEndpoints.cs"];
+		Assert.Contains("public static global::Microsoft.AspNetCore.Routing.RouteGroupBuilder MapOneOfExampleApi(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)", endpoints);
+		Assert.Contains("[global::Microsoft.AspNetCore.Mvc.FromServices] IAddPetHandler __handler", endpoints);
 		Assert.DoesNotContain(sources.Keys, k => k.EndsWith("ControllerBase.cs"));
+	}
+
+	[Fact]
+	public void Not_repeat_Api_in_the_map_method_of_a_document_titled_API()
+	{
+		var result = GenerateMinimalApi("""
+			openapi: 3.0.3
+			info: { title: Pets API, version: 1.0.0 }
+			paths:
+			  /pets:
+			    get:
+			      operationId: listPets
+			      responses:
+			        '204': { description: OK }
+			""");
+
+		Assert.Contains(result.Sources, s => s.Key == "DPD.Controller.PetsApiEndpoints.cs" && s.SourceText.Contains(" MapPetsApi(", StringComparison.Ordinal));
 	}
 
 	[Fact]
@@ -71,7 +92,7 @@ public class MinimalApiShould
 		var sources = DynamicCompilation.GetGeneratedSources("headers.yaml", minimalApi: true);
 
 		// Redirect is a ControllerBase method, so the MVC output names the operation _Redirect
-		Assert.Contains("Task<RedirectResult> Redirect(", sources["DPD.Controller.IRedirectApi.cs"]);
+		Assert.Contains("Task<RedirectResult> Redirect(", sources["DPD.Controller.IRedirectHandler.cs"]);
 	}
 
 	[Fact]
@@ -129,7 +150,7 @@ public class MinimalApiShould
 			""");
 
 		Assert.Empty(result.Diagnostics);
-		var source = result.Sources.Single(s => s.Key == "DPD.Controller.IOptionalApi.cs").SourceText;
+		var source = result.Sources.Single(s => s.Key == "DPD.Controller.OptionalApiEndpoints.cs").SourceText;
 		Assert.Contains("AuthorizationEndpointConventionBuilderExtensions.AllowAnonymous(GetOptionalEndpoint);", source);
 		Assert.Contains("AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetOptionalEndpoint, \"Key\");", source);
 		Assert.DoesNotContain("RequireOpenApiSecurity", source);
@@ -207,7 +228,8 @@ public class MinimalApiShould
 
 		Assert.Empty(result.Diagnostics);
 		var keys = result.Sources.Select(s => s.Key).ToArray();
-		Assert.Contains("Endpoints.IDataApi.cs", keys);
+		Assert.Contains("Endpoints.IGetDataHandler.cs", keys);
+		Assert.Contains("Endpoints.SimpleTypesApiEndpoints.cs", keys);
 		Assert.Contains("Shared.GetDataResponse.cs", keys);
 		Assert.DoesNotContain(keys, k => k.EndsWith("ControllerBase.cs"));
 	}

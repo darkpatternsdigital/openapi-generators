@@ -4,15 +4,7 @@
 #pragma warning disable
 
 namespace {{PackageName}}
-{ {{#if Operations}}{{#if Summary}}
-    /// <summary>
-    /// {{linewrap Summary "
-    /// "}}
-    /// </summary>{{/if}}{{#if Description}}
-    /// <remarks>
-    /// {{linewrap Description "
-    /// "}}
-    /// </remarks>{{/if}}
+{ {{#if InterfaceName}}
     public interface {{InterfaceName}}
     {
         {{#each Operations as |Operation|}}{{#each RequestBodies as |RequestBody|}}{{#if Operation.Summary}}
@@ -90,11 +82,10 @@ namespace {{PackageName}}
                 new {{Name}}Result(result, headers);
         }
         {{/each}}
-    }
-
+    }{{else}}
     public static class {{EndpointsClassName}}
     {
-        /// <summary>Maps the routes of <see cref="{{InterfaceName}}"/>, which is resolved from the request's services</summary>
+        /// <summary>Maps the routes of the document. Each operation's handler interface is resolved from the request's services.</summary>
         /// <returns>The group of these routes, to add conventions such as authorization to all of them</returns>
         public static global::Microsoft.AspNetCore.Routing.RouteGroupBuilder {{MapMethodName}}(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
         {
@@ -122,8 +113,8 @@ namespace {{PackageName}}
                 }}{{#if HasMaxProperties}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.MaxProperties({{MaxProperties}}){{/if}}{{/if}}{{!
                 }}] {{#if UsesRequestValue}}global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<{{#if Required}}{{{DataType}}}{{else}}{{{NonNullableDataType}}}{{/if}}>{{else}}{{#if IsBase64}}global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.Base64Value{{#unless Required}}?{{/unless}}{{else}}{{#if EnumType}}global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<{{{EnumType}}}>{{#if DataTypeEnumerable}}[]{{/if}}{{#unless Required}}?{{/unless}}{{else}}{{{DataType}}}{{#if Optional}}{{#unless DataTypeNullable}}?{{/unless}}{{/if}}{{/if}}{{/if}}{{/if}} {{ParamName}},
                 {{/each}}global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] {{@root.InterfaceName}} __api
-            ) => {{#if RequestBody.RequiresBodyFromRequest}}__httpRequest.ContentType == null ? {{@root.InterfaceName}}.{{Operation.Name}}Result.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(415)) : {{/if}}await __api.{{RequestBody.Name}}({{#each RequestBody.AllParams}}{{#if IsReadFromRequest}}{{!
+                [global::Microsoft.AspNetCore.Mvc.FromServices] I{{Operation.Name}}Handler __handler
+            ) => {{#if RequestBody.RequiresBodyFromRequest}}__httpRequest.ContentType == null ? I{{Operation.Name}}Handler.{{Operation.Name}}Result.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(415)) : {{/if}}await __handler.{{RequestBody.Name}}({{#each RequestBody.AllParams}}{{#if IsReadFromRequest}}{{!
                 Text and binary bodies are read from the request. A request without a Content-Type gets 415 when one is required, as in MVC.
                 }}{{#unless Required}}__httpRequest.ContentType == null ? null : global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<{{{DataType}}}>({{/unless}}{{#if IsTextBodyParam}}await new global::System.IO.StreamReader(__httpRequest.Body).ReadToEndAsync(){{else}}__httpRequest.Body{{/if}}{{#unless Required}}){{/unless}}{{else}}{{#if UsesRequestValue}}{{#if Required}}{{ParamName}}.Value{{else}}{{ParamName}}.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<{{{NonNullableDataType}}}>({{ParamName}}.Value) : null{{/if}}{{else}}{{#if Optional}}{{#if IsBodyParam}}{{!
                 An optional body binds null when the request has none. A nullable body can also be

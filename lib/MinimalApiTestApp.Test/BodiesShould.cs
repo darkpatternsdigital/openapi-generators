@@ -19,10 +19,10 @@ public class BodiesShould
 	public async Task Bind_form_fields()
 	{
 		(string Name, IOptional<string>? Tag, bool HasIdTag)? request = null;
-		var api = new Mock<Form.IBasicApi>();
+		var api = new Mock<Form.IPostBasicFormHandler>();
 		api.Setup(a => a.PostBasicForm(It.IsAny<string>(), It.IsAny<IOptional<string>>(), It.IsAny<bool>()))
 			.Callback((string name, IOptional<string> tag, bool hasIdTag) => request = (name, tag, hasIdTag))
-			.ReturnsAsync(Form.IBasicApi.PostBasicFormResult.Ok(17));
+			.ReturnsAsync(Form.IPostBasicFormHandler.PostBasicFormResult.Ok(17));
 
 		await SendAsync(api, client => client.PostAsync("/form/basic", new FormUrlEncodedContent(new Dictionary<string, string>
 		{
@@ -68,7 +68,7 @@ public class BodiesShould
 	public async Task Reject_a_form_without_a_body()
 	{
 		// MVC calls the action with every optional field missing; Minimal API rejects a [FromForm] request without a body
-		var api = new Mock<ValidationOptional.IFormApi>(MockBehavior.Strict);
+		var api = new Mock<ValidationOptional.IPostFormHandler>(MockBehavior.Strict);
 
 		await SendAsync(api, client => client.PostAsync("/validation-optional/form", new FormUrlEncodedContent(new Dictionary<string, string>())),
 			VerifyResponse(400));
@@ -78,7 +78,7 @@ public class BodiesShould
 	public async Task Reject_a_form_field_that_cannot_be_parsed()
 	{
 		// MVC calls the action with a model state error; Minimal API rejects the request
-		var api = new Mock<ValidationOptional.IFormApi>(MockBehavior.Strict);
+		var api = new Mock<ValidationOptional.IPostFormHandler>(MockBehavior.Strict);
 
 		await SendAsync(api, client => client.PostAsync("/validation-optional/form", new FormUrlEncodedContent(new Dictionary<string, string> { ["count"] = "abc" })),
 			VerifyResponse(400));
@@ -87,10 +87,10 @@ public class BodiesShould
 	private static async Task PostOptionalForm(Dictionary<string, string> fields, System.Action<(IOptional<string>? Name, IOptional<string>? Code, IOptional<int>? Count, IOptional<string?>? Note)> assertRequest)
 	{
 		(IOptional<string>? Name, IOptional<string>? Code, IOptional<int>? Count, IOptional<string?>? Note)? request = null;
-		var api = new Mock<ValidationOptional.IFormApi>();
+		var api = new Mock<ValidationOptional.IPostFormHandler>();
 		api.Setup(a => a.PostForm(It.IsAny<IOptional<string>>(), It.IsAny<IOptional<string>>(), It.IsAny<IOptional<int>>(), It.IsAny<IOptional<string?>>()))
 			.Callback((IOptional<string> name, IOptional<string> code, IOptional<int> count, IOptional<string?> note) => request = (name, code, count, note))
-			.ReturnsAsync(ValidationOptional.IFormApi.PostFormResult.NoContent());
+			.ReturnsAsync(ValidationOptional.IPostFormHandler.PostFormResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation-optional/form", new FormUrlEncodedContent(fields)), VerifyResponse(204));
 
@@ -103,8 +103,8 @@ public class BodiesShould
 	[InlineData("sessionId=s-1", null)]
 	public async Task Bind_cookie_parameters(string cookie, string? theme)
 	{
-		var api = new Mock<CookieParameters.ISessionApi>();
-		api.Setup(a => a.GetSession("s-1", theme == null ? null! : Optional.Create(theme))).ReturnsAsync(CookieParameters.ISessionApi.GetSessionResult.Ok("s-1"));
+		var api = new Mock<CookieParameters.IGetSessionHandler>();
+		api.Setup(a => a.GetSession("s-1", theme == null ? null! : Optional.Create(theme))).ReturnsAsync(CookieParameters.IGetSessionHandler.GetSessionResult.Ok("s-1"));
 
 		await SendAsync(api, client => client.SendAsync(new HttpRequestMessage(HttpMethod.Get, "/cookie-parameters/session") { Headers = { { "Cookie", cookie } } }),
 			VerifyResponse(200, "application/json", "\"s-1\""));
@@ -113,7 +113,7 @@ public class BodiesShould
 	[Fact]
 	public async Task Reject_a_missing_required_cookie_parameter()
 	{
-		var api = new Mock<CookieParameters.ISessionApi>(MockBehavior.Strict);
+		var api = new Mock<CookieParameters.IGetSessionHandler>(MockBehavior.Strict);
 
 		await SendAsync(api, client => client.GetAsync("/cookie-parameters/session"), VerifyResponse(400));
 	}
@@ -121,8 +121,8 @@ public class BodiesShould
 	[Fact]
 	public async Task Read_text_bodies()
 	{
-		var api = new Mock<RequestBodies.ITextApi>();
-		api.Setup(a => a.PostText("hello")).ReturnsAsync(RequestBodies.ITextApi.PostTextResult.Ok("hello"));
+		var api = new Mock<RequestBodies.IPostTextHandler>();
+		api.Setup(a => a.PostText("hello")).ReturnsAsync(RequestBodies.IPostTextHandler.PostTextResult.Ok("hello"));
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/text", new StringContent("hello", Encoding.UTF8, "text/plain")),
 			VerifyResponse(200));
@@ -132,14 +132,14 @@ public class BodiesShould
 	public async Task Read_binary_bodies()
 	{
 		byte[]? body = null;
-		var api = new Mock<RequestBodies.IBinaryApi>();
+		var api = new Mock<RequestBodies.IPostBinaryHandler>();
 		api.Setup(a => a.PostBinary(It.IsAny<Stream>()))
 			.Returns(async (Stream stream) =>
 			{
 				using var copy = new MemoryStream();
 				await stream.CopyToAsync(copy);
 				body = copy.ToArray();
-				return RequestBodies.IBinaryApi.PostBinaryResult.Ok(body.Length);
+				return RequestBodies.IPostBinaryHandler.PostBinaryResult.Ok(body.Length);
 			});
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/binary", new ByteArrayContent([1, 2, 3]) { Headers = { { "Content-Type", "application/octet-stream" } } }),
@@ -150,7 +150,7 @@ public class BodiesShould
 	[Fact]
 	public async Task Reject_a_missing_required_body()
 	{
-		var api = new Mock<RequestBodies.ITextApi>(MockBehavior.Strict);
+		var api = new Mock<RequestBodies.IPostTextHandler>(MockBehavior.Strict);
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/text", null), VerifyResponse(415));
 	}
@@ -161,10 +161,10 @@ public class BodiesShould
 	public async Task Bind_an_optional_body(bool send)
 	{
 		IOptional<RequestBodies.Note>? body = null;
-		var api = new Mock<RequestBodies.IOptionalApi>();
+		var api = new Mock<RequestBodies.IPostOptionalHandler>();
 		api.Setup(a => a.PostOptional(It.IsAny<IOptional<RequestBodies.Note>>()))
 			.Callback((IOptional<RequestBodies.Note> value) => body = value)
-			.ReturnsAsync(RequestBodies.IOptionalApi.PostOptionalResult.NoContent());
+			.ReturnsAsync(RequestBodies.IPostOptionalHandler.PostOptionalResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/optional", send ? JsonContent.Create(new { text = "note" }) : null),
 			VerifyResponse(204));
@@ -178,8 +178,8 @@ public class BodiesShould
 	[Fact]
 	public async Task Select_the_operation_for_the_JSON_media_type_of_several()
 	{
-		var api = new Mock<RequestBodies.IMultipleApi>(MockBehavior.Strict);
-		api.Setup(a => a.PostMultipleapplicationJson(new RequestBodies.Note("json"))).ReturnsAsync(RequestBodies.IMultipleApi.PostMultipleResult.NoContent());
+		var api = new Mock<RequestBodies.IPostMultipleHandler>(MockBehavior.Strict);
+		api.Setup(a => a.PostMultipleapplicationJson(new RequestBodies.Note("json"))).ReturnsAsync(RequestBodies.IPostMultipleHandler.PostMultipleResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/multiple", JsonContent.Create(new { text = "json" })),
 			VerifyResponse(204));
@@ -188,8 +188,8 @@ public class BodiesShould
 	[Fact]
 	public async Task Select_the_operation_for_the_form_media_type_of_several()
 	{
-		var api = new Mock<RequestBodies.IMultipleApi>(MockBehavior.Strict);
-		api.Setup(a => a.PostMultipleapplicationXWwwFormUrlencoded("form")).ReturnsAsync(RequestBodies.IMultipleApi.PostMultipleResult.NoContent());
+		var api = new Mock<RequestBodies.IPostMultipleHandler>(MockBehavior.Strict);
+		api.Setup(a => a.PostMultipleapplicationXWwwFormUrlencoded("form")).ReturnsAsync(RequestBodies.IPostMultipleHandler.PostMultipleResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/multiple", new FormUrlEncodedContent(new Dictionary<string, string> { ["text"] = "form" })),
 			VerifyResponse(204));
@@ -198,7 +198,7 @@ public class BodiesShould
 	[Fact]
 	public async Task Reject_media_types_not_listed()
 	{
-		var api = new Mock<RequestBodies.IMultipleApi>(MockBehavior.Strict);
+		var api = new Mock<RequestBodies.IPostMultipleHandler>(MockBehavior.Strict);
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/multiple", new StringContent("text", Encoding.UTF8, "text/plain")),
 			VerifyResponse(415));

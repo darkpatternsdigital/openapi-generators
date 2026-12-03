@@ -14,9 +14,9 @@ public class EnumsShould
 	[Fact]
 	public async Task Bind_enum_query_parameters_by_their_schema_values()
 	{
-		var api = new Mock<Enum.IRockPaperScissorsQueryApi>();
+		var api = new Mock<Enum.IPlayRockPaperScissorsQueryHandler>();
 		api.Setup(a => a.PlayRockPaperScissorsQuery(Enum.Option.Rock, Enum.Option.Scissors))
-			.ReturnsAsync(Enum.IRockPaperScissorsQueryApi.PlayRockPaperScissorsQueryResult.Ok(Enum.PlayRockPaperScissorsQueryResponse.Player1));
+			.ReturnsAsync(Enum.IPlayRockPaperScissorsQueryHandler.PlayRockPaperScissorsQueryResult.Ok(Enum.PlayRockPaperScissorsQueryResponse.Player1));
 
 		await SendAsync(api, client => client.GetAsync("/enum/rock-paper-scissors-query?player1=rock&player2=scissors"),
 			VerifyResponse(200, "application/json", "\"player1\""));
@@ -25,9 +25,9 @@ public class EnumsShould
 	[Fact]
 	public async Task Bind_enum_values_that_are_not_valid_identifiers()
 	{
-		var api = new Mock<Enum.IDifficultEnumApi>();
+		var api = new Mock<Enum.IDifficultQueryStringEnumHandler>();
 		api.Setup(a => a.DifficultQueryStringEnum(Enum.DifficultQueryStringEnumEnum.PlayerOne))
-			.ReturnsAsync(Enum.IDifficultEnumApi.DifficultQueryStringEnumResult.Ok("ok"));
+			.ReturnsAsync(Enum.IDifficultQueryStringEnumHandler.DifficultQueryStringEnumResult.Ok("ok"));
 
 		await SendAsync(api, client => client.GetAsync("/enum/difficult-enum?enum=player%20one"),
 			VerifyResponse(200));
@@ -40,7 +40,7 @@ public class EnumsShould
 	[InlineData("lizard")]
 	public async Task Reject_values_that_are_not_in_the_enum(string value)
 	{
-		var api = new Mock<Enum.IRockPaperScissorsQueryApi>(MockBehavior.Strict);
+		var api = new Mock<Enum.IPlayRockPaperScissorsQueryHandler>(MockBehavior.Strict);
 
 		await SendAsync(api, client => client.GetAsync($"/enum/rock-paper-scissors-query?player1={value}&player2=rock"),
 			VerifyResponse(400));
@@ -49,9 +49,9 @@ public class EnumsShould
 	[Fact]
 	public async Task Bind_enums_in_JSON_bodies_by_their_schema_values()
 	{
-		var api = new Mock<Enum.IRockPaperScissorsApi>();
+		var api = new Mock<Enum.IPlayRockPaperScissorsHandler>();
 		api.Setup(a => a.PlayRockPaperScissors(new(Enum.Option.Paper, Enum.Option.Rock)))
-			.ReturnsAsync(Enum.IRockPaperScissorsApi.PlayRockPaperScissorsResult.Ok(Enum.PlayRockPaperScissorsResponse.Player1));
+			.ReturnsAsync(Enum.IPlayRockPaperScissorsHandler.PlayRockPaperScissorsResult.Ok(Enum.PlayRockPaperScissorsResponse.Player1));
 
 		await SendAsync(api, client => client.PostAsync("/enum/rock-paper-scissors", new StringContent("""{ "player1": "paper", "player2": "rock" }""", Encoding.UTF8, "application/json")),
 			VerifyResponse(200, "application/json", "\"player1\""));

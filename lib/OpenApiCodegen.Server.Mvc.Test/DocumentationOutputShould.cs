@@ -37,7 +37,7 @@ public class DocumentationOutputShould
 
 	[Theory]
 	[InlineData(false, "DefaultControllerBase.cs")]
-	[InlineData(true, "IDefaultApi.cs")]
+	[InlineData(true, "IGetDefaultHandler.cs")]
 	public void Document_the_default_response_with_its_description(bool minimalApi, string fileName)
 	{
 		var source = DynamicCompilation.GetGeneratedSources("oas-server-responses.yml", minimalApi: minimalApi)

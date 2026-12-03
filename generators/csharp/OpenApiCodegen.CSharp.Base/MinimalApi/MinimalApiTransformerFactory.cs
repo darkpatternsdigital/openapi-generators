@@ -15,19 +15,9 @@ public class MinimalApiTransformerFactory(TransformSettings settings)
 		var handlebarsFactory = new HandlebarsFactory(MinimalApiHandlebarsTemplateProcess.CreateHandlebars);
 		var transformer = new CSharpMinimalApiTransformer(settings, document, options, handlebarsFactory);
 
-		// Grouped as the MVC output groups controllers
-		var operationGrouping =
-			new PathControllerSourceTransformer(settings.SchemaRegistry, document, transformer, (operation, path) =>
-			{
-				var key = $"x-{options.Extensions.ControllerName}";
-				return operation.Extensions.TryGetValue(key, out var opOverride) ? opOverride?.GetValue<string>()
-					: path.Extensions.TryGetValue(key, out var pathOverride) ? pathOverride?.GetValue<string>()
-					: null;
-			});
-
 		var result = new CompositeOpenApiSourceProvider([
 			new DiagnosticOnlySourceProvider(parseResult.Diagnostics),
-			operationGrouping,
+			transformer,
 		]);
 
 		return new SafeSourceProvider(result, (ex) =>

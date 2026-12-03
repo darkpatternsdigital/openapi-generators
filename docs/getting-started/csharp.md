@@ -47,7 +47,7 @@ add `Namespace` or `Link` metadata. See
 | Item | Generates |
 | :--- | :-------- |
 | `OpenApiSchemaMvcServer` | Abstract controllers, models, an `AddOpenApi…` service registration method and security policies |
-| `OpenApiSchemaMinimalApi` | A Minimal API server: an interface and a `Map…` method for each group of operations, and models. See [Minimal API server](../reference/csharp-minimal-api.md) |
+| `OpenApiSchemaMinimalApi` | A Minimal API server: a handler interface for each operation, a `Map…Api` method for the document, and models. See [Minimal API server](../reference/csharp-minimal-api.md) |
 | `OpenApiSchemaClient` | Extension methods on `HttpMessageInvoker` (and so `HttpClient`) for each operation, and models |
 | `OpenApiSchemaWebhookClient` | Extension methods for calling the document's webhooks and callbacks, and models |
 | `OpenApiSchemaModels` | Only the models in `components/schemas`, for documents shared by other documents |

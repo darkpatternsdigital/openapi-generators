@@ -26,41 +26,45 @@ and `SchemaId`. See [MSBuild items and metadata](./csharp-msbuild.md).
 
 ## Implementing the API
 
-Operations are grouped by path, as the MVC output groups them into controllers.
-For each group, the generator writes:
+For each operation, the generator writes a handler interface, such as
+`IFindPetsHandler` for `operationId: findPets`. It has one method, or one for
+each content type when the request body has several. The operation's result
+type is nested in it, such as `IFindPetsHandler.FindPetsResult`. The result
+type has a factory method for each documented response, and `Unsafe` for any
+other `IResult`. Like MVC's `…ActionResult`, it has `Headers` and
+`UnderlyingResult` for tests.
 
-- An interface, such as `IPetsApi`, with a method for each operation.
-- A result type for each operation, nested in the interface, such as
-  `IPetsApi.FindPetsResult`. It has a factory method for each documented
-  response, and `Unsafe` for any other `IResult`. Like MVC's `…ActionResult`,
-  it has `Headers` and `UnderlyingResult` for tests.
-- A `Map{Group}` extension method on `IEndpointRouteBuilder`, such as
-  `MapPetsApi`, that maps every route of the group.
+For each document, the generator writes one `Map…Api` extension method on
+`IEndpointRouteBuilder`, named after the document's `info.title`, that maps
+every route of the document. A document titled `Petstore` gets
+`MapPetstoreApi`.
 
-Implement the interface and register it with the services. Each request
-resolves it from the request's services, so it can be scoped:
+Implement each handler interface and register it with the services. Each
+request resolves its operation's handler from the request's services, so a
+handler can be scoped:
 
 ```csharp
-public class PetsApi(PetStore store) : IPetsApi
+public class FindPetsHandler(PetStore store) : IFindPetsHandler
 {
-	public async Task<IPetsApi.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit)
+	public async Task<IFindPetsHandler.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit)
 	{
 		var pets = await store.FindPets(tags, limit);
-		return IPetsApi.FindPetsResult.Ok(pets);
+		return IFindPetsHandler.FindPetsResult.Ok(pets);
 	}
 }
 ```
 
 ```csharp
-builder.Services.AddScoped<IPetsApi, PetsApi>();
+builder.Services.AddScoped<IFindPetsHandler, FindPetsHandler>();
 
 var app = builder.Build();
-app.MapPetsApi();
+app.MapPetstoreApi();
 ```
 
-The `Map…` method returns the group's `RouteGroupBuilder`, so you can add
+The `Map…Api` method returns the document's `RouteGroupBuilder`, so you can add
 conventions to all of its routes, such as `RequireRateLimiting(…)` or
-`DisableAntiforgery()`.
+`DisableAntiforgery()`. Unlike the MVC output, operations aren't grouped into
+controllers, so `x-dotnet-mvc-server-controller` doesn't apply.
 
 ## Optional values
 
@@ -114,10 +118,10 @@ other generators.
 Endpoints with `application/x-www-form-urlencoded` bodies bind form fields
 with `[FromForm]`, which ASP.NET Core protects from cross-site request forgery.
 Either set up antiforgery (`AddAntiforgery()` and `UseAntiforgery()`), or turn
-it off for the group:
+it off for the document:
 
 ```csharp
-app.MapPetsApi().DisableAntiforgery();
+app.MapPetstoreApi().DisableAntiforgery();
 ```
 
 Without either, form requests fail with 500 Internal Server Error.

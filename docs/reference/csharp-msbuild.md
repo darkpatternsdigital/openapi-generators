@@ -8,7 +8,7 @@ files from items in your project file.
 | Item | What it does |
 | :--- | :----------- |
 | `OpenApiSchemaMvcServer` | Generates abstract MVC controllers, an `AddOpenApi<Title>` service registration method, security policies and the models they use. |
-| `OpenApiSchemaMinimalApi` | Generates a [Minimal API server](./csharp-minimal-api.md): an interface and a `Map…` method for each group of operations, a result type for each operation, and the models they use. |
+| `OpenApiSchemaMinimalApi` | Generates a [Minimal API server](./csharp-minimal-api.md): a handler interface and result type for each operation, a `Map…Api` method that maps the document's routes, and the models they use. |
 | `OpenApiSchemaClient` | Generates extension methods on `HttpMessageInvoker` for each operation, and the models they use. |
 | `OpenApiSchemaWebhookClient` | Generates extension methods for calling the document's webhooks and callbacks, and the models they use. |
 | `OpenApiSchemaModels` | Generates every schema in the document's `components/schemas`, named as in a server or client, without any operations. Use it for OpenAPI documents that other documents reference for shared schemas. |

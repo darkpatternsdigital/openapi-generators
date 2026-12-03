@@ -19,12 +19,20 @@ internal static class Utilities
 		Environment.SetEnvironmentVariable("DOTNET_hostBuilder__reloadConfigOnChange", "false");
 	}
 
-	/// <summary>Sends a request to the test app, with <paramref name="api"/> as the implementation of its handler interface</summary>
-	public static async Task SendAsync<TApi>(Mock<TApi> api, Func<HttpClient, Task<HttpResponseMessage>> request, Func<HttpResponseMessage, Task> assertResponse)
-		where TApi : class
+	/// <summary>Sends a request to the test app, with <paramref name="handler"/> as the implementation of its handler interface</summary>
+	public static Task SendAsync<THandler>(Mock<THandler> handler, Func<HttpClient, Task<HttpResponseMessage>> request, Func<HttpResponseMessage, Task> assertResponse)
+		where THandler : class =>
+		SendAsync([handler], request, assertResponse);
+
+	/// <summary>Sends a request to the test app, with each of <paramref name="handlers"/> as the implementation of its handler interface</summary>
+	public static async Task SendAsync(Mock[] handlers, Func<HttpClient, Task<HttpResponseMessage>> request, Func<HttpResponseMessage, Task> assertResponse)
 	{
 		using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
-			builder.ConfigureTestServices(services => services.AddSingleton(api.Object)));
+			builder.ConfigureTestServices(services =>
+			{
+				foreach (var handler in handlers)
+					services.AddSingleton(handler.GetType().GetGenericArguments()[0], handler.Object);
+			}));
 		// Redirects are responses to check, not to follow
 		using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
 		using var response = await request(client);

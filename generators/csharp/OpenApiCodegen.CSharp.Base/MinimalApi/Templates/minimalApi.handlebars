@@ -4,15 +4,7 @@
 #pragma warning disable
 
 namespace {{PackageName}}
-{ {{#if Operations}}{{#if Summary}}
-    /// <summary>
-    /// {{linewrap Summary "
-    /// "}}
-    /// </summary>{{/if}}{{#if Description}}
-    /// <remarks>
-    /// {{linewrap Description "
-    /// "}}
-    /// </remarks>{{/if}}
+{ {{#if InterfaceName}}
     public interface {{InterfaceName}}
     {
         {{#each Operations as |Operation|}}{{#each RequestBodies as |RequestBody|}}{{#if Operation.Summary}}
@@ -144,11 +136,10 @@ namespace {{PackageName}}
                 new {{Name}}Result(result, headers);
         }
         {{/each}}
-    }
-
+    }{{else}}
     public static class {{EndpointsClassName}}
     {
-        /// <summary>Maps the routes of <see cref="{{InterfaceName}}"/>, which is resolved from the request's services</summary>
+        /// <summary>Maps the routes of the document. Each operation's handler interface is resolved from the request's services.</summary>
         /// <returns>The group of these routes, to add conventions such as authorization to all of them</returns>
         public static global::Microsoft.AspNetCore.Routing.RouteGroupBuilder {{MapMethodName}}(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
         {
@@ -163,8 +154,8 @@ namespace {{PackageName}}
                 }}{{#if IsBodyParam}}global::Microsoft.AspNetCore.Mvc.FromBody{{#unless Required}}(EmptyBodyBehavior = global::Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow){{/unless}}{{/if}}{{!
                 }}] {{#if IsBase64}}Base64Value{{#unless Required}}?{{/unless}}{{else}}{{#if EnumType}}EnumValue<{{{EnumType}}}>{{#if DataTypeEnumerable}}[]{{/if}}{{#unless Required}}?{{/unless}}{{else}}{{{DataType}}}{{#if Optional}}{{#unless DataTypeNullable}}?{{/unless}}{{/if}}{{/if}}{{/if}} {{ParamName}},
                 {{/each}}global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] {{@root.InterfaceName}} __api
-            ) => await __api.{{RequestBody.Name}}({{#each RequestBody.AllParams}}{{#if Optional}}{{#if IsBodyParam}}{{!
+                [global::Microsoft.AspNetCore.Mvc.FromServices] I{{Operation.Name}}Handler __handler
+            ) => await __handler.{{RequestBody.Name}}({{#each RequestBody.AllParams}}{{#if Optional}}{{#if IsBodyParam}}{{!
                 An optional body binds null when the request has none. A nullable body can also be
                 sent as JSON null, so check for content.
                 }}{{#if DataTypeNullable}}__httpRequest.ContentType == null || __httpRequest.ContentLength == 0 ? null : global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<{{{DataType}}}>({{ParamName}}){{else

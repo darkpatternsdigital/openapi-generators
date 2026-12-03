@@ -14,23 +14,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp
 		// Each handler interface is resolved per request, so tests register their own implementations
 		public static void MapTestApis(this IEndpointRouteBuilder endpoints)
 		{
-			Headers.InfoApiEndpoints.MapInfoApi(endpoints);
-			Headers.RedirectApiEndpoints.MapRedirectApi(endpoints);
-			HttpMethods.ItemsIdApiEndpoints.MapItemsIdApi(endpoints);
-			HttpTrace.ItemsApiEndpoints.MapItemsApi(endpoints);
-			Enum.DifficultEnumApiEndpoints.MapDifficultEnumApi(endpoints);
 			Enum.RockPaperScissorsApiEndpoints.MapRockPaperScissorsApi(endpoints);
-			Enum.RockPaperScissorsQueryApiEndpoints.MapRockPaperScissorsQueryApi(endpoints);
-			OneOf.DeclaredPetApiEndpoints.MapDeclaredPetApi(endpoints);
-			OneOf.IdOrNameApiEndpoints.MapIdOrNameApi(endpoints);
-			OneOf.PetApiEndpoints.MapPetApi(endpoints);
-			PathLevelParameters.WidgetsWidgetIdApiEndpoints.MapWidgetsWidgetIdApi(endpoints);
-			Responses.DefaultApiEndpoints.MapDefaultApi(endpoints);
-			Responses.HeadersApiEndpoints.MapHeadersApi(endpoints);
-			Responses.MediaTypesApiEndpoints.MapMediaTypesApi(endpoints);
-			Responses.RangesApiEndpoints.MapRangesApi(endpoints);
-			Responses.RefApiEndpoints.MapRefApi(endpoints);
-			ResponseMediaTypes.ReportApiEndpoints.MapReportApi(endpoints);
+			Headers.HeadersSampleApiEndpoints.MapHeadersSampleApi(endpoints);
+			HttpMethods.HttpMethodsApiEndpoints.MapHttpMethodsApi(endpoints);
+			HttpTrace.HttpTraceApiEndpoints.MapHttpTraceApi(endpoints);
+			OneOf.OneOfExampleApiEndpoints.MapOneOfExampleApi(endpoints);
+			PathLevelParameters.PathLevelParametersApiEndpoints.MapPathLevelParametersApi(endpoints);
+			ResponseMediaTypes.ResponseMediaTypesApiEndpoints.MapResponseMediaTypesApi(endpoints);
+			Responses.ResponsesApiEndpoints.MapResponsesApi(endpoints);
 		}
 	}
 }

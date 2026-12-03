@@ -135,8 +135,9 @@ Without either, form requests fail with 500 Internal Server Error.
 
 ## Known gaps
 
-- Cookies and optional query and header parameters bind through generated code
-  rather than ASP.NET Core's binding attributes, so they're missing from OpenAPI
-  documents that ASP.NET Core generates from the endpoints.
+- Cookies and optional query and header parameters bind through `RequestValue<T>`
+  from `DarkPatterns.OpenApiCodegen.AspNetCore.Extensions` rather than ASP.NET
+  Core's binding attributes, so they're missing from OpenAPI documents that
+  ASP.NET Core generates from the endpoints.
 - `multipart/form-data` bodies are bound as JSON, as in the MVC output.
 - Native AOT isn't supported yet.

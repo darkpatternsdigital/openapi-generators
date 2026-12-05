@@ -266,7 +266,7 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 		var singleContentType = argument.Builder?.Operation.RequestBody?.Content?.Count is not > 1;
 
 		var mediaTypeSchemaInfo = mediaType.Schema?.ResolveSchemaInfo();
-		argument.Builder?.RequestBodies.Add(OperationRequestBodyFactory(argument.Builder?.OperationId + (singleContentType ? "" : mimeType), mimeType, isForm ? GetFormParams() : GetStandardParams()));
+		argument.Builder?.RequestBodies.Add(OperationRequestBodyFactory(argument.Builder?.OperationId + (singleContentType ? "" : mimeType), mimeType, isForm ? GetFormParams() : GetStandardParams(), bodyRequired));
 
 		IEnumerable<OperationParameter> GetFormParams() =>
 			from param in mediaTypeSchemaInfo?.TryGetAnnotation<PropertiesKeyword>()?.Properties
@@ -298,7 +298,8 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 				MultipleOf: info?.TryGetAnnotation<MultipleOfKeyword>()?.Value,
 				UniqueItems: info?.TryGetAnnotation<UniqueItemsKeyword>()?.MustBeUnique ?? false,
 				MinProperties: info?.TryGetAnnotation<MinPropertiesKeyword>()?.Value,
-				MaxProperties: info?.TryGetAnnotation<MaxPropertiesKeyword>()?.Value
+				MaxProperties: info?.TryGetAnnotation<MaxPropertiesKeyword>()?.Value,
+				EnumType: ToEnumType(param.Value)
 			);
 		IEnumerable<OperationParameter> GetStandardParams() =>
 			from ct in new[] { mediaType }
@@ -338,12 +339,13 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 			);
 	}
 
-	private Func<OperationParameter[], OperationRequestBody> OperationRequestBodyFactory(string operationName, string? requestBodyMimeType, IEnumerable<OperationParameter> parameters)
+	private Func<OperationParameter[], OperationRequestBody> OperationRequestBodyFactory(string operationName, string? requestBodyMimeType, IEnumerable<OperationParameter> parameters, bool bodyRequired = false)
 	{
 		return sharedParams => new Templates.OperationRequestBody(
 				Name: CSharpNaming.ToTitleCaseIdentifier(operationName, options.ReservedIdentifiers()),
 				RequestBodyType: requestBodyMimeType,
-				AllParams: sharedParams.Concat(parameters)
+				AllParams: sharedParams.Concat(parameters),
+				BodyRequired: bodyRequired
 			);
 	}
 

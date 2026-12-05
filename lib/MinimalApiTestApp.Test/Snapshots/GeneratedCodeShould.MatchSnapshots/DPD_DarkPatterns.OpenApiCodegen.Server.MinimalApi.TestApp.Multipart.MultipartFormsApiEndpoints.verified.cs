@@ -25,6 +25,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IUploadHandler? __handler
             ) => __handler is null ? IUploadHandler.UploadResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.Upload(uploadBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(UploadEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart.UploadRequest), false, "multipart/form-data");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(UploadEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-multipart.yml#/paths/~1fields/post
@@ -33,6 +34,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostFieldsHandler? __handler
             ) => __handler is null ? IPostFieldsHandler.PostFieldsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostFields(postFieldsBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostFieldsEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart.PostFieldsRequest), false, "multipart/form-data");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostFieldsEndpoint, 200, typeof(string), "application/json");
             
             return group;

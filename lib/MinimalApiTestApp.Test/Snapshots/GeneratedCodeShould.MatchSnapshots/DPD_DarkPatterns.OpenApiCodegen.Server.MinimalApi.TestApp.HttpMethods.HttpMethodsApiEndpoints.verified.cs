@@ -34,6 +34,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPutItemHandler? __handler
             ) => __handler is null ? IPutItemHandler.PutItemResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PutItem(id, putItemBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PutItemEndpoint, typeof(string), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PutItemEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-http-methods.yml#/paths/~1items~1{id}/post
@@ -43,6 +44,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostItemHandler? __handler
             ) => __handler is null ? IPostItemHandler.PostItemResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostItem(id, postItemBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostItemEndpoint, typeof(string), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostItemEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-http-methods.yml#/paths/~1items~1{id}/delete
@@ -60,6 +62,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPatchItemHandler? __handler
             ) => __handler is null ? IPatchItemHandler.PatchItemResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PatchItem(id, patchItemBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PatchItemEndpoint, typeof(string), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PatchItemEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-http-methods.yml#/paths/~1items~1{id}/head

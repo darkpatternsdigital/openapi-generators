@@ -13,7 +13,7 @@ namespace DarkPatterns.OpenApiCodegen.CSharp;
 /// </summary>
 public class MinimalApiShould
 {
-	// JSON bodies and path, query and header parameters; forms, text and binary bodies and cookies come later
+	// The same documents as ComprehensiveTransformsShould
 	[Theory]
 	[InlineData("all-of.yaml")]
 	[InlineData("enum.yaml")]
@@ -33,6 +33,22 @@ public class MinimalApiShould
 	[InlineData("oas-server-responses.yml")]
 	[InlineData("oas-server-validation.yml")]
 	[InlineData("oas-server-no-operation-id-body.yml")]
+	[InlineData("form.yaml")]
+	[InlineData("validation-optional.yaml")]
+	[InlineData("nullable-vs-optional-legacy.yaml")]
+	[InlineData("oas-server-cookie-parameters.yml")]
+	[InlineData("oas-server-request-bodies.yml")]
+	[InlineData("form-and-cookie-types.yaml")]
+	[InlineData("oas-server-multipart.yml")]
+	[InlineData("oas-server-parameter-styles.yml")]
+	[InlineData("oas-server-documentation.yml")]
+	[InlineData("oas-server-integer-enum.yml")]
+	[InlineData("oas-server-models.yml")]
+	[InlineData("oas-server-security.yml")]
+	[InlineData("oas-server-servers.yml")]
+	[InlineData("oas-server-xml.yml")]
+	[InlineData("oauth.yaml")]
+	[InlineData("openapi-3.0-callbacks.yaml")]
 	public void Compile(string name)
 	{
 		DynamicCompilation.GetGeneratedLibrary(name, minimalApi: true);
@@ -134,13 +150,37 @@ public class MinimalApiShould
 		DynamicCompilation.Compile(result.Sources.Select(s => (s.Key, s.SourceText)));
 	}
 
-	private static GenerationResult GenerateMinimalApi(string yaml) =>
+
+	[Theory]
+	[InlineData("false", true)]
+	[InlineData("true", false)]
+	// As when the generator runs without Roslyn
+	[InlineData(null, false)]
+	public void Report_a_missing_reference_to_AspNetCore_Extensions(string? referenced, bool expected)
+	{
+		var result = GenerateMinimalApi("""
+			openapi: 3.0.3
+			info: { title: Reference, version: 1.0.0 }
+			paths:
+			  /value:
+			    get:
+			      operationId: getValue
+			      responses:
+			        '204': { description: OK }
+			""", referenced == null ? [] : new() { ["compilation.aspNetCoreExtensions"] = referenced });
+
+		var diagnostics = result.Diagnostics.Where(d => d.Id == "DarkPatterns.OpenApiCodegen.CSharp.IncludeAspNetCoreExtensionsDiagnostic").ToArray();
+		Assert.Equal(expected, diagnostics.Length == 1);
+		Assert.All(diagnostics, d => Assert.EndsWith("minimal-api.yaml", d.Location.FilePath));
+	}
+
+	private static GenerationResult GenerateMinimalApi(string yaml, Dictionary<string, string?>? compilationMetadata = null) =>
 		new CSharpGenerator().Generate([
 			new AdditionalTextInfo(
 				Path: Path.Combine(Path.GetTempPath(), "minimal-api.yaml"),
 				Contents: yaml,
 				Types: ["MinimalApi"],
-				Metadata: new Dictionary<string, string?> { ["Namespace"] = "DPD.Controller" }
+				Metadata: new Dictionary<string, string?>(compilationMetadata ?? []) { ["Namespace"] = "DPD.Controller" }
 			),
 		]);
 

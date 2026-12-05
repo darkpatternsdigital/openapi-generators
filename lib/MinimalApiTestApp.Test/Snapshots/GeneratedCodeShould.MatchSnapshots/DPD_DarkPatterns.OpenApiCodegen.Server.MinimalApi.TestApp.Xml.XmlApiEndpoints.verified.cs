@@ -25,6 +25,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IAddBookHandler? __handler
             ) => __handler is null ? IAddBookHandler.AddBookResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.AddBook(addBookBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(AddBookEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book), false, "application/xml");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(AddBookEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book), "application/xml");
             
             return group;

@@ -21,10 +21,10 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ControllerExtens
             
             // Generated from operation: ../../schemas/controller-extension.yaml#/paths/~1api~1info/get
             var GetInfoEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/controller-extensions/api/info", new[] { "GET" }, static async (
-                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "data")] Base64Value? data,
+                [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromQueryValue(Name = "data")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<byte[]> data,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetInfoHandler? __handler
-            ) => __handler is null ? IGetInfoHandler.GetInfoResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetInfo(data?.Bytes, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetInfoHandler.GetInfoResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetInfo(data.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<byte[]>(data.Value) : null, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetInfoEndpoint, 200, typeof(string), "application/json");
             
             return group;
@@ -43,27 +43,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ControllerExtens
                 handler => handler.Name));
             if (missing.Length > 0)
                 throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
-        }
-
-        private sealed class Base64Value
-        {
-            private Base64Value(byte[] bytes) => Bytes = bytes;
-
-            public byte[] Bytes { get; }
-
-            public static bool TryParse(string? value, out Base64Value? result)
-            {
-                try
-                {
-                    result = new Base64Value(global::System.Convert.FromBase64String(value ?? ""));
-                    return value != null;
-                }
-                catch (global::System.FormatException)
-                {
-                    result = null;
-                    return false;
-                }
-            }
         }
     }
 }

@@ -25,6 +25,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IEchoFormatsHandler? __handler
             ) => __handler is null ? IEchoFormatsHandler.EchoFormatsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.EchoFormats(echoFormatsBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(EchoFormatsEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.Formats), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(EchoFormatsEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.Formats), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1read-write/post
@@ -33,6 +34,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IEchoReadWriteHandler? __handler
             ) => __handler is null ? IEchoReadWriteHandler.EchoReadWriteResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.EchoReadWrite(echoReadWriteBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(EchoReadWriteEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.ReadWrite), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(EchoReadWriteEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.ReadWrite), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1open-object/post
@@ -41,6 +43,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IEchoOpenObjectHandler? __handler
             ) => __handler is null ? IEchoOpenObjectHandler.EchoOpenObjectResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.EchoOpenObject(echoOpenObjectBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(EchoOpenObjectEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.OpenObject), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(EchoOpenObjectEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.OpenObject), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1closed-object/post
@@ -49,6 +52,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IEchoClosedObjectHandler? __handler
             ) => __handler is null ? IEchoClosedObjectHandler.EchoClosedObjectResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.EchoClosedObject(echoClosedObjectBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(EchoClosedObjectEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.ClosedObject), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(EchoClosedObjectEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.ClosedObject), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1typed-additional-properties/post
@@ -57,6 +61,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IEchoTypedAdditionalPropertiesHandler? __handler
             ) => __handler is null ? IEchoTypedAdditionalPropertiesHandler.EchoTypedAdditionalPropertiesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.EchoTypedAdditionalProperties(echoTypedAdditionalPropertiesBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(EchoTypedAdditionalPropertiesEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.TypedAdditionalProperties), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(EchoTypedAdditionalPropertiesEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.TypedAdditionalProperties), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1matrix/post
@@ -65,6 +70,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IEchoMatrixHandler? __handler
             ) => __handler is null ? IEchoMatrixHandler.EchoMatrixResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.EchoMatrix(echoMatrixBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(EchoMatrixEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.Matrix), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(EchoMatrixEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.Matrix), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1defaults/post
@@ -73,6 +79,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IEchoDefaultsHandler? __handler
             ) => __handler is null ? IEchoDefaultsHandler.EchoDefaultsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.EchoDefaults(echoDefaultsBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(EchoDefaultsEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.Defaults), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(EchoDefaultsEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.Defaults), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1tree/post
@@ -81,6 +88,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IEchoTreeHandler? __handler
             ) => __handler is null ? IEchoTreeHandler.EchoTreeResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.EchoTree(echoTreeBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(EchoTreeEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.TreeNode), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(EchoTreeEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.TreeNode), "application/json");
             
             return group;

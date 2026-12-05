@@ -32,6 +32,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPutDataHandler? __handler
             ) => __handler is null ? IPutDataHandler.PutDataResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PutData(putDataBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PutDataEndpoint, typeof(global::System.Text.Json.Nodes.JsonNode), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PutDataEndpoint, 200);
             
             return group;

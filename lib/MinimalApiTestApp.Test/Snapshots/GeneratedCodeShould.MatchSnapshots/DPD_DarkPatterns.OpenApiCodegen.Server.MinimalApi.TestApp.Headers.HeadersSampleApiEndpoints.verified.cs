@@ -21,7 +21,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
             
             // Generated from operation: ../../schemas/headers.yaml#/paths/~1info/get
             var GetInfoEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/headers/info", new[] { "GET" }, static async (
-                [global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "X-Data")] Base64Value xData,
+                [global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "X-Data")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.Base64Value xData,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetInfoHandler? __handler
             ) => __handler is null ? IGetInfoHandler.GetInfoResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetInfo(xData.Bytes, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
@@ -52,27 +52,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
                 handler => handler.Name));
             if (missing.Length > 0)
                 throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
-        }
-
-        private sealed class Base64Value
-        {
-            private Base64Value(byte[] bytes) => Bytes = bytes;
-
-            public byte[] Bytes { get; }
-
-            public static bool TryParse(string? value, out Base64Value? result)
-            {
-                try
-                {
-                    result = new Base64Value(global::System.Convert.FromBase64String(value ?? ""));
-                    return value != null;
-                }
-                catch (global::System.FormatException)
-                {
-                    result = null;
-                    return false;
-                }
-            }
         }
     }
 }

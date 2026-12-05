@@ -21,6 +21,11 @@
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-http-methods.yml" Link="HttpMethods\oas-server-http-methods.yml" PathPrefix="/http-methods" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-http-trace.yml" Link="HttpTrace\oas-server-http-trace.yml" PathPrefix="/http-trace" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\enum.yaml" Link="Enum\enum.yaml" PathPrefix="/enum" />
+    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\form.yaml" Link="Form\form.yaml" PathPrefix="/form" />
+    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\validation-optional.yaml" Link="ValidationOptional\validation-optional.yaml" PathPrefix="/validation-optional" />
+    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-cookie-parameters.yml" Link="CookieParameters\oas-server-cookie-parameters.yml" PathPrefix="/cookie-parameters" />
+    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-request-bodies.yml" Link="RequestBodies\oas-server-request-bodies.yml" PathPrefix="/request-bodies" />
+    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\form-and-cookie-types.yaml" Link="FormAndCookieTypes\form-and-cookie-types.yaml" PathPrefix="/form-and-cookie-types" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\response-media-types.yaml" Link="ResponseMediaTypes\response-media-types.yaml" PathPrefix="/response-media-types" />
 
     <Compile Remove="generated/**/*" />
@@ -34,6 +39,7 @@
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\controller-extension.yaml" Link="ControllerExtensions\controller-extension.yaml" PathPrefix="/controller-extensions" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\csharp-name-override.yaml" Link="CSharpNameOverride\csharp-name-override.yaml" PathPrefix="/csharp-name-override" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\validation-min-max.yaml" Link="ValidationMinMax\validation-min-max.yaml" PathPrefix="/validation-min-max" />
+    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\parameter-formats.yaml" Link="ParameterFormats\parameter-formats.yaml" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\regex-escape.yaml" Link="RegexEscape\regex-escape.yaml" PathPrefix="/regex-escape" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oauth.yaml" Link="OAuth\oauth.yaml" PathPrefix="/oauth" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\nullable-vs-optional-legacy.yaml" Link="LegacyOptional\nullable-vs-optional-legacy.yaml" PathPrefix="/nullable-vs-optional-legacy" />
@@ -57,7 +63,6 @@
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-documentation.yml" Link="Documentation\oas-server-documentation.yml" PathPrefix="/documentation" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-servers.yml" Link="Servers\oas-server-servers.yml" PathPrefix="/servers" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-xml.yml" Link="Xml\oas-server-xml.yml" PathPrefix="/xml" />
-    <!-- Forms, cookies, and text and binary bodies don't compile yet: validation-optional.yaml, form.yaml, parameter-formats.yaml, oas-server-cookie-parameters.yml, oas-server-request-bodies.yml -->
   </ItemGroup>
 
   <ItemGroup>
@@ -66,6 +71,7 @@
       OutputItemType="Analyzer"
       ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\OpenApiCodegen.Json.Extensions\OpenApiCodegen.Json.Extensions.csproj" />
+    <ProjectReference Include="..\OpenApiCodegen.AspNetCore.Extensions\OpenApiCodegen.AspNetCore.Extensions.csproj" />
   </ItemGroup>
 
   <!-- The project reference won't include this due to the multi-version targeting trick -->

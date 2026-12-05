@@ -25,13 +25,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPlayRockPaperScissorsHandler? __handler
             ) => __handler is null ? IPlayRockPaperScissorsHandler.PlayRockPaperScissorsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PlayRockPaperScissors(playRockPaperScissorsBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PlayRockPaperScissorsEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.PlayRockPaperScissorsRequest), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PlayRockPaperScissorsEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.PlayRockPaperScissorsResponse), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PlayRockPaperScissorsEndpoint, 409);
             
             // Generated from operation: ../../schemas/enum.yaml#/paths/~1rock-paper-scissors-query/get
             var PlayRockPaperScissorsQueryEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/enum/rock-paper-scissors-query", new[] { "GET" }, static async (
-                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "player1")] EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.Option> player1,
-                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "player2")] EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.Option> player2,
+                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "player1")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.Option> player1,
+                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "player2")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.Option> player2,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPlayRockPaperScissorsQueryHandler? __handler
             ) => __handler is null ? IPlayRockPaperScissorsQueryHandler.PlayRockPaperScissorsQueryResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PlayRockPaperScissorsQuery(player1.Value, player2.Value, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
@@ -40,7 +41,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum
             
             // Generated from operation: ../../schemas/enum.yaml#/paths/~1difficult-enum/get
             var DifficultQueryStringEnumEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/enum/difficult-enum", new[] { "GET" }, static async (
-                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "enum")] EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.DifficultQueryStringEnumEnum> _enum,
+                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "enum")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.DifficultQueryStringEnumEnum> _enum,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IDifficultQueryStringEnumHandler? __handler
             ) => __handler is null ? IDifficultQueryStringEnumHandler.DifficultQueryStringEnumResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.DifficultQueryStringEnum(_enum.Value, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
@@ -62,22 +63,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum
                 handler => handler.Name));
             if (missing.Length > 0)
                 throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
-        }
-
-        private sealed class EnumValue<T>
-            where T : struct
-        {
-            private EnumValue(T value) => Value = value;
-
-            public T Value { get; }
-
-            public static bool TryParse(string? value, out EnumValue<T>? result)
-            {
-                result = value != null && global::System.ComponentModel.TypeDescriptor.GetConverter(typeof(T)).ConvertFromInvariantString(value) is T converted
-                    ? new EnumValue<T>(converted)
-                    : null;
-                return result != null;
-            }
         }
     }
 }

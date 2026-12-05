@@ -18,6 +18,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp
 			Headers.HeadersSampleApiEndpoints.MapHeadersSampleApi(endpoints);
 			HttpMethods.HttpMethodsApiEndpoints.MapHttpMethodsApi(endpoints);
 			HttpTrace.HttpTraceApiEndpoints.MapHttpTraceApi(endpoints);
+			// Form endpoints need antiforgery, which the generated code leaves to the app
+			Form.FormSampleApiEndpoints.MapFormSampleApi(endpoints).DisableAntiforgery();
+			ValidationOptional.OptionalValidationApiEndpoints.MapOptionalValidationApi(endpoints).DisableAntiforgery();
+			CookieParameters.CookieParametersApiEndpoints.MapCookieParametersApi(endpoints);
+			RequestBodies.RequestBodiesApiEndpoints.MapRequestBodiesApi(endpoints).DisableAntiforgery();
+			FormAndCookieTypes.FormCookieQueryAndHeaderTypesApiEndpoints.MapFormCookieQueryAndHeaderTypesApi(endpoints).DisableAntiforgery();
 			OneOf.OneOfExampleApiEndpoints.MapOneOfExampleApi(endpoints);
 			PathLevelParameters.PathLevelParametersApiEndpoints.MapPathLevelParametersApi(endpoints);
 			ResponseMediaTypes.ResponseMediaTypesApiEndpoints.MapResponseMediaTypesApi(endpoints);

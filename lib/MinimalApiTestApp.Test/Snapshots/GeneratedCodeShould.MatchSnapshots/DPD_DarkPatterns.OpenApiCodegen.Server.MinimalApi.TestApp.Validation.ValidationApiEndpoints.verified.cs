@@ -21,13 +21,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
             
             // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1numbers/get
             var GetNumbersEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/validation/numbers", new[] { "GET" }, static async (
-                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "multipleOfFive")] int? multipleOfFive,
-                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "atLeastOne")] int? atLeastOne,
-                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "atMostTen")] int? atMostTen,
-                [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "exclusive")] int? exclusive,
+                [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromQueryValue(Name = "multipleOfFive")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<int> multipleOfFive,
+                [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromQueryValue(Name = "atLeastOne")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<int> atLeastOne,
+                [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromQueryValue(Name = "atMostTen")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<int> atMostTen,
+                [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromQueryValue(Name = "exclusive")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<int> exclusive,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetNumbersHandler? __handler
-            ) => __handler is null ? IGetNumbersHandler.GetNumbersResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetNumbers(multipleOfFive, atLeastOne, atMostTen, exclusive, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetNumbersHandler.GetNumbersResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetNumbers(multipleOfFive.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(multipleOfFive.Value) : null, atLeastOne.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(atLeastOne.Value) : null, atMostTen.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(atMostTen.Value) : null, exclusive.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(exclusive.Value) : null, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetNumbersEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1arrays/post
@@ -36,6 +36,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostArrayHandler? __handler
             ) => __handler is null ? IPostArrayHandler.PostArrayResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostArray(postArrayBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostArrayEndpoint, typeof(global::System.Collections.Generic.IEnumerable<string>), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostArrayEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1objects/post
@@ -44,6 +45,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostObjectHandler? __handler
             ) => __handler is null ? IPostObjectHandler.PostObjectResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostObject(postObjectBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostObjectEndpoint, typeof(global::System.Collections.Generic.Dictionary<string, string>), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostObjectEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1properties/post
@@ -52,6 +54,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostPropertiesHandler? __handler
             ) => __handler is null ? IPostPropertiesHandler.PostPropertiesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostProperties(postPropertiesBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostPropertiesEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation.Measurements), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostPropertiesEndpoint, 204);
             
             return group;

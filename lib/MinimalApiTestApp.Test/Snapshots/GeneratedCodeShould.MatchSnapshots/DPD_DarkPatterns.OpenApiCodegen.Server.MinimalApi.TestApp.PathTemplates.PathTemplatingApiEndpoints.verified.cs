@@ -40,10 +40,10 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
             // Generated from operation: ../../schemas/oas-server-paths.yml#/paths/~1shared-parameters/get
             var GetWithSharedParametersEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/paths/shared-parameters", new[] { "GET" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "limit")] int limit,
-                [global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "X-Trace-Id")] string? xTraceId,
+                [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromHeaderValue(Name = "X-Trace-Id")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<string> xTraceId,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetWithSharedParametersHandler? __handler
-            ) => __handler is null ? IGetWithSharedParametersHandler.GetWithSharedParametersResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetWithSharedParameters(limit, xTraceId, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetWithSharedParametersHandler.GetWithSharedParametersResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetWithSharedParameters(limit, xTraceId.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(xTraceId.Value) : null, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetWithSharedParametersEndpoint, 200, typeof(int), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-paths.yml#/paths/~1no-operation-id~1{id}/get

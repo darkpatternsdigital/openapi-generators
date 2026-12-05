@@ -28,77 +28,25 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
 
             /// <summary>The result before the response headers are added: a generated body or status code result, or the result passed to Unsafe</summary>
-            public global::Microsoft.AspNetCore.Http.IResult UnderlyingResult => (Result as __HeaderResult)?.Original;
+            public global::Microsoft.AspNetCore.Http.IResult UnderlyingResult => (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Original;
 
             /// <summary>The response headers this result adds</summary>
             public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> Headers =>
-                (Result as __HeaderResult)?.Headers ?? global::System.Linq.Enumerable.Empty<global::System.Collections.Generic.KeyValuePair<string, string>>();
+                (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Headers ?? global::System.Linq.Enumerable.Empty<global::System.Collections.Generic.KeyValuePair<string, string>>();
 
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetDeepObjectResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
-            {
-                public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
-                {
-                    Original = original;
-                    Headers = headers;
-                }
-
-                public global::Microsoft.AspNetCore.Http.IResult Original { get; }
-                public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> Headers { get; }
-
-                public global::System.Threading.Tasks.Task ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext)
-                {
-                    foreach (var header in Headers)
-                        httpContext.Response.Headers[header.Key] = global::Microsoft.Extensions.Primitives.StringValues.Concat(httpContext.Response.Headers[header.Key], header.Value);
-                    return Original.ExecuteAsync(httpContext);
-                }
-            }
-
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
-            {
-                private readonly int statusCode;
-                private readonly string mediaType;
-                private readonly T value;
-
-                public __BodyResult(int statusCode, string mediaType, T value)
-                {
-                    this.statusCode = statusCode;
-                    this.mediaType = mediaType;
-                    this.value = value;
-                }
-
-                public async global::System.Threading.Tasks.Task ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext)
-                {
-                    httpContext.Response.StatusCode = statusCode;
-                    var isJson = mediaType == "application/json" || mediaType == "text/json" || mediaType.EndsWith("+json", global::System.StringComparison.Ordinal);
-                    if (value is global::System.IO.Stream stream)
-                    {
-                        httpContext.Response.ContentType = mediaType;
-                        await using (stream)
-                            await stream.CopyToAsync(httpContext.Response.Body, httpContext.RequestAborted);
-                    }
-                    else if (value is string text && !isJson)
-                    {
-                        httpContext.Response.ContentType = mediaType;
-                        await global::Microsoft.AspNetCore.Http.HttpResponseWritingExtensions.WriteAsync(httpContext.Response, text, httpContext.RequestAborted);
-                    }
-                    else
-                        await global::Microsoft.AspNetCore.Http.HttpResponseJsonExtensions.WriteAsJsonAsync<T>(httpContext.Response, value, (global::System.Text.Json.JsonSerializerOptions?)null, mediaType, httpContext.RequestAborted);
-                }
-            }
-
             private GetDeepObjectResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
-                Result = new __HeaderResult(result, headers);
+                Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
             
             /// <summary>
             /// The filter
             /// </summary>
             public static GetDeepObjectResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter result) =>
-                new GetDeepObjectResult(new __BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+                new GetDeepObjectResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
             
 
             /// <summary>Allows for results not specified in the API</summary>

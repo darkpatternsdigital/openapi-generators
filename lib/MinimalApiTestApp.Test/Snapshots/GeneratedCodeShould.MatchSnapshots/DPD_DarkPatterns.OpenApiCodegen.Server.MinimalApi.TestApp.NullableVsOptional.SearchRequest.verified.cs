@@ -16,4 +16,15 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.NullableVsOption
         [property: global::System.Text.Json.Serialization.JsonPropertyName("name")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] string Name, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("department")][property: global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? Department
     );
+#if NET11_0_OR_GREATER
+
+    partial record SearchRequest : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<SearchRequest> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<SearchRequest>[]
+        {
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

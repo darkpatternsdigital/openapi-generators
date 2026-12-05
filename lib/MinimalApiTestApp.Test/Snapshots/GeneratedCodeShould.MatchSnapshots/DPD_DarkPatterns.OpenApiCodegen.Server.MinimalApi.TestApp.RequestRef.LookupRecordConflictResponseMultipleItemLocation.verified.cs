@@ -16,4 +16,15 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef
         [property: global::System.Text.Json.Serialization.JsonPropertyName("latitude")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] double Latitude, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("longitude")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] double Longitude
     );
+#if NET11_0_OR_GREATER
+
+    partial record LookupRecordConflictResponseMultipleItemLocation : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<LookupRecordConflictResponseMultipleItemLocation> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<LookupRecordConflictResponseMultipleItemLocation>[]
+        {
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

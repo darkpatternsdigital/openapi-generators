@@ -6,6 +6,10 @@ builder.Services.AddEndpointsApiExplorer();
 // The test authentication schemes and policies for oas-server-security.yml, shared with TestApp
 builder.Services.AddAuthentication().AddServerSecurityPolicies();
 builder.Services.AddAuthorizationBuilder().AddServerSecurityPolicies();
+#if NET11_0_OR_GREATER
+// Validates requests against their schemas; .NET 10 has no validation for the Minimal API output
+builder.Services.AddOpenApiValidation();
+#endif
 var app = builder.Build();
 app.MapTestApis();
 app.Run();
@@ -27,6 +31,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp
 			CookieParameters.CookieParametersApiEndpoints.MapCookieParametersApi(endpoints);
 			RequestBodies.RequestBodiesApiEndpoints.MapRequestBodiesApi(endpoints).DisableAntiforgery();
 			FormAndCookieTypes.FormCookieQueryAndHeaderTypesApiEndpoints.MapFormCookieQueryAndHeaderTypesApi(endpoints).DisableAntiforgery();
+			Validation.ValidationApiEndpoints.MapValidationApi(endpoints);
+			ValidationMinMax.MinMaxValidationApiEndpoints.MapMinMaxValidationApi(endpoints);
 			ServerSecurity.ServerSecurityApiEndpoints.MapServerSecurityApi(endpoints);
 			OneOf.OneOfExampleApiEndpoints.MapOneOfExampleApi(endpoints);
 			PathLevelParameters.PathLevelParametersApiEndpoints.MapPathLevelParametersApi(endpoints);

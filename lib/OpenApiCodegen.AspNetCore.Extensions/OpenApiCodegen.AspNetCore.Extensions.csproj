@@ -2,7 +2,7 @@
 
 	<!-- Runtime support for the code DarkPatterns.OpenApiCodegen.CSharp generates for ASP.NET Core servers -->
 	<PropertyGroup>
-		<TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+		<TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
 		<VersionPrefix Condition=" '$(VersionPrefix)' == '' ">$(OpenApiAspNetCoreExtensionsVersion)</VersionPrefix>
 
 		<IsPackable>true</IsPackable>
@@ -17,5 +17,10 @@
 
 	<ItemGroup>
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- IOptional, for validating optional values -->
+		<ProjectReference Include="..\OpenApiCodegen.Json.Extensions\OpenApiCodegen.Json.Extensions.csproj" />
 	</ItemGroup>
 </Project>

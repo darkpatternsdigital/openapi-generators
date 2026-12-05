@@ -15,4 +15,15 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
     public partial record Error(
         [property: global::System.Text.Json.Serialization.JsonPropertyName("code")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] string Code
     );
+#if NET11_0_OR_GREATER
+
+    partial record Error : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<Error> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<Error>[]
+        {
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

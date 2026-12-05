@@ -13,4 +13,15 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf
     public partial record RequiredId(
         [property: global::System.Text.Json.Serialization.JsonPropertyName("id")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] string Id
     );
+#if NET11_0_OR_GREATER
+
+    partial record RequiredId : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<RequiredId> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<RequiredId>[]
+        {
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

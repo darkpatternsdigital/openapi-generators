@@ -16,4 +16,15 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
         [property: global::System.Text.Json.Serialization.JsonPropertyName("count")][property: global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? Count, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("label")][property: global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? Label
     );
+#if NET11_0_OR_GREATER
+
+    partial record Defaults : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<Defaults> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<Defaults>[]
+        {
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

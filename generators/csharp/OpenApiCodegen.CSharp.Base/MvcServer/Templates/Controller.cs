@@ -100,12 +100,19 @@ public record OperationParameter(
 	public bool HasMaximum => Maximum.HasValue;
 	// Inclusive ranges with both bounds use [Range]; others use the Json.Extensions [Minimum] and [Maximum]
 	public bool HasRange => HasMinimum && HasMaximum && !ExclusiveMinimum && !ExclusiveMaximum;
+	// [Range] bounds, invariant so a decimal point is written whatever the build machine's culture
+	public string? RangeMinimumText => HasRange ? Minimum?.ToString(CultureInfo.InvariantCulture) : null;
+	public string? RangeMaximumText => HasRange ? Maximum?.ToString(CultureInfo.InvariantCulture) : null;
 	public string? MinimumText => HasRange ? null : Minimum?.ToString(CultureInfo.InvariantCulture);
 	public string? MaximumText => HasRange ? null : Maximum?.ToString(CultureInfo.InvariantCulture);
 
 	public string? MultipleOfText => MultipleOf?.ToString(CultureInfo.InvariantCulture);
 	public bool HasMinProperties => MinProperties.HasValue;
 	public bool HasMaxProperties => MaxProperties.HasValue;
+
+	// Minimal API validation: whether the parameter has validation attributes, and the name errors are reported by
+	public bool HasValidation => Pattern != null || HasMinLength || HasMaxLength || HasMinimum || HasMaximum || MultipleOf.HasValue || UniqueItems || HasMinProperties || HasMaxProperties;
+	public string ValidationName => RawName ?? ParamName;
 }
 
 public record OperationResponses(

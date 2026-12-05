@@ -10,6 +10,7 @@ DPDAPI003 | DarkPatterns.OpenApiCodegen | Warning | BaseGenerator
 DPDAPI004 | DarkPatterns.OpenApiCodegen.CSharp | Warning | TransformationDiagnostics
 DPDAPI005 | DarkPatterns.OpenApiCodegen.CSharp | Warning | TransformationDiagnostics
 DPDAPI006 | DarkPatterns.OpenApiCodegen.CSharp | Warning | TransformationDiagnostics
+DPDAPI007 | DarkPatterns.OpenApiCodegen.CSharp | Warning | TransformationDiagnostics
 DPD_JSON_001 | DarkPatterns.OpenApiCodegen | Error | TransformationDiagnostics
 DPD_JSON_002 | DarkPatterns.OpenApiCodegen | Error | TransformationDiagnostics
 DPD_JSON_003 | DarkPatterns.OpenApiCodegen | Error | TransformationDiagnostics

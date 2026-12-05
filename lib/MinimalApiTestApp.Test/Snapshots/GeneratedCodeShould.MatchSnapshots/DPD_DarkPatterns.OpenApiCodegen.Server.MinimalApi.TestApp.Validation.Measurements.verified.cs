@@ -18,4 +18,19 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
         [property: global::System.Text.Json.Serialization.JsonPropertyName("atMostTen")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute][global::DarkPatterns.OpenApiCodegen.Json.Extensions.Maximum(10)] int AtMostTen, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("tags")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute][global::System.ComponentModel.DataAnnotations.MinLength(1)][global::System.ComponentModel.DataAnnotations.MaxLength(2)] global::System.Collections.Generic.IEnumerable<string> Tags
     );
+#if NET11_0_OR_GREATER
+
+    partial record Measurements : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<Measurements> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<Measurements>[]
+        {
+            new("multipleOfFive", value => value.MultipleOfFive, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.MultipleOfAttribute(5)),
+            new("atLeastOne", value => value.AtLeastOne, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.MinimumAttribute(1)),
+            new("atMostTen", value => value.AtMostTen, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.MaximumAttribute(10)),
+            new("tags", value => value.Tags, new global::System.ComponentModel.DataAnnotations.MinLengthAttribute(1), new global::System.ComponentModel.DataAnnotations.MaxLengthAttribute(2)),
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

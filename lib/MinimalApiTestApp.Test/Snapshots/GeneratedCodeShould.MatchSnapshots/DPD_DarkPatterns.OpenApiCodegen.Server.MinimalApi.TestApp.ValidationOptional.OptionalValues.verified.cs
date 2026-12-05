@@ -18,4 +18,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOption
         [property: global::System.Text.Json.Serialization.JsonPropertyName("count")][property: global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)][global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalRange(1, 10)] global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? Count, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("note")][property: global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?>? Note
     );
+#if NET11_0_OR_GREATER
+
+    partial record OptionalValues : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<OptionalValues> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<OptionalValues>[]
+        {
+            new("name", value => value.Name, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalMinLengthAttribute(2), new global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalMaxLengthAttribute(4)),
+            new("code", value => value.Code, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalRegularExpressionAttribute(@".*^[A-Z]+$.*")),
+            new("count", value => value.Count, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalRangeAttribute(1, 10)),
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

@@ -87,4 +87,17 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
         private static global::System.Text.Json.JsonException SeveralMatches(global::System.Collections.Generic.IEnumerable<global::System.Type> matches) =>
             new global::System.Text.Json.JsonException($"The value matches more than one case of Pet: {string.Join(", ", global::System.Linq.Enumerable.Select(matches, t => t.Name))}");
     }
+#if NET11_0_OR_GREATER
+
+    partial record Pet : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<Pet> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<Pet>[]
+        {
+            new("", value => value.Cat),
+            new("", value => value.Dog),
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

@@ -21,6 +21,18 @@ namespace {{PackageName}}
                 }}{{#if IsHeaderParam}}global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "{{RawName}}"){{/if}}{{!
                 }}{{#if IsBodyParam}}global::Microsoft.AspNetCore.Mvc.FromBody{{#unless Required}}(EmptyBodyBehavior = global::Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow){{/unless}}{{/if}}{{!
                 }}{{#if IsFormParam}}global::Microsoft.AspNetCore.Mvc.FromForm(Name = "{{RawName}}"){{/if}}{{/if}}{{!
+                Validated on .NET 11 by AddOpenApiValidation, with the same attributes as the MVC output
+                }}{{#if HasValidation}}, global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("{{ValidationName}}"{{#if IsFormParam}}{{#if Optional}}, EmptyIsMissing = true{{/if}}{{/if}}){{!
+                }}{{#if Pattern}}, global::System.ComponentModel.DataAnnotations.RegularExpression(@".*{{{escapeverbatimstring Pattern}}}.*"){{/if}}{{!
+                }}{{#if HasMinLength}}, global::System.ComponentModel.DataAnnotations.MinLength({{MinLength}}){{/if}}{{!
+                }}{{#if HasMaxLength}}, global::System.ComponentModel.DataAnnotations.MaxLength({{MaxLength}}){{/if}}{{!
+                }}{{#if HasRange}}, global::System.ComponentModel.DataAnnotations.Range({{RangeMinimumText}}, {{RangeMaximumText}}){{/if}}{{!
+                }}{{#if MinimumText}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.Minimum({{MinimumText}}{{#if ExclusiveMinimum}}, Exclusive = true{{/if}}){{/if}}{{!
+                }}{{#if MaximumText}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.Maximum({{MaximumText}}{{#if ExclusiveMaximum}}, Exclusive = true{{/if}}){{/if}}{{!
+                }}{{#if MultipleOfText}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.MultipleOf({{MultipleOfText}}){{/if}}{{!
+                }}{{#if UniqueItems}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.UniqueItems{{/if}}{{!
+                }}{{#if HasMinProperties}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.MinProperties({{MinProperties}}){{/if}}{{!
+                }}{{#if HasMaxProperties}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.MaxProperties({{MaxProperties}}){{/if}}{{/if}}{{!
                 }}] {{#if UsesRequestValue}}global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<{{#if Required}}{{{DataType}}}{{else}}{{{NonNullableDataType}}}{{/if}}>{{else}}{{#if IsBase64}}global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.Base64Value{{#unless Required}}?{{/unless}}{{else}}{{#if EnumType}}global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<{{{EnumType}}}>{{#if DataTypeEnumerable}}[]{{/if}}{{#unless Required}}?{{/unless}}{{else}}{{{DataType}}}{{#if Optional}}{{#unless DataTypeNullable}}?{{/unless}}{{/if}}{{/if}}{{/if}}{{/if}} {{ParamName}},
                 {{/each}}global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] I{{Operation.Name}}Handler? __handler

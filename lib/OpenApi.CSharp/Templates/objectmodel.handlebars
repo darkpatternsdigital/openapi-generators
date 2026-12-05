@@ -18,7 +18,7 @@ namespace {{this.PackageName}}
             }}{{#if Pattern}}[{{#if Optional}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalRegularExpression{{else}}global::System.ComponentModel.DataAnnotations.RegularExpression{{/if}}(@".*{{{escapeverbatimstring Pattern}}}.*")]{{/if}}{{!
             }}{{#if HasMinLength}}[{{#if Optional}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalMinLength{{else}}global::System.ComponentModel.DataAnnotations.MinLength{{/if}}({{MinLength}})]{{/if}}{{!
             }}{{#if HasMaxLength}}[{{#if Optional}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalMaxLength{{else}}global::System.ComponentModel.DataAnnotations.MaxLength{{/if}}({{MaxLength}})]{{/if}}{{!
-            }}{{#if HasRange}}[{{#if Optional}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalRange{{else}}global::System.ComponentModel.DataAnnotations.Range{{/if}}({{Minimum}}, {{Maximum}})]{{/if}}{{!
+            }}{{#if HasRange}}[{{#if Optional}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalRange{{else}}global::System.ComponentModel.DataAnnotations.Range{{/if}}({{RangeMinimumText}}, {{RangeMaximumText}})]{{/if}}{{!
             }}{{#if MinimumText}}[global::DarkPatterns.OpenApiCodegen.Json.Extensions.Minimum({{MinimumText}}{{#if ExclusiveMinimum}}, Exclusive = true{{/if}})]{{/if}}{{!
             }}{{#if MaximumText}}[global::DarkPatterns.OpenApiCodegen.Json.Extensions.Maximum({{MaximumText}}{{#if ExclusiveMaximum}}, Exclusive = true{{/if}})]{{/if}}{{!
             }}{{#if MultipleOfText}}[global::DarkPatterns.OpenApiCodegen.Json.Extensions.MultipleOf({{MultipleOfText}})]{{/if}}{{!
@@ -27,6 +27,29 @@ namespace {{this.PackageName}}
             }}{{#if HasMaxProperties}}[global::DarkPatterns.OpenApiCodegen.Json.Extensions.MaxProperties({{MaxProperties}})]{{/if}}{{!
     data type: }} {{#if Optional}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<{{/if}}{{{DataType}}}{{#if Optional}}>?{{/if}}{{!
     name: }} {{Name}}{{#unless @last}}, {{/unless}}{{/each}}
-    );
+    );{{#if OpenApiValidation}}
+#if NET11_0_OR_GREATER
+
+    {{! Validation for the Minimal API output, with AddOpenApiValidation }}
+    partial record {{ClassName}} : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<{{ClassName}}> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<{{ClassName}}>[]
+        {
+{{#each Vars}}{{#if IsValidated}}            new("{{BaseName}}", value => value.{{Name}}{{!
+                }}{{#if Pattern}}, new {{#if Optional}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalRegularExpressionAttribute{{else}}global::System.ComponentModel.DataAnnotations.RegularExpressionAttribute{{/if}}(@".*{{{escapeverbatimstring Pattern}}}.*"){{/if}}{{!
+                }}{{#if HasMinLength}}, new {{#if Optional}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalMinLengthAttribute{{else}}global::System.ComponentModel.DataAnnotations.MinLengthAttribute{{/if}}({{MinLength}}){{/if}}{{!
+                }}{{#if HasMaxLength}}, new {{#if Optional}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalMaxLengthAttribute{{else}}global::System.ComponentModel.DataAnnotations.MaxLengthAttribute{{/if}}({{MaxLength}}){{/if}}{{!
+                }}{{#if HasRange}}, new {{#if Optional}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.OptionalRangeAttribute{{else}}global::System.ComponentModel.DataAnnotations.RangeAttribute{{/if}}({{RangeMinimumText}}, {{RangeMaximumText}}){{/if}}{{!
+                }}{{#if MinimumText}}, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.MinimumAttribute({{MinimumText}}){{#if ExclusiveMinimum}} { Exclusive = true }{{/if}}{{/if}}{{!
+                }}{{#if MaximumText}}, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.MaximumAttribute({{MaximumText}}){{#if ExclusiveMaximum}} { Exclusive = true }{{/if}}{{/if}}{{!
+                }}{{#if MultipleOfText}}, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.MultipleOfAttribute({{MultipleOfText}}){{/if}}{{!
+                }}{{#if UniqueItems}}, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.UniqueItemsAttribute(){{/if}}{{!
+                }}{{#if HasMinProperties}}, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.MinPropertiesAttribute({{MinProperties}}){{/if}}{{!
+                }}{{#if HasMaxProperties}}, new global::DarkPatterns.OpenApiCodegen.Json.Extensions.MaxPropertiesAttribute({{MaxProperties}}){{/if}}),
+{{/if}}{{/each}}        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif{{/if}}
     {{/with}}
 }

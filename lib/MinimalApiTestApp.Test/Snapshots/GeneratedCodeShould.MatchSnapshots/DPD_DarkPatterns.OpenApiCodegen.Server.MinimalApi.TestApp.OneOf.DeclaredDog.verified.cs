@@ -14,4 +14,15 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
         [property: global::System.Text.Json.Serialization.JsonPropertyName("petType")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] string PetType, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("bark")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] bool Bark
     );
+#if NET11_0_OR_GREATER
+
+    partial record DeclaredDog : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<DeclaredDog> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<DeclaredDog>[]
+        {
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

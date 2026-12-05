@@ -17,4 +17,15 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Form
         [property: global::System.Text.Json.Serialization.JsonPropertyName("tag")][property: global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? Tag, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("hasIdTag")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] bool HasIdTag
     );
+#if NET11_0_OR_GREATER
+
+    partial record NewPet : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<NewPet> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<NewPet>[]
+        {
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

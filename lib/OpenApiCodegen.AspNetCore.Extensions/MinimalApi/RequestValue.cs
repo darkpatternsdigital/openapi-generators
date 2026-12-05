@@ -53,7 +53,7 @@ public sealed class FromCookieValueAttribute : FromRequestValueAttribute
 /// <see cref="FromRequestValueAttribute"/> says and converted as MVC's model binding does. Minimal API binds no
 /// cookies, and rejects empty query and header values even when they're optional.
 /// </summary>
-public sealed class RequestValue<T>
+public sealed class RequestValue<T> : IOpenApiValue
 {
 	private RequestValue(bool hasValue, T value)
 	{
@@ -64,6 +64,7 @@ public sealed class RequestValue<T>
 	/// <summary>False for an optional value that is missing or empty</summary>
 	public bool HasValue { get; }
 	public T Value { get; }
+	object? IOpenApiValue.Value => Value;
 
 #pragma warning disable CA1000 // Minimal API binds parameters through a static BindAsync on their type
 	public static ValueTask<RequestValue<T>?> BindAsync(HttpContext context, ParameterInfo parameter)

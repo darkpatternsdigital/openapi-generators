@@ -202,6 +202,28 @@ public class MinimalApiShould
 		Assert.All(diagnostics, d => Assert.EndsWith("minimal-api.yaml", d.Location.FilePath));
 	}
 
+	[Theory]
+	[InlineData("false", true)]
+	[InlineData("true", false)]
+	[InlineData(null, false)]
+	public void Warn_that_validation_needs_NET_11(string? validationApi, bool expected)
+	{
+		var result = GenerateMinimalApi("""
+			openapi: 3.0.3
+			info: { title: Validation, version: 1.0.0 }
+			paths:
+			  /value:
+			    get:
+			      operationId: getValue
+			      responses:
+			        '204': { description: OK }
+			""", validationApi == null ? [] : new() { ["compilation.validationApi"] = validationApi });
+
+		var diagnostics = result.Diagnostics.Where(d => d.Id == "DarkPatterns.OpenApiCodegen.CSharp.MinimalApiValidationRequiresNet11Diagnostic").ToArray();
+		Assert.Equal(expected, diagnostics.Length == 1);
+		Assert.All(diagnostics, d => Assert.EndsWith("minimal-api.yaml", d.Location.FilePath));
+	}
+
 	private static GenerationResult GenerateMinimalApi(string yaml, Dictionary<string, string?>? compilationMetadata = null) =>
 		new CSharpGenerator().Generate([
 			new AdditionalTextInfo(

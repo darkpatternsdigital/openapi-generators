@@ -17,4 +17,16 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml
         [property: global::System.Text.Json.Serialization.JsonPropertyName("title")][property: global::System.Text.Json.Serialization.JsonRequiredAttribute] string Title, 
         [property: global::System.Text.Json.Serialization.JsonPropertyName("authors")][property: global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.Collections.Generic.IEnumerable<string>>? Authors
     );
+#if NET11_0_OR_GREATER
+
+    partial record Book : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable
+    {
+        private static readonly global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableType<Book> __openApiValidation = new(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiValidatableProperty<Book>[]
+        {
+            new("authors", value => value.Authors),
+        });
+
+        global::Microsoft.Extensions.Validation.IValidatableTypeInfo global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.IOpenApiValidatable.OpenApiValidation => __openApiValidation;
+    }
+#endif
 }

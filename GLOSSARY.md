@@ -15,6 +15,16 @@ _Avoid_: Config, schema options, configuration
 **Manifest**:
 A file, shared by the C# and TypeScript generators, that lists documents and their deeper settings (schema dialects, which paths to import, name overrides) without editing the documents themselves.
 
+### C# server generation
+
+**Handler interface**:
+The interface the Minimal API Server output generates for one operation, `I{Operation}Handler`, which the app implements and registers. Each request resolves the handler of its operation.
+_Avoid_: Handler, API interface, controller
+
+**Result type**:
+The type a server operation returns, generated with a factory method for each documented response: the MVC Server's `…ActionResult` or the Minimal API Server's `…Result`.
+_Avoid_: Response type, action result (for the Minimal API Server)
+
 ### C# `oneOf` generation
 
 **Record output**:

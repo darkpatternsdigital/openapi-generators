@@ -60,4 +60,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Form
             public static PostBasicFormResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PostBasicFormResult(result, headers);
         }
-    }}
+    }
+}

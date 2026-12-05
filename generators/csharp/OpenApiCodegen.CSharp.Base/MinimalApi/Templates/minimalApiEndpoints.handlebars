@@ -4,89 +4,7 @@
 #pragma warning disable
 
 namespace {{PackageName}}
-{ {{#if InterfaceName}}
-    public interface {{InterfaceName}}
-    {
-        {{#each Operations as |Operation|}}{{#each RequestBodies as |RequestBody|}}{{#if Operation.Summary}}
-        /// <summary>
-        /// {{linewrap Operation.Summary "
-        /// "}}
-        /// </summary>{{/if}}{{#if Operation.Description}}
-        /// <remarks>
-        /// {{linewrap Operation.Description "
-        /// "}}
-        /// </remarks>{{/if}}{{#each RequestBody.AllParams}}
-        /// <param name="{{ParamName}}">{{linewrap Description "
-        /// "}}</param>{{/each}}
-        /// <param name="httpContext">The request's HTTP context</param>
-        /// <param name="cancellationToken">Canceled when the request is aborted</param>
-        // Generated from operation: {{{Operation.SourceReference}}}
-        global::System.Threading.Tasks.Task<{{Operation.Name}}Result> {{RequestBody.Name}}({{#each RequestBody.AllParams}}
-            {{#if IsOptionalParameter}}global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<{{{NonNullableDataType}}}>?{{else}}{{#unless Optional}}{{{DataType}}}{{else
-            }}global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<{{{DataType}}}>?{{/unless}}{{/if}} {{ParamName}},{{/each}}
-            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
-            global::System.Threading.CancellationToken cancellationToken);
-        {{/each}}
-
-        public readonly struct {{Name}}Result : global::Microsoft.AspNetCore.Http.IResult
-        {
-            public readonly global::Microsoft.AspNetCore.Http.IResult Result;
-
-            /// <summary>The result before the response headers are added: a generated body or status code result, or the result passed to Unsafe</summary>
-            public global::Microsoft.AspNetCore.Http.IResult UnderlyingResult => (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Original;
-
-            /// <summary>The response headers this result adds</summary>
-            public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> Headers =>
-                (Result as global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult)?.Headers ?? global::System.Linq.Enumerable.Empty<global::System.Collections.Generic.KeyValuePair<string, string>>();
-
-            global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
-                (Result ?? throw new global::System.InvalidOperationException("{{Name}}Result was not created from one of its factory methods")).ExecuteAsync(httpContext);
-
-            private {{Name}}Result(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
-            {
-                Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
-            }
-            {{#each Responses.StatusResponse as |Response Code|}}{{#each Content}}
-            {{#if Response.Description}}/// <summary>
-            /// {{linewrap Response.Description "
-            /// "}}
-            /// </summary>{{/if}}
-            public static {{../../Name}}Result {{ResponseMethodName}}({{#if DataType}}{{{DataType}}} result{{#if ../Headers.Length}},
-                {{/if}}{{/if}}{{#each ../Headers}}{{#unless @first}},
-                {{/unless}}string {{ParamName}}{{/each}}) =>
-                new {{../../Name}}Result({{#if DataType}}new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<{{{DataType}}}>({{Code}}, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode({{Code}}){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Headers}}
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", {{ParamName}}),{{/each}} });
-            {{/each}}{{/each}}{{#each Responses.RangeResponse as |Response Range|}}{{#each Content}}
-            {{#if Response.Description}}/// <summary>
-            /// {{linewrap Response.Description "
-            /// "}}
-            /// </summary>{{/if}}
-            /// <param name="statusCode">A status code from {{Range}}00 to {{Range}}99</param>
-            public static {{../../Name}}Result {{ResponseMethodName}}(int statusCode{{#if DataType}}, {{{DataType}}} result{{/if}}{{#each ../Headers}},
-                string {{ParamName}}{{/each}})
-            {
-                if (statusCode / 100 != {{Range}})
-                    throw new global::System.ArgumentOutOfRangeException(nameof(statusCode));
-                return new {{../../Name}}Result({{#if DataType}}new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<{{{DataType}}}>(statusCode, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode(statusCode){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Headers}}
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", {{ParamName}}),{{/each}} });
-            }
-            {{/each}}{{/each}}{{#if Responses.DefaultResponse}}{{#each Responses.DefaultResponse.Content}}
-            {{#if ../Responses.DefaultResponse.Description}}/// <summary>
-            /// {{linewrap ../Responses.DefaultResponse.Description "
-            /// "}}
-            /// </summary>{{/if}}
-            public static {{../Name}}Result {{ResponseMethodName}}(int statusCode{{#if DataType}}, {{{DataType}}} result{{/if}}{{#each ../Responses.DefaultResponse.Headers}},
-                string {{ParamName}}{{/each}}) =>
-                new {{../Name}}Result({{#if DataType}}new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<{{{DataType}}}>(statusCode, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode(statusCode){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Responses.DefaultResponse.Headers}}
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", {{ParamName}}),{{/each}} });
-            {{/each}}{{/if}}
-
-            /// <summary>Allows for results not specified in the API</summary>
-            public static {{Name}}Result Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new {{Name}}Result(result, headers);
-        }
-        {{/each}}
-    }{{else}}
+{ 
     public static class {{EndpointsClassName}}
     {
         /// <summary>Maps the routes of the document. Each operation's handler interface is resolved from the request's services.</summary>
@@ -151,5 +69,4 @@ namespace {{PackageName}}
                 throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
-{{/if}}
 }

@@ -55,4 +55,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
             public static GetFileResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetFileResult(result, headers);
         }
-    }}
+    }
+}

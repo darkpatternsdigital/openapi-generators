@@ -51,4 +51,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
             public static GetDataResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetDataResult(result, headers);
         }
-    }}
+    }
+}

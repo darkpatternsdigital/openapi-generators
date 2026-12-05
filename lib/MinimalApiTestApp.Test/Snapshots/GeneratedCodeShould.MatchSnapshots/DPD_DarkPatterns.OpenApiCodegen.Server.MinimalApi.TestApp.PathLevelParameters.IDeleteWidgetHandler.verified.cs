@@ -57,4 +57,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
             public static DeleteWidgetResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new DeleteWidgetResult(result, headers);
         }
-    }}
+    }
+}

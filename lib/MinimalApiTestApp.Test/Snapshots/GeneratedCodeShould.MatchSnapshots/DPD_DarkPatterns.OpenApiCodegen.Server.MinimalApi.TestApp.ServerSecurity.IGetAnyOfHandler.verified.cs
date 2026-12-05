@@ -51,4 +51,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
             public static GetAnyOfResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetAnyOfResult(result, headers);
         }
-    }}
+    }
+}

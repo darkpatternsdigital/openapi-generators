@@ -54,4 +54,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
             public static ListOldGadgetsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new ListOldGadgetsResult(result, headers);
         }
-    }}
+    }
+}

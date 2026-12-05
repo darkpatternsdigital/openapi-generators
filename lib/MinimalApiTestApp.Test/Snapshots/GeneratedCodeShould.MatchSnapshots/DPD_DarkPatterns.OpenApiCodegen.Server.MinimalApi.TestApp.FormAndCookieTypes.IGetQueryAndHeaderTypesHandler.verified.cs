@@ -59,4 +59,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             public static GetQueryAndHeaderTypesResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetQueryAndHeaderTypesResult(result, headers);
         }
-    }}
+    }
+}

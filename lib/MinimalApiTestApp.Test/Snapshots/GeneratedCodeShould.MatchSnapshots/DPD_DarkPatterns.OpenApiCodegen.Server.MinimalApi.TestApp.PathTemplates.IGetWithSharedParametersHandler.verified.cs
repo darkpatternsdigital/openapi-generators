@@ -16,10 +16,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
         
         /// <param name="limit"></param>
         /// <param name="xTraceId"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-paths.yml#/paths/~1shared-parameters/get
         global::System.Threading.Tasks.Task<GetWithSharedParametersResult> GetWithSharedParameters(
-            int limit, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? xTraceId);
+            int limit,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? xTraceId,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetWithSharedParametersResult : global::Microsoft.AspNetCore.Http.IResult
         {

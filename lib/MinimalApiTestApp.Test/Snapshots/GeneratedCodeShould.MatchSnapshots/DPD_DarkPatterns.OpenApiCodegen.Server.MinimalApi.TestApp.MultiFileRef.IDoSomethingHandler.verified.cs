@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.MultiFileRef
     public interface IDoSomethingHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: proj://darkpatterns-openapi/multi-file-ref-endpoints.yaml#/components/endpoints/~1endpoint/get
-        global::System.Threading.Tasks.Task<DoSomethingResult> DoSomething();
+        global::System.Threading.Tasks.Task<DoSomethingResult> DoSomething(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct DoSomethingResult : global::Microsoft.AspNetCore.Http.IResult
         {

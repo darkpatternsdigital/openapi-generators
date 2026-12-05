@@ -23,7 +23,7 @@ public class CSharpMinimalApiTransformer(TransformSettings settings, OpenApiDocu
 		var endpointsClassName = apiName + "Endpoints";
 
 		var operations = new List<ControllerOperation>();
-		var visitor = new ControllerOperationVisitor(settings.SchemaRegistry, options, controllerClassName: endpointsClassName, documentSecurityRequirements: document.SecurityRequirements, securitySchemes: document.SecuritySchemes, toSourceReference: settings.ToSourceReference, operationNameScope: null);
+		var visitor = new ControllerOperationVisitor(settings.SchemaRegistry, options, controllerClassName: endpointsClassName, documentSecurityRequirements: document.SecurityRequirements, securitySchemes: document.SecuritySchemes, toSourceReference: settings.ToSourceReference, operationNameScope: null, reservedParameterNames: ["httpContext", "cancellationToken"]);
 		foreach (var (path, method, operation) in new OperationSourceTransformer(settings.SchemaRegistry.DocumentRegistry, document, NoOperationTransformer.Instance).GetOperations(diagnostic))
 		{
 			try
@@ -45,6 +45,7 @@ public class CSharpMinimalApiTransformer(TransformSettings settings, OpenApiDocu
 						   EndpointsClassName: null,
 						   MapMethodName: null,
 						   SecurityAttribute: null,
+						   RequireMethodName: null,
 						   Operations: [operation]
 					   ));
 		var endpoints = operations is []
@@ -58,6 +59,7 @@ public class CSharpMinimalApiTransformer(TransformSettings settings, OpenApiDocu
 					EndpointsClassName: endpointsClassName,
 					MapMethodName: "Map" + apiName,
 					SecurityAttribute: options.SecurityAttribute,
+					RequireMethodName: $"Require{apiName}Handlers",
 					Operations: [.. operations]
 				)),
 			};

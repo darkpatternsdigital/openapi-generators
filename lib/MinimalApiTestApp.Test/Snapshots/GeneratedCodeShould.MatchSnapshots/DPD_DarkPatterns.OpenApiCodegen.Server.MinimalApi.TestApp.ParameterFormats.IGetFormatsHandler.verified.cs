@@ -21,15 +21,19 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
         /// <param name="size"></param>
         /// <param name="data"></param>
         /// <param name="xSize"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/parameter-formats.yaml#/paths/~1formats~1{name}/get
         global::System.Threading.Tasks.Task<GetFormatsResult> GetFormats(
-            string name, 
-            global::System.DateTimeOffset when, 
-            double amount, 
-            bool flag, 
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size size, 
-            byte[] data, 
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size xSize);
+            string name,
+            global::System.DateTimeOffset when,
+            double amount,
+            bool flag,
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size size,
+            byte[] data,
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size xSize,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetFormatsResult : global::Microsoft.AspNetCore.Http.IResult
         {

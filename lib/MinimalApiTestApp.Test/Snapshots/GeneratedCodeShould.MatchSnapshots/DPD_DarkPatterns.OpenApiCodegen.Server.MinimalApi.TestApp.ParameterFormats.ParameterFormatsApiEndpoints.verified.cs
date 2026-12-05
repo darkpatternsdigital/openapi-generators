@@ -29,8 +29,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "data")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.Base64Value data,
                 [global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "X-Size")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size> xSize,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetFormatsHandler __handler
-            ) => await __handler.GetFormats(name, when, amount, flag, size.Value, data.Bytes, xSize.Value));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetFormatsHandler? __handler
+            ) => __handler is null ? IGetFormatsHandler.GetFormatsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFormats(name, when, amount, flag, size.Value, data.Bytes, xSize.Value, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetFormatsEndpoint, 204);
             
             // Generated from operation: ../../schemas/parameter-formats.yaml#/paths/~1formats~1{name}/post
@@ -42,12 +42,27 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "tags")] global::System.Collections.Generic.IEnumerable<string>? tags,
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "note")] string? note,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IPostFormatsHandler __handler
-            ) => await __handler.PostFormats(name, size.Value, when is { } whenValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.DateTimeOffset>(whenValue) : null, flag is { } flagValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<bool>(flagValue) : null, __httpRequest.HasFormContentType && __httpRequest.Form.ContainsKey("tags") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.Collections.Generic.IEnumerable<string>>(tags) : null, __httpRequest.HasFormContentType && __httpRequest.Form.ContainsKey("note") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string?>(global::System.String.IsNullOrEmpty(note) ? null : note) : null));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IPostFormatsHandler? __handler
+            ) => __handler is null ? IPostFormatsHandler.PostFormatsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostFormats(name, size.Value, when is { } whenValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.DateTimeOffset>(whenValue) : null, flag is { } flagValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<bool>(flagValue) : null, __httpRequest.HasFormContentType && __httpRequest.Form.ContainsKey("tags") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.Collections.Generic.IEnumerable<string>>(tags) : null, __httpRequest.HasFormContentType && __httpRequest.Form.ContainsKey("note") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string?>(global::System.String.IsNullOrEmpty(note) ? null : note) : null, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostFormatsEndpoint, typeof(object), false, "application/x-www-form-urlencoded");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostFormatsEndpoint, 204);
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequireParameterFormatsApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(IGetFormatsHandler), typeof(IPostFormatsHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

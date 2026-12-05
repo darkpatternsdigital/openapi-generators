@@ -24,8 +24,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "ownerId")] int ownerId,
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "petId")] string petId,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetOwnerPetHandler __handler
-            ) => await __handler.GetOwnerPet(ownerId, petId));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetOwnerPetHandler? __handler
+            ) => __handler is null ? IGetOwnerPetHandler.GetOwnerPetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOwnerPet(ownerId, petId, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetOwnerPetEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-paths.yml#/paths/~1files~1{name}.{ext}/get
@@ -33,8 +33,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "name")] string name,
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "ext")] string ext,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetFileHandler __handler
-            ) => await __handler.GetFile(name, ext));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetFileHandler? __handler
+            ) => __handler is null ? IGetFileHandler.GetFileResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFile(name, ext, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetFileEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-paths.yml#/paths/~1shared-parameters/get
@@ -42,19 +42,34 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "limit")] int limit,
                 [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromHeaderValue(Name = "X-Trace-Id")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<string> xTraceId,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetWithSharedParametersHandler __handler
-            ) => await __handler.GetWithSharedParameters(limit, xTraceId.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(xTraceId.Value) : null));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetWithSharedParametersHandler? __handler
+            ) => __handler is null ? IGetWithSharedParametersHandler.GetWithSharedParametersResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetWithSharedParameters(limit, xTraceId.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(xTraceId.Value) : null, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetWithSharedParametersEndpoint, 200, typeof(int), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-paths.yml#/paths/~1no-operation-id~1{id}/get
             var GetPathsNoOperationIdIdEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/paths/no-operation-id/{id}", new[] { "GET" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "id")] string id,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetPathsNoOperationIdIdHandler __handler
-            ) => await __handler.GetPathsNoOperationIdId(id));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetPathsNoOperationIdIdHandler? __handler
+            ) => __handler is null ? IGetPathsNoOperationIdIdHandler.GetPathsNoOperationIdIdResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPathsNoOperationIdId(id, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetPathsNoOperationIdIdEndpoint, 200, typeof(string), "application/json");
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequirePathTemplatingApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(IGetOwnerPetHandler), typeof(IGetFileHandler), typeof(IGetWithSharedParametersHandler), typeof(IGetPathsNoOperationIdIdHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
     public interface IGetHeadersHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-responses.yml#/paths/~1headers/get
-        global::System.Threading.Tasks.Task<GetHeadersResult> GetHeaders();
+        global::System.Threading.Tasks.Task<GetHeadersResult> GetHeaders(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetHeadersResult : global::Microsoft.AspNetCore.Http.IResult
         {

@@ -16,10 +16,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
         
         /// <param name="id"></param>
         /// <param name="patchItemBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-http-methods.yml#/paths/~1items~1{id}/patch
         global::System.Threading.Tasks.Task<PatchItemResult> PatchItem(
-            string id, 
-            string patchItemBody);
+            string id,
+            string patchItemBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PatchItemResult : global::Microsoft.AspNetCore.Http.IResult
         {

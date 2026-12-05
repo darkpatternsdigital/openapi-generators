@@ -1,0 +1,39 @@
+using DarkPatterns.OpenApi.Transformations;
+using DarkPatterns.OpenApi.Abstractions;
+using DarkPatterns.OpenApiCodegen.Handlebars;
+using DarkPatterns.Json.Documents;
+using DarkPatterns.Json.Diagnostics;
+using DarkPatterns.OpenApiCodegen.CSharp.MvcServer;
+
+namespace DarkPatterns.OpenApiCodegen.CSharp.MinimalApi;
+
+public class MinimalApiTransformerFactory(TransformSettings settings)
+{
+	public ISourceProvider Build(ParseResult<OpenApiDocument> parseResult, CSharpServerSchemaOptions options)
+	{
+		if (parseResult.Result is not { } document) return new DiagnosticOnlySourceProvider(parseResult.Diagnostics);
+		var handlebarsFactory = new HandlebarsFactory(MinimalApiHandlebarsTemplateProcess.CreateHandlebars);
+		var transformer = new CSharpMinimalApiTransformer(settings, document, options, handlebarsFactory);
+
+		var result = new CompositeOpenApiSourceProvider([
+			new DiagnosticOnlySourceProvider(parseResult.Diagnostics),
+			transformer,
+		]);
+
+		return new SafeSourceProvider(result, (ex) =>
+		{
+			if (parseResult.Diagnostics is not [])
+			{
+				// Assume that the parser errors caused the exception.
+				return new(
+					[],
+					parseResult.Diagnostics
+				);
+			}
+			return new(
+				[],
+				[.. ex.ToDiagnostics(settings.SchemaRegistry.DocumentRegistry, document.Metadata)]
+			);
+		});
+	}
+}

@@ -23,6 +23,10 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 	private readonly IReadOnlyList<OpenApiSecurityRequirement> documentSecurityRequirements;
 	private readonly IReadOnlyDictionary<string, OpenApiSecurityScheme> securitySchemes;
 	private readonly Func<Uri, string> toSourceReference;
+	// The scope whose reserved identifiers operation names avoid, such as ControllerBase for MVC controllers
+	private readonly string? operationNameScope;
+	// The identifiers request parameter names avoid, including any the output reserves, such as a Minimal API handler's context parameters
+	private readonly string[] parameterReservedIdentifiers;
 
 	public record Argument(
 		OpenApiTransformDiagnostic Diagnostic,
@@ -53,8 +57,10 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 		public string OperationId { get; }
 	}
 
-	public ControllerOperationVisitor(ISchemaRegistry schemaRegistry, CSharpServerSchemaOptions options, string controllerClassName, IReadOnlyList<OpenApiSecurityRequirement> documentSecurityRequirements, IReadOnlyDictionary<string, OpenApiSecurityScheme> securitySchemes, Func<Uri, string> toSourceReference)
+	public ControllerOperationVisitor(ISchemaRegistry schemaRegistry, CSharpServerSchemaOptions options, string controllerClassName, IReadOnlyList<OpenApiSecurityRequirement> documentSecurityRequirements, IReadOnlyDictionary<string, OpenApiSecurityScheme> securitySchemes, Func<Uri, string> toSourceReference, string? operationNameScope, string[] reservedParameterNames)
 	{
+		this.operationNameScope = operationNameScope;
+		this.parameterReservedIdentifiers = [.. options.ReservedIdentifiers(null, reservedParameterNames)];
 		this.securitySchemes = securitySchemes;
 		this.schemaRegistry = schemaRegistry;
 		this.options = options;
@@ -118,7 +124,7 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 				HttpMethod: CSharpNaming.ToTitleCaseIdentifier(httpMethod, []),
 				Summary: operation.Summary,
 				Description: operation.Description,
-				Name: CSharpNaming.ToTitleCaseIdentifier(operationId, options.ReservedIdentifiers("ControllerBase", controllerClassName)),
+				Name: CSharpNaming.ToTitleCaseIdentifier(operationId, options.ReservedIdentifiers(operationNameScope, controllerClassName)),
 				Path: path,
 				RequestBodies: builder.RequestBodies.DefaultIfEmpty(OperationRequestBodyFactory(operationId, null, Enumerable.Empty<OperationParameter>())).Select(transform => transform(sharedParameters)).ToArray(),
 				Responses: new Templates.OperationResponses(
@@ -148,7 +154,7 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 		var info = param.Schema?.ResolveSchemaInfo();
 		argument.Builder?.SharedParameters.Add(new Templates.OperationParameter(
 			RawName: param.Name,
-			ParamName: CSharpNaming.ToParameterName(param.Name, options.ReservedIdentifiers()),
+			ParamName: CSharpNaming.ToParameterName(param.Name, parameterReservedIdentifiers),
 			Description: param.Description,
 			DataType: dataType.Text,
 			DataTypeNullable: dataType.Nullable,
@@ -171,8 +177,22 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 			MultipleOf: info?.TryGetAnnotation<MultipleOfKeyword>()?.Value,
 			UniqueItems: info?.TryGetAnnotation<UniqueItemsKeyword>()?.MustBeUnique ?? false,
 			MinProperties: info?.TryGetAnnotation<MinPropertiesKeyword>()?.Value,
-			MaxProperties: info?.TryGetAnnotation<MaxPropertiesKeyword>()?.Value
+			MaxProperties: info?.TryGetAnnotation<MaxPropertiesKeyword>()?.Value,
+			EnumType: ToEnumType(param.Schema)
 		));
+	}
+
+	// String enums bind by their schema values through the generated TypeConverter
+	private string? ToEnumType(JsonSchema? schema)
+	{
+		if (schema?.ResolveSchemaInfo() is not { } info)
+			return null;
+		if (info.TryGetAnnotation<EnumKeyword>() != null && info.TryGetAnnotation<TypeAnnotation>() is { AllowsString: true })
+			return inlineSchemas.ToInlineDataType(schema).Text.TrimEnd('?');
+		if (info.TryGetAnnotation<ItemsKeyword>()?.Schema is { } items && items.ResolveSchemaInfo() is { } itemsInfo
+			&& itemsInfo.TryGetAnnotation<EnumKeyword>() != null && itemsInfo.TryGetAnnotation<TypeAnnotation>() is { AllowsString: true })
+			return inlineSchemas.ToInlineDataType(items).Text.TrimEnd('?');
+		return null;
 	}
 
 	public override void Visit(OpenApiResponse response, int? statusCode, Argument argument) =>
@@ -255,7 +275,7 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 			let dataType = inlineSchemas.ToInlineDataType(param.Value)
 			select new Templates.OperationParameter(
 				RawName: param.Key,
-				ParamName: CSharpNaming.ToParameterName(param.Key, options.ReservedIdentifiers()),
+				ParamName: CSharpNaming.ToParameterName(param.Key, parameterReservedIdentifiers),
 				Description: null,
 				DataType: dataType.Text,
 				DataTypeNullable: dataType.Nullable,
@@ -289,7 +309,7 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 			let isStreamBody = kind != MediaTypeKind.Json && dataType.Text is "global::System.IO.Stream" or "global::System.IO.Stream?"
 			select new Templates.OperationParameter(
 				RawName: null,
-				ParamName: CSharpNaming.ToParameterName(argument.Builder?.Operation.OperationId + " body", options.ReservedIdentifiers()),
+				ParamName: CSharpNaming.ToParameterName(argument.Builder?.Operation.OperationId + " body", parameterReservedIdentifiers),
 				Description: null,
 				DataType: dataType.Text,
 				DataTypeNullable: dataType.Nullable,
@@ -331,7 +351,7 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 	{
 		argument.Builder?.SecurityRequirements.Add(new OperationSecurityRequirement(
 							 (from scheme in securityRequirement.SchemeRequirements
-								  // OpenAPI 3.0 defines scopes only for OAuth2 and OpenID Connect; on other schemes they're left to the securityAttribute
+							  // OpenAPI 3.0 defines scopes only for OAuth2 and OpenID Connect; on other schemes they're left to the securityAttribute
 							  let enforceScopes = securitySchemes.TryGetValue(scheme.SchemeName, out var definition) && definition.Type is SecuritySchemeType.OAuth2 or SecuritySchemeType.OpenIdConnect
 							  select new Templates.OperationSecuritySchemeRequirement(scheme.SchemeName, enforceScopes ? scheme.ScopeNames.ToArray() : [])).ToArray())
 						 );

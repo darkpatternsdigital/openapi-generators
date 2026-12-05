@@ -13,9 +13,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Annotations
     {
         
         /// <param name="addDogBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/annotations.yaml#/paths/~1dog/post
         global::System.Threading.Tasks.Task<AddDogResult> AddDog(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Annotations.Dog addDogBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Annotations.Dog addDogBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct AddDogResult : global::Microsoft.AspNetCore.Http.IResult
         {

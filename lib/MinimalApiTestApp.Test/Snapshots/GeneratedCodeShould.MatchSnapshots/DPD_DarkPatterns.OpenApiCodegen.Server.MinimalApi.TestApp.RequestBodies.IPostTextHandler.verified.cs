@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
     {
         
         /// <param name="postTextBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-request-bodies.yml#/paths/~1text/post
         global::System.Threading.Tasks.Task<PostTextResult> PostText(
-            string postTextBody);
+            string postTextBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostTextResult : global::Microsoft.AspNetCore.Http.IResult
         {

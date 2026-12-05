@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
     {
         
         /// <param name="echoOpenObjectBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1open-object/post
         global::System.Threading.Tasks.Task<EchoOpenObjectResult> EchoOpenObject(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.OpenObject echoOpenObjectBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.OpenObject echoOpenObjectBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct EchoOpenObjectResult : global::Microsoft.AspNetCore.Http.IResult
         {

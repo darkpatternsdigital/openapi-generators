@@ -15,6 +15,7 @@ public record MinimalApiTemplate(
 	string? EndpointsClassName,
 	string? MapMethodName,
 	string? SecurityAttribute,
+	string? RequireMethodName,
 
 	// The same operations as the MVC output
 	ControllerOperation[] Operations

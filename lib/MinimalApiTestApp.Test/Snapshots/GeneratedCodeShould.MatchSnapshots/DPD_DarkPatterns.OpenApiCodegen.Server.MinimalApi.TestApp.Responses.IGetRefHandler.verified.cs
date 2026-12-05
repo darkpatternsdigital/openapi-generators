@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
     public interface IGetRefHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-responses.yml#/paths/~1ref/get
-        global::System.Threading.Tasks.Task<GetRefResult> GetRef();
+        global::System.Threading.Tasks.Task<GetRefResult> GetRef(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetRefResult : global::Microsoft.AspNetCore.Http.IResult
         {

@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
     {
         
         /// <param name="echoClosedObjectBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1closed-object/post
         global::System.Threading.Tasks.Task<EchoClosedObjectResult> EchoClosedObject(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.ClosedObject echoClosedObjectBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.ClosedObject echoClosedObjectBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct EchoClosedObjectResult : global::Microsoft.AspNetCore.Http.IResult
         {

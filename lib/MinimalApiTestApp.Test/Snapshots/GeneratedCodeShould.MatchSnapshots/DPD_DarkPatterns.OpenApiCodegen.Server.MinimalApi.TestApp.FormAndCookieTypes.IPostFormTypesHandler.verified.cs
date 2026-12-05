@@ -19,13 +19,17 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
         /// <param name="data"></param>
         /// <param name="optionalData"></param>
         /// <param name="note"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/form-and-cookie-types.yaml#/paths/~1form-types/post
         global::System.Threading.Tasks.Task<PostFormTypesResult> PostFormTypes(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice choice, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>? optionalChoice, 
-            byte[] data, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<byte[]>? optionalData, 
-            string? note);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice choice,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>? optionalChoice,
+            byte[] data,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<byte[]>? optionalData,
+            string? note,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostFormTypesResult : global::Microsoft.AspNetCore.Http.IResult
         {

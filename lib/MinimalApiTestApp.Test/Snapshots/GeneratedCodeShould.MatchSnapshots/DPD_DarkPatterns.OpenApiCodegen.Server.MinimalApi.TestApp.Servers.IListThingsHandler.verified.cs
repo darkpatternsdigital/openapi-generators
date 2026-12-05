@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Servers
     public interface IListThingsHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-servers.yml#/paths/~1things/get
-        global::System.Threading.Tasks.Task<ListThingsResult> ListThings();
+        global::System.Threading.Tasks.Task<ListThingsResult> ListThings(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct ListThingsResult : global::Microsoft.AspNetCore.Http.IResult
         {

@@ -16,10 +16,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.CookieParameters
         
         /// <param name="sessionId"></param>
         /// <param name="theme"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-cookie-parameters.yml#/paths/~1session/get
         global::System.Threading.Tasks.Task<GetSessionResult> GetSession(
-            string sessionId, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? theme);
+            string sessionId,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? theme,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetSessionResult : global::Microsoft.AspNetCore.Http.IResult
         {

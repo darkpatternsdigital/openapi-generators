@@ -23,7 +23,14 @@
           </packageSourceCredentials>
         </configuration>
 
-3. Update your project file to reference the versions from GitHub. The version will be what the released version number will be, but with a suffix indicating a prerelease including the sha of the hash that was used to build the code.
+3. Update your project file to reference the versions from GitHub. A build's packages have the version they'll be released with, plus a prerelease suffix with the SHA of the commit that was built: `<version>-sha.<commit>`. Every package from one build has the same suffix on its own version, such as `0.35.0-sha.<commit>` for `DarkPatterns.OpenApiCodegen.CSharp` and `0.22.0-sha.<commit>` for `DarkPatterns.OpenApiCodegen.Json.Extensions`.
+
+    For a pull request, the commit is GitHub's merge commit for the pull request, not its head commit, and each push to the pull request builds a new one. To find the current merge commit, or to list the published versions, newest first:
+
+        gh pr view <number> --repo darkpatternsdigital/openapi-generators --json potentialMergeCommit --jq .potentialMergeCommit.oid
+        gh api orgs/darkpatternsdigital/packages/nuget/DarkPatterns.OpenApiCodegen.CSharp/versions --jq '.[].name'
+
+    The pull request's build log also shows the version, in the step that publishes the packages.
 
         <PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="--version-number--" PrivateAssets="All" />
 

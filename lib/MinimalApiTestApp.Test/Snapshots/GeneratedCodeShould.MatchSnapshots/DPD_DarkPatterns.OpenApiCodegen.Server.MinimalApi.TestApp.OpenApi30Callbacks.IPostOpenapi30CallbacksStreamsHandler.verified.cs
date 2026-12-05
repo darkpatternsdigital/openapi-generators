@@ -56,4 +56,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbac
             public static PostOpenapi30CallbacksStreamsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PostOpenapi30CallbacksStreamsResult(result, headers);
         }
-    }}
+    }
+}

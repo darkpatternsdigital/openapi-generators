@@ -8,10 +8,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<PetStore>();
 
 // begin-snippet: minimal-api-registration
-builder.Services.AddScoped<IFindPetsHandler, FindPetsHandler>();
-builder.Services.AddScoped<IAddPetHandler, AddPetHandler>();
-builder.Services.AddScoped<IFindPetByIdHandler, FindPetByIdHandler>();
-builder.Services.AddScoped<IDeletePetHandler, DeletePetHandler>();
+builder.Services.AddTransient<IFindPetsHandler, FindPetsHandler>();
+builder.Services.AddTransient<IAddPetHandler, AddPetHandler>();
+builder.Services.AddTransient<IFindPetByIdHandler, FindPetByIdHandler>();
+builder.Services.AddTransient<IDeletePetHandler, DeletePetHandler>();
 builder.Services.AddOpenApiValidation();
 
 var app = builder.Build();

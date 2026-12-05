@@ -48,10 +48,10 @@ class:
 ```cs
 public class FindPetsHandler(PetStore store) : IFindPetsHandler
 {
-	public Task<IFindPetsHandler.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit, HttpContext httpContext, CancellationToken cancellationToken)
+	public async Task<IFindPetsHandler.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit, HttpContext httpContext, CancellationToken cancellationToken)
 	{
 		var pets = store.Find(tags?.Value ?? [], limit is { Value: var max } ? max : int.MaxValue);
-		return Task.FromResult(IFindPetsHandler.FindPetsResult.Ok(pets));
+		return IFindPetsHandler.FindPetsResult.Ok(pets);
 	}
 }
 ```
@@ -64,16 +64,17 @@ PascalCase identifier, followed by `Api` unless it already ends with "API": a
 document titled "Swagger Petstore" gets `MapSwaggerPetstoreApi`, which maps
 every route of the document, and `RequireSwaggerPetstoreApiHandlers`.
 
-Register each handler class for its interface. Each request resolves its
-operation's handler from the request's services, so handlers can be scoped:
+Register each handler class for its interface, as transient. Each request
+resolves its operation's handler once, from the request's services, so a
+handler can depend on scoped services:
 
 <!-- snippet: minimal-api-registration -->
 <a id='snippet-minimal-api-registration'></a>
 ```cs
-builder.Services.AddScoped<IFindPetsHandler, FindPetsHandler>();
-builder.Services.AddScoped<IAddPetHandler, AddPetHandler>();
-builder.Services.AddScoped<IFindPetByIdHandler, FindPetByIdHandler>();
-builder.Services.AddScoped<IDeletePetHandler, DeletePetHandler>();
+builder.Services.AddTransient<IFindPetsHandler, FindPetsHandler>();
+builder.Services.AddTransient<IAddPetHandler, AddPetHandler>();
+builder.Services.AddTransient<IFindPetByIdHandler, FindPetByIdHandler>();
+builder.Services.AddTransient<IDeletePetHandler, DeletePetHandler>();
 builder.Services.AddOpenApiValidation();
 
 var app = builder.Build();
@@ -117,11 +118,11 @@ operation has a `default` response:
 ```cs
 public class FindPetByIdHandler(PetStore store) : IFindPetByIdHandler
 {
-	public Task<IFindPetByIdHandler.FindPetByIdResult> FindPetById(long id, HttpContext httpContext, CancellationToken cancellationToken) =>
-		Task.FromResult(store.Get(id) is { } pet
+	public async Task<IFindPetByIdHandler.FindPetByIdResult> FindPetById(long id, HttpContext httpContext, CancellationToken cancellationToken) =>
+		store.Get(id) is { } pet
 			? IFindPetByIdHandler.FindPetByIdResult.Ok(pet)
 			// The document doesn't list 404, but its default response covers any status code
-			: IFindPetByIdHandler.FindPetByIdResult.OtherStatusCode(StatusCodes.Status404NotFound, new Error(404, $"No pet {id}")));
+			: IFindPetByIdHandler.FindPetByIdResult.OtherStatusCode(StatusCodes.Status404NotFound, new Error(404, $"No pet {id}"));
 }
 ```
 <sup><a href='/examples/dotnetcore-server-interfaces/MinimalApiExample/Handlers/FindPetByIdHandler.cs#L8-L17' title='Snippet source file'>snippet source</a> | <a href='#snippet-minimal-api-other-status-code' title='Start of snippet'>anchor</a></sup>

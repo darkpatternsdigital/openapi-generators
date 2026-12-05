@@ -7,6 +7,6 @@ namespace DarkPatterns.MinimalApiExample.Handlers;
 
 public class AddPetHandler(PetStore store) : IAddPetHandler
 {
-	public Task<IAddPetHandler.AddPetResult> AddPet(NewPet addPetBody, HttpContext httpContext, CancellationToken cancellationToken) =>
-		Task.FromResult(IAddPetHandler.AddPetResult.Ok(store.Add(addPetBody)));
+	public async Task<IAddPetHandler.AddPetResult> AddPet(NewPet addPetBody, HttpContext httpContext, CancellationToken cancellationToken) =>
+		IAddPetHandler.AddPetResult.Ok(store.Add(addPetBody));
 }

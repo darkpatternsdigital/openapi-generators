@@ -10,6 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/workflows/parts/cache/
+      # Code samples in the docs come from the examples; fails when a doc wasn't regenerated
+      - name: 'Check documentation snippets'
+        run: |
+          dotnet tool restore
+          dotnet mdsnippets
+          git diff --exit-code
       # Format only sees source-generated types once the analyzers are built
       - name: 'Build'
         run: dotnet build

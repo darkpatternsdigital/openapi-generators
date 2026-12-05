@@ -8,6 +8,7 @@ files from items in your project file.
 | Item | What it does |
 | :--- | :----------- |
 | `OpenApiSchemaMvcServer` | Generates abstract MVC controllers, an `AddOpenApi<Title>` service registration method, security policies and the models they use. |
+| `OpenApiSchemaMinimalApi` | Generates a [Minimal API server](./csharp-minimal-api.md): a handler interface and result type for each operation, a `Map…Api` method that maps the document's routes, and the models they use. |
 | `OpenApiSchemaClient` | Generates extension methods on `HttpMessageInvoker` for each operation, and the models they use. |
 | `OpenApiSchemaWebhookClient` | Generates extension methods for calling the document's webhooks and callbacks, and the models they use. |
 | `OpenApiSchemaModels` | Generates every schema in the document's `components/schemas`, named as in a server or client, without any operations. Use it for OpenAPI documents that other documents reference for shared schemas. |
@@ -38,8 +39,8 @@ build fails with an error that the document can't be resolved.
 | :------- | :--------- | :------ |
 | `Namespace` | all except `OpenApiSchemaOptions` | The namespace for generated types. Overrides the namespace from `Link` or the file's path. |
 | `Link` | all except `OpenApiSchemaOptions` | The file's path within the project, as in any other MSBuild item. Used for the namespace when `Namespace` isn't set. |
-| `Configuration` | `OpenApiSchemaMvcServer`, `OpenApiSchemaClient`, `OpenApiSchemaWebhookClient` | A path to an [options file](./csharp-options.md) for this document's controllers or client methods, applied after the project-wide `OpenApiSchemaOptions`. Separate several paths with `;`. Models are generated once for the whole project, so they use only the project-wide options. |
-| `PathPrefix` | `OpenApiSchemaMvcServer` | Added to the start of every route, such as `/api`. |
+| `Configuration` | `OpenApiSchemaMvcServer`, `OpenApiSchemaMinimalApi`, `OpenApiSchemaClient`, `OpenApiSchemaWebhookClient` | A path to an [options file](./csharp-options.md) for this document's controllers, endpoints or client methods, applied after the project-wide `OpenApiSchemaOptions`. Separate several paths with `;`. Models are generated once for the whole project, so they use only the project-wide options. |
+| `PathPrefix` | `OpenApiSchemaMvcServer`, `OpenApiSchemaMinimalApi` | Added to the start of every route, such as `/api`. |
 | `SchemaId` | all except `OpenApiSchemaOptions` | The URI that `$ref`s are resolved against, instead of the file's own location. Other documents can then reference this one by that URI, wherever the files are on disk. It's also the URI used by `overrideNames` in the options file. |
 
 Use full paths for `Configuration`, such as

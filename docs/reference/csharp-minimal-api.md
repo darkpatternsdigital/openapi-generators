@@ -28,11 +28,12 @@ and `SchemaId`. See [MSBuild items and metadata](./csharp-msbuild.md).
 
 For each operation, the generator writes a handler interface, such as
 `IFindPetsHandler` for `operationId: findPets`. It has one method, or one for
-each content type when the request body has several. The operation's result
-type is nested in it, such as `IFindPetsHandler.FindPetsResult`. The result
-type has a factory method for each documented response, and `Unsafe` for any
-other `IResult`. Like MVC's `…ActionResult`, it has `Headers` and
-`UnderlyingResult` for tests.
+each content type when the request body has several. Each method ends with
+the request's `HttpContext` and a `CancellationToken` that is canceled when
+the request is aborted. The operation's result type is nested in it, such as
+`IFindPetsHandler.FindPetsResult`. The result type has a factory method for
+each documented response, and `Unsafe` for any other `IResult`. Like MVC's
+`…ActionResult`, it has `Headers` and `UnderlyingResult` for tests.
 
 For each document, the generator writes one `Map…Api` extension method on
 `IEndpointRouteBuilder`, named after the document's `info.title`, that maps
@@ -46,9 +47,9 @@ handler can be scoped:
 ```csharp
 public class FindPetsHandler(PetStore store) : IFindPetsHandler
 {
-	public async Task<IFindPetsHandler.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit)
+	public async Task<IFindPetsHandler.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit, HttpContext httpContext, CancellationToken cancellationToken)
 	{
-		var pets = await store.FindPets(tags, limit);
+		var pets = await store.FindPets(tags, limit, cancellationToken);
 		return IFindPetsHandler.FindPetsResult.Ok(pets);
 	}
 }
@@ -60,6 +61,11 @@ builder.Services.AddScoped<IFindPetsHandler, FindPetsHandler>();
 var app = builder.Build();
 app.MapPetstoreApi();
 ```
+
+An operation whose handler isn't registered answers 501 Not Implemented. To
+fail at startup instead, call the document's `Require…ApiHandlers` method,
+such as `app.RequirePetstoreApiHandlers()`. It throws, naming every
+unregistered handler.
 
 The `Map…Api` method returns the document's `RouteGroupBuilder`, so you can add
 conventions to all of its routes, such as `RequireRateLimiting(…)` or

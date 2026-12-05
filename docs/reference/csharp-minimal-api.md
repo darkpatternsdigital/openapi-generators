@@ -22,55 +22,114 @@ The generated code uses two runtime packages besides the generator:
 Without `DarkPatterns.OpenApiCodegen.AspNetCore.Extensions`, the build reports
 warning `DPDAPI006` at the document. The item takes the same metadata as
 `OpenApiSchemaMvcServer`: `Namespace`, `Link`, `PathPrefix`, `Configuration`
-and `SchemaId`. See [MSBuild items and metadata](./csharp-msbuild.md).
+and `SchemaId`. See [MSBuild items and metadata](./csharp-msbuild.md). Without
+`Namespace`, the generated types go in the project's `RootNamespace` followed by
+the document's folders, such as `MyApp.Api` for the item above; see
+[Namespaces](./csharp-msbuild.md#namespaces).
 
 ## Implementing the API
 
-For each operation, the generator writes a handler interface, such as
-`IFindPetsHandler` for `operationId: findPets`. It has one method, or one for
-each content type when the request body has several. Each method ends with
-the request's `HttpContext` and a `CancellationToken` that is canceled when
-the request is aborted. The operation's result type is nested in it, such as
-`IFindPetsHandler.FindPetsResult`. The result type has a factory method for
-each documented response, and `Unsafe` for any other `IResult`. Like MVC's
-`…ActionResult`, it has `Headers` and `UnderlyingResult` for tests.
+The samples on this page come from
+[`examples/dotnetcore-server-interfaces/MinimalApiExample`](../../examples/dotnetcore-server-interfaces/MinimalApiExample),
+which implements [`schemas/petstore.yaml`](../../schemas/petstore.yaml), a
+document titled "Swagger Petstore". To read the generated code itself, see
+[Seeing the generated code](./csharp-msbuild.md#seeing-the-generated-code).
 
-For each document, the generator writes one `Map…Api` extension method on
-`IEndpointRouteBuilder`, named after the document's `info.title`, that maps
-every route of the document. A document titled `Petstore` gets
-`MapPetstoreApi`.
+For each operation, the generator writes a **handler interface**, named
+`I{Operation}Handler` after the operation: `IFindPetsHandler` for
+`operationId: findPets`. It has one method, or one for each content type when
+the request body has several. Each method takes the operation's parameters and
+request body, then the request's `HttpContext` and a `CancellationToken` that is
+canceled when the request is aborted. Implement each handler interface in its own
+class:
 
-Implement each handler interface and register it with the services. Each
-request resolves its operation's handler from the request's services, so a
-handler can be scoped:
-
-```csharp
+<!-- snippet: minimal-api-handler -->
+<a id='snippet-minimal-api-handler'></a>
+```cs
 public class FindPetsHandler(PetStore store) : IFindPetsHandler
 {
-	public async Task<IFindPetsHandler.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit, HttpContext httpContext, CancellationToken cancellationToken)
+	public Task<IFindPetsHandler.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit, HttpContext httpContext, CancellationToken cancellationToken)
 	{
-		var pets = await store.FindPets(tags, limit, cancellationToken);
-		return IFindPetsHandler.FindPetsResult.Ok(pets);
+		var pets = store.Find(tags?.Value ?? [], limit is { Value: var max } ? max : int.MaxValue);
+		return Task.FromResult(IFindPetsHandler.FindPetsResult.Ok(pets));
 	}
 }
 ```
+<sup><a href='/examples/dotnetcore-server-interfaces/MinimalApiExample/Handlers/FindPetsHandler.cs#L10-L19' title='Snippet source file'>snippet source</a> | <a href='#snippet-minimal-api-handler' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
-```csharp
+For each document, the generator writes one class of `IEndpointRouteBuilder`
+extension methods, named after the document's `info.title`. The title becomes a
+PascalCase identifier, followed by `Api` unless it already ends with "API": a
+document titled "Swagger Petstore" gets `MapSwaggerPetstoreApi`, which maps
+every route of the document, and `RequireSwaggerPetstoreApiHandlers`.
+
+Register each handler class for its interface. Each request resolves its
+operation's handler from the request's services, so handlers can be scoped:
+
+<!-- snippet: minimal-api-registration -->
+<a id='snippet-minimal-api-registration'></a>
+```cs
 builder.Services.AddScoped<IFindPetsHandler, FindPetsHandler>();
+builder.Services.AddScoped<IAddPetHandler, AddPetHandler>();
+builder.Services.AddScoped<IFindPetByIdHandler, FindPetByIdHandler>();
+builder.Services.AddScoped<IDeletePetHandler, DeletePetHandler>();
+builder.Services.AddOpenApiValidation();
 
 var app = builder.Build();
-app.MapPetstoreApi();
+app.MapSwaggerPetstoreApi();
+app.RequireSwaggerPetstoreApiHandlers();
 ```
+<sup><a href='/examples/dotnetcore-server-interfaces/MinimalApiExample/Program.cs#L10-L20' title='Snippet source file'>snippet source</a> | <a href='#snippet-minimal-api-registration' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
-An operation whose handler isn't registered answers 501 Not Implemented. To
-fail at startup instead, call the document's `Require…ApiHandlers` method,
-such as `app.RequirePetstoreApiHandlers()`. It throws, naming every
+An operation whose handler isn't registered answers 501 Not Implemented.
+`Require…ApiHandlers` makes that a startup error instead: it throws, naming every
 unregistered handler.
 
 The `Map…Api` method returns the document's `RouteGroupBuilder`, so you can add
 conventions to all of its routes, such as `RequireRateLimiting(…)` or
 `DisableAntiforgery()`. Unlike the MVC output, operations aren't grouped into
 controllers, so `x-dotnet-mvc-server-controller` doesn't apply.
+
+## Results
+
+Each operation's **result type** is nested in its handler interface, such as
+`IFindPetsHandler.FindPetsResult`. It implements `IResult`, and has a factory
+method for each documented response, named from the response's key:
+
+| Response key | Factory method |
+| :----------- | :------------- |
+| A status code, such as `200` or `204` | Its name: `Ok(body)`, `NoContent()`. A code without a standard name, such as `299`, gives `StatusCode299(…)`. |
+| A range, such as `2XX` | Its class: `Informational`, `Successful`, `Redirection`, `ClientError` or `ServerError`, taking the status code first: `Successful(202, body)` |
+| `default` | `OtherStatusCode(statusCode, body)`, for any status code |
+
+A response with several content types gets a factory for each, named with the
+media type first: `TextPlainOk(…)` and `ApplicationJsonOk(…)`. A response
+without a body takes no body argument, and each response header adds a `string`
+argument after the body.
+
+To return a status code the document doesn't list, use `OtherStatusCode` when the
+operation has a `default` response:
+
+<!-- snippet: minimal-api-other-status-code -->
+<a id='snippet-minimal-api-other-status-code'></a>
+```cs
+public class FindPetByIdHandler(PetStore store) : IFindPetByIdHandler
+{
+	public Task<IFindPetByIdHandler.FindPetByIdResult> FindPetById(long id, HttpContext httpContext, CancellationToken cancellationToken) =>
+		Task.FromResult(store.Get(id) is { } pet
+			? IFindPetByIdHandler.FindPetByIdResult.Ok(pet)
+			// The document doesn't list 404, but its default response covers any status code
+			: IFindPetByIdHandler.FindPetByIdResult.OtherStatusCode(StatusCodes.Status404NotFound, new Error(404, $"No pet {id}")));
+}
+```
+<sup><a href='/examples/dotnetcore-server-interfaces/MinimalApiExample/Handlers/FindPetByIdHandler.cs#L8-L17' title='Snippet source file'>snippet source</a> | <a href='#snippet-minimal-api-other-status-code' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
+Otherwise, use `Unsafe`, which takes any `IResult`, such as
+`IFindPetByIdHandler.FindPetByIdResult.Unsafe(Results.NotFound())`. Like MVC's `…ActionResult`, the
+result type has `Headers` and `UnderlyingResult` for tests.
 
 ## Optional values
 
@@ -80,6 +139,11 @@ it was omitted, and `Optional.Create(value)` when it was sent, even when the
 value itself is `null`. This covers optional bodies, form fields, and query,
 header and cookie parameters. An empty query, header or cookie value counts as
 omitted.
+
+Read them with patterns, as `FindPetsHandler` above does: `tags?.Value ?? []`,
+or `limit is { Value: var max }`. When `null` is a valid value, tell it apart
+from an omitted value with `TryGet` or `GetValueOrDefault`, extension methods in
+the same namespace.
 
 ## Security
 
@@ -127,7 +191,7 @@ Either set up antiforgery (`AddAntiforgery()` and `UseAntiforgery()`), or turn
 it off for the document:
 
 ```csharp
-app.MapPetstoreApi().DisableAntiforgery();
+app.MapSwaggerPetstoreApi().DisableAntiforgery();
 ```
 
 Without either, form requests fail with 500 Internal Server Error.

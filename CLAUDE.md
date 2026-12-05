@@ -37,8 +37,9 @@ Run each CI check (`.github/workflows/`) that your change could break, and say w
   - Prettier covers every `*.{cjs,mjs,js,mts,cts,ts,tsx,yaml,json}` in the repo, including `.claude/settings.json` and `schemas/*.yaml`, and expects tab indentation. `pnpm lint:fix` repairs formatting.
 - **Version sync** (`git diff --exit-code` after the build): when you change a version property in `Directory.Build.props`, the build rewrites the matching npm `package.json` `version`. Commit the rewritten files.
 - **C# format** (`dotnet build`, then `dotnet format --verify-no-changes`; `dotnet format` fixes it): whitespace and code style in any C# change. It needs the Debug build first to see source-generated types.
+- **Doc snippets** (`dotnet tool restore`, then `dotnet mdsnippets`): code samples in `docs/` are copied from `begin-snippet` regions in `examples/`, so changing a marked region needs a rerun. Commit the rewritten Markdown.
 
-All of these except C# format run in one CI job (`dotnet-build.yml`); C# format runs in `dotnet-lint.yml` on every PR. `dotnet-build.yml` skips changes that only touch Markdown, `adr/` or `docs/`, except `AnalyzerReleases.*.md`, which is a build input.
+All of these except C# format and doc snippets run in one CI job (`dotnet-build.yml`); those two run in `dotnet-lint.yml` on every PR. `dotnet-build.yml` skips changes that only touch Markdown, `adr/` or `docs/`, except `AnalyzerReleases.*.md`, which is a build input.
 
 ## Architecture
 
@@ -64,6 +65,10 @@ Generators:
 Lib-level shared assemblies (Json.*, OpenApi.*) are versioned together; bump `SharedAnalyzerLibrariesVersion` in `Directory.Build.props` whenever any internal library changes.
 
 Consumers reference `OpenApiCodegen.Json.Extensions` themselves; the C# package doesn't depend on it. The same goes for `lib/OpenApiCodegen.AspNetCore.Extensions` (ASP.NET Core runtime support: OpenAPI security requirements, validation, and the Minimal API output's binding and result types), which the Minimal API output uses; a missing reference is warning `DPDAPI006`, and there is no minimum-version check for it yet. When C# templates start using a newer `Json.Extensions` API, raise `MinimumJsonExtensionsVersion` in `OpenApiCSharpGenerator.cs`, so older references get warning `DPDAPI002` instead of a compile error.
+
+## Documentation
+
+User docs (`docs/`, package READMEs, `examples/`) are written for a senior .NET developer, and stay usable by beginners and agents: spell out what's specific to these generators (generated names, signatures and behavior, exactly) and leave out general .NET and ASP.NET knowledge and dev-environment detail. Take code samples from an example project through MarkdownSnippets rather than writing them by hand, so CI catches drift.
 
 ## Templates
 

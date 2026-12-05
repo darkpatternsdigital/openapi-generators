@@ -21,12 +21,27 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Annotations
             var AddDogEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/annotations/dog", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Annotations.Dog addDogBody,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IAddDogHandler __handler
-            ) => await __handler.AddDog(addDogBody));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IAddDogHandler? __handler
+            ) => __handler is null ? IAddDogHandler.AddDogResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.AddDog(addDogBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(AddDogEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Annotations.Dog), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(AddDogEndpoint, 200);
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequireAnnotationsExampleApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(IAddDogHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

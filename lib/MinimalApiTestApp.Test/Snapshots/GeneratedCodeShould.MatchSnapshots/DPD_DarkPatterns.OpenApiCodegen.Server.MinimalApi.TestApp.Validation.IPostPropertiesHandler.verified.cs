@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
     {
         
         /// <param name="postPropertiesBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1properties/post
         global::System.Threading.Tasks.Task<PostPropertiesResult> PostProperties(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation.Measurements postPropertiesBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation.Measurements postPropertiesBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostPropertiesResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -49,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
             public static PostPropertiesResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PostPropertiesResult(result, headers);
         }
-    }}
+    }
+}

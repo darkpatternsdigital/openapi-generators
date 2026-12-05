@@ -18,12 +18,16 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
         /// <param name="choice"></param>
         /// <param name="choices"></param>
         /// <param name="xNote"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/form-and-cookie-types.yaml#/paths/~1query-and-header-types/get
         global::System.Threading.Tasks.Task<GetQueryAndHeaderTypesResult> GetQueryAndHeaderTypes(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? count, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>? choice, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>>? choices, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? xNote);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? count,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>? choice,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>>? choices,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? xNote,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetQueryAndHeaderTypesResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -55,4 +59,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             public static GetQueryAndHeaderTypesResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetQueryAndHeaderTypesResult(result, headers);
         }
-    }}
+    }
+}

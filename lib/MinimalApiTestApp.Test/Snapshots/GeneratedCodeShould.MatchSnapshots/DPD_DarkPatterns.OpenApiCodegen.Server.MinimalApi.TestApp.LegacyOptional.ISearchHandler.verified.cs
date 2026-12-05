@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional
     {
         
         /// <param name="searchBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/nullable-vs-optional-legacy.yaml#/paths/~1search/post
         global::System.Threading.Tasks.Task<SearchResult> Search(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.SearchRequest searchBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.SearchRequest searchBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct SearchResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -55,4 +59,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional
             public static SearchResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new SearchResult(result, headers);
         }
-    }}
+    }
+}

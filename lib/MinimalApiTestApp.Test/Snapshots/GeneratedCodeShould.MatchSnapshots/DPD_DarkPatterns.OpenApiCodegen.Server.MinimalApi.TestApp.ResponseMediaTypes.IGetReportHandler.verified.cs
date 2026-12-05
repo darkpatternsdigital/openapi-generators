@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTyp
     public interface IGetReportHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/response-media-types.yaml#/paths/~1report/get
-        global::System.Threading.Tasks.Task<GetReportResult> GetReport();
+        global::System.Threading.Tasks.Task<GetReportResult> GetReport(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetReportResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -65,4 +69,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTyp
             public static GetReportResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetReportResult(result, headers);
         }
-    }}
+    }
+}

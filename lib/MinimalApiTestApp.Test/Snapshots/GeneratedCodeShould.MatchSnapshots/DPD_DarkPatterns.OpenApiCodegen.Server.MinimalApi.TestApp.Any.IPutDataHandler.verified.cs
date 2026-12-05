@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
     {
         
         /// <param name="putDataBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/any.yaml#/paths/~1data/put
         global::System.Threading.Tasks.Task<PutDataResult> PutData(
-            global::System.Text.Json.Nodes.JsonNode putDataBody);
+            global::System.Text.Json.Nodes.JsonNode putDataBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PutDataResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -49,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
             public static PutDataResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PutDataResult(result, headers);
         }
-    }}
+    }
+}

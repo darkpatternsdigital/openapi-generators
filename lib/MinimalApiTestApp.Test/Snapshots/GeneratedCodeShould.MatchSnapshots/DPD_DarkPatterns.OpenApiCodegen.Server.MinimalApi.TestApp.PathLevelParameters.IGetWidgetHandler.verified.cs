@@ -16,10 +16,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
         
         /// <param name="widgetId"></param>
         /// <param name="verbose"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/path-level-parameters.yaml#/paths/~1widgets~1{widgetId}/get
         global::System.Threading.Tasks.Task<GetWidgetResult> GetWidget(
-            string widgetId, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<bool>? verbose);
+            string widgetId,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<bool>? verbose,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetWidgetResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -51,4 +55,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
             public static GetWidgetResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetWidgetResult(result, headers);
         }
-    }}
+    }
+}

@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OAuth
     public interface IGetAddressHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oauth.yaml#/paths/~1address/get
-        global::System.Threading.Tasks.Task<GetAddressResult> GetAddress();
+        global::System.Threading.Tasks.Task<GetAddressResult> GetAddress(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetAddressResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -47,4 +51,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OAuth
             public static GetAddressResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetAddressResult(result, headers);
         }
-    }}
+    }
+}

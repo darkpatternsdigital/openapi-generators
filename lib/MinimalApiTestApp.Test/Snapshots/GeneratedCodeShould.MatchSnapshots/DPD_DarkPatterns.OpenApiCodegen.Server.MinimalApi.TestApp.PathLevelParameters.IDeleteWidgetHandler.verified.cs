@@ -17,11 +17,15 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
         /// <param name="widgetId"></param>
         /// <param name="verbose"></param>
         /// <param name="reason"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/path-level-parameters.yaml#/paths/~1widgets~1{widgetId}/delete
         global::System.Threading.Tasks.Task<DeleteWidgetResult> DeleteWidget(
-            string widgetId, 
-            bool verbose, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? reason);
+            string widgetId,
+            bool verbose,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? reason,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct DeleteWidgetResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -53,4 +57,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
             public static DeleteWidgetResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new DeleteWidgetResult(result, headers);
         }
-    }}
+    }
+}

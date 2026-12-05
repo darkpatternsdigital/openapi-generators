@@ -13,9 +13,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
     {
         
         /// <param name="addPetBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/one-of.yaml#/paths/~1pet/post
         global::System.Threading.Tasks.Task<AddPetResult> AddPet(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.SpecifiedPet addPetBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.SpecifiedPet addPetBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct AddPetResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -47,4 +51,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
             public static AddPetResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new AddPetResult(result, headers);
         }
-    }}
+    }
+}

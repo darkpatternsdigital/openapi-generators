@@ -16,10 +16,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
         
         /// <param name="count"></param>
         /// <param name="choice"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/form-and-cookie-types.yaml#/paths/~1cookie-types/get
         global::System.Threading.Tasks.Task<GetCookieTypesResult> GetCookieTypes(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? count, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>? choice);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? count,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>? choice,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetCookieTypesResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -51,4 +55,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             public static GetCookieTypesResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetCookieTypesResult(result, headers);
         }
-    }}
+    }
+}

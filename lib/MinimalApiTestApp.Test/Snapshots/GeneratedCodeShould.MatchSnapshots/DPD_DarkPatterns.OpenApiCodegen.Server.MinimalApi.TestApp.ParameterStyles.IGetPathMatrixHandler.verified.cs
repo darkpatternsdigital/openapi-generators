@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
     {
         
         /// <param name="id"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1path~1matrix~1{id}/get
         global::System.Threading.Tasks.Task<GetPathMatrixResult> GetPathMatrix(
-            int id);
+            int id,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetPathMatrixResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -49,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
             public static GetPathMatrixResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetPathMatrixResult(result, headers);
         }
-    }}
+    }
+}

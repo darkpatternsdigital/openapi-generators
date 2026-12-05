@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml
     {
         
         /// <param name="addBookBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-xml.yml#/paths/~1books/post
         global::System.Threading.Tasks.Task<AddBookResult> AddBook(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book addBookBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book addBookBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct AddBookResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -49,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml
             public static AddBookResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new AddBookResult(result, headers);
         }
-    }}
+    }
+}

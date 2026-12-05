@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
     {
         
         /// <param name="xData">base-64 encoded data</param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/headers.yaml#/paths/~1info/get
         global::System.Threading.Tasks.Task<GetInfoResult> GetInfo(
-            byte[] xData);
+            byte[] xData,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetInfoResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -68,4 +72,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
             public static GetInfoResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetInfoResult(result, headers);
         }
-    }}
+    }
+}

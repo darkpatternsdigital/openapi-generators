@@ -23,14 +23,29 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef
             var LookupRecordEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/request-ref/address", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordRequest lookupRecordBody,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] ILookupRecordHandler __handler
-            ) => await __handler.LookupRecord(lookupRecordBody));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] ILookupRecordHandler? __handler
+            ) => __handler is null ? ILookupRecordHandler.LookupRecordResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.LookupRecord(lookupRecordBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(LookupRecordEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordRequest), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(LookupRecordEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordResponse), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(LookupRecordEndpoint, 409, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordConflictResponse), "application/json");
             global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata(LookupRecordEndpoint, new global::Microsoft.AspNetCore.Mvc.ProducesDefaultResponseTypeAttribute(typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordOtherResponse)));
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequireRequestBodyRefsDemoApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(ILookupRecordHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

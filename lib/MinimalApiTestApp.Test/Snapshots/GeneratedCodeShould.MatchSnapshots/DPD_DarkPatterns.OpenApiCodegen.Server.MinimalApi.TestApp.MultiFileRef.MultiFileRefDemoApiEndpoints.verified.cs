@@ -22,20 +22,35 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.MultiFileRef
             // Generated from operation: proj://darkpatterns-openapi/multi-file-ref-endpoints.yaml#/components/endpoints/~1endpoint/get
             var DoSomethingEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/multi-file-ref/endpoint", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IDoSomethingHandler __handler
-            ) => await __handler.DoSomething());
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IDoSomethingHandler? __handler
+            ) => __handler is null ? IDoSomethingHandler.DoSomethingResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.DoSomething(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(DoSomethingEndpoint, 200, typeof(int), "application/json");
             
             // Generated from operation: proj://darkpatterns-openapi/multi-file-ref.yaml#/paths/~1random/get
             var GetRandomEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/multi-file-ref/random", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetRandomHandler __handler
-            ) => await __handler.GetRandom());
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetRandomHandler? __handler
+            ) => __handler is null ? IGetRandomHandler.GetRandomResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetRandom(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetRandomEndpoint, 200, typeof(int), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetRandomEndpoint, 400, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.MultiFileRef.Types.BadRequest), "application/json");
             global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata(GetRandomEndpoint, new global::Microsoft.AspNetCore.Mvc.ProducesDefaultResponseTypeAttribute(typeof(global::System.Text.Json.Nodes.JsonNode)));
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequireMultiFileRefDemoApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(IDoSomethingHandler), typeof(IGetRandomHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

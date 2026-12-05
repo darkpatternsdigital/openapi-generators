@@ -15,14 +15,22 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
     {
         
         /// <param name="postMultipleBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-request-bodies.yml#/paths/~1multiple/post
         global::System.Threading.Tasks.Task<PostMultipleResult> PostMultipleapplicationJson(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note postMultipleBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note postMultipleBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         /// <param name="text"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-request-bodies.yml#/paths/~1multiple/post
         global::System.Threading.Tasks.Task<PostMultipleResult> PostMultipleapplicationXWwwFormUrlencoded(
-            string text);
+            string text,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostMultipleResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -54,4 +62,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
             public static PostMultipleResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PostMultipleResult(result, headers);
         }
-    }}
+    }
+}

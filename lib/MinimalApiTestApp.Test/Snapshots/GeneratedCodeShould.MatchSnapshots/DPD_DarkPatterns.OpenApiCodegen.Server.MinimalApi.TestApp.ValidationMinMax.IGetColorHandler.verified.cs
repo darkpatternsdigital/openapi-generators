@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationMinMax
     {
         
         /// <param name="id">id of the color to retrieve</param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/validation-min-max.yaml#/paths/~1colors/get
         global::System.Threading.Tasks.Task<GetColorResult> GetColor(
-            long id);
+            long id,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetColorResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -49,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationMinMax
             public static GetColorResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetColorResult(result, headers);
         }
-    }}
+    }
+}

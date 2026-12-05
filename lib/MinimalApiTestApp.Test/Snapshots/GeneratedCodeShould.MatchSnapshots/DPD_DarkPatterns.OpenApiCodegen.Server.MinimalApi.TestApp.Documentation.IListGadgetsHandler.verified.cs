@@ -22,10 +22,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
         /// </remarks>
         /// <param name="color">Only gadgets of this color</param>
         /// <param name="legacyFilter">Use color instead</param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-documentation.yml#/paths/~1gadgets/get
         global::System.Threading.Tasks.Task<ListGadgetsResult> ListGadgets(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? color, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? legacyFilter);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? color,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? legacyFilter,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct ListGadgetsResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -57,4 +61,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
             public static ListGadgetsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new ListGadgetsResult(result, headers);
         }
-    }}
+    }
+}

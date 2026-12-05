@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
     {
         
         /// <param name="ids"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1query~1pipe-delimited/get
         global::System.Threading.Tasks.Task<GetPipeDelimitedResult> GetPipeDelimited(
-            global::System.Collections.Generic.IEnumerable<int> ids);
+            global::System.Collections.Generic.IEnumerable<int> ids,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetPipeDelimitedResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -49,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
             public static GetPipeDelimitedResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetPipeDelimitedResult(result, headers);
         }
-    }}
+    }
+}

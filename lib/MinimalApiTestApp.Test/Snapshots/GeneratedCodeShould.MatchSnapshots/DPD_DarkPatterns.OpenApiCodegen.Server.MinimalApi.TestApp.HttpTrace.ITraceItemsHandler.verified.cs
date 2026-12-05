@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpTrace
     public interface ITraceItemsHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-http-trace.yml#/paths/~1items/trace
-        global::System.Threading.Tasks.Task<TraceItemsResult> TraceItems();
+        global::System.Threading.Tasks.Task<TraceItemsResult> TraceItems(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct TraceItemsResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -47,4 +51,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpTrace
             public static TraceItemsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new TraceItemsResult(result, headers);
         }
-    }}
+    }
+}

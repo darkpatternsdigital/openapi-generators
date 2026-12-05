@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
     {
         
         /// <param name="echoFormatsBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1formats/post
         global::System.Threading.Tasks.Task<EchoFormatsResult> EchoFormats(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.Formats echoFormatsBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.Formats echoFormatsBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct EchoFormatsResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -49,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
             public static EchoFormatsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new EchoFormatsResult(result, headers);
         }
-    }}
+    }
+}

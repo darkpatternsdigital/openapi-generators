@@ -18,12 +18,16 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOption
         /// <param name="code"></param>
         /// <param name="count"></param>
         /// <param name="note"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/validation-optional.yaml#/paths/~1form/post
         global::System.Threading.Tasks.Task<PostFormResult> PostForm(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? name, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? code, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? count, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?>? note);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? name,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? code,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? count,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?>? note,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostFormResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -55,4 +59,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOption
             public static PostFormResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PostFormResult(result, headers);
         }
-    }}
+    }
+}

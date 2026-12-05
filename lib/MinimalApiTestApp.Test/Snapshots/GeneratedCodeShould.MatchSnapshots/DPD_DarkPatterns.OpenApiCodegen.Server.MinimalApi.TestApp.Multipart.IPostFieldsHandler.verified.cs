@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart
     {
         
         /// <param name="postFieldsBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-multipart.yml#/paths/~1fields/post
         global::System.Threading.Tasks.Task<PostFieldsResult> PostFields(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart.PostFieldsRequest postFieldsBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart.PostFieldsRequest postFieldsBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostFieldsResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -49,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart
             public static PostFieldsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PostFieldsResult(result, headers);
         }
-    }}
+    }
+}

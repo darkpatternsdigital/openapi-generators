@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
     public interface IGetAnyOfHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1any-of/get
-        global::System.Threading.Tasks.Task<GetAnyOfResult> GetAnyOf();
+        global::System.Threading.Tasks.Task<GetAnyOfResult> GetAnyOf(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetAnyOfResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -47,4 +51,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
             public static GetAnyOfResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetAnyOfResult(result, headers);
         }
-    }}
+    }
+}

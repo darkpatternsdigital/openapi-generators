@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOption
     {
         
         /// <param name="postJsonBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/validation-optional.yaml#/paths/~1json/post
         global::System.Threading.Tasks.Task<PostJsonResult> PostJson(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOptional.OptionalValues postJsonBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOptional.OptionalValues postJsonBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostJsonResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -49,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOption
             public static PostJsonResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PostJsonResult(result, headers);
         }
-    }}
+    }
+}

@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.CSharpNameOverri
     public interface IGetTreeHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/csharp-name-override.yaml#/paths/~1tree/post
-        global::System.Threading.Tasks.Task<GetTreeResult> GetTree();
+        global::System.Threading.Tasks.Task<GetTreeResult> GetTree(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetTreeResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -47,4 +51,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.CSharpNameOverri
             public static GetTreeResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetTreeResult(result, headers);
         }
-    }}
+    }
+}

@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
     {
         
         /// <param name="postArrayBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1arrays/post
         global::System.Threading.Tasks.Task<PostArrayResult> PostArray(
-            global::System.Collections.Generic.IEnumerable<string> postArrayBody);
+            global::System.Collections.Generic.IEnumerable<string> postArrayBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostArrayResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -49,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
             public static PostArrayResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PostArrayResult(result, headers);
         }
-    }}
+    }
+}

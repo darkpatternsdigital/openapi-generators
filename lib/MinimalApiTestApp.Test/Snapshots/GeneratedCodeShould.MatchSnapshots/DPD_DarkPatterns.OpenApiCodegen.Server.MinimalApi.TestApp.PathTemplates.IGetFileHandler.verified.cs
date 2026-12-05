@@ -16,10 +16,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
         
         /// <param name="name"></param>
         /// <param name="ext"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-paths.yml#/paths/~1files~1{name}.{ext}/get
         global::System.Threading.Tasks.Task<GetFileResult> GetFile(
-            string name, 
-            string ext);
+            string name,
+            string ext,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetFileResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -51,4 +55,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
             public static GetFileResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetFileResult(result, headers);
         }
-    }}
+    }
+}

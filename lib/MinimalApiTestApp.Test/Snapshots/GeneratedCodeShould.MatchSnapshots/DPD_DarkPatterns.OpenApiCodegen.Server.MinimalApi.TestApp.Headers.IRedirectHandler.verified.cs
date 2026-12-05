@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
     public interface IRedirectHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/headers.yaml#/paths/~1redirect/get
-        global::System.Threading.Tasks.Task<RedirectResult> Redirect();
+        global::System.Threading.Tasks.Task<RedirectResult> Redirect(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct RedirectResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -48,4 +52,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
             public static RedirectResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new RedirectResult(result, headers);
         }
-    }}
+    }
+}

@@ -23,11 +23,26 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationMinMax
             var GetColorEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/validation-min-max/colors", new[] { "GET" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "id"), global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("id"), global::System.ComponentModel.DataAnnotations.Range(1, 10000)] long id,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetColorHandler __handler
-            ) => await __handler.GetColor(id));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetColorHandler? __handler
+            ) => __handler is null ? IGetColorHandler.GetColorResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetColor(id, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetColorEndpoint, 200, typeof(string), "application/json");
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequireMinMaxValidationApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(IGetColorHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

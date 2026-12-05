@@ -18,9 +18,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbac
         /// <param name="callbackUrl">the location where data will be sent.  Must be network accessible
         /// by the source server
         /// </param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: proj://darkpatterns-openapi/openapi-3.0-callbacks.yaml#/paths/~1streams/post
         global::System.Threading.Tasks.Task<PostOpenapi30CallbacksStreamsResult> PostOpenapi30CallbacksStreams(
-            string callbackUrl);
+            string callbackUrl,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostOpenapi30CallbacksStreamsResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -52,4 +56,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbac
             public static PostOpenapi30CallbacksStreamsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PostOpenapi30CallbacksStreamsResult(result, headers);
         }
-    }}
+    }
+}

@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
     public interface IGetRangesHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-responses.yml#/paths/~1ranges/get
-        global::System.Threading.Tasks.Task<GetRangesResult> GetRanges();
+        global::System.Threading.Tasks.Task<GetRangesResult> GetRanges(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetRangesResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -69,4 +73,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
             public static GetRangesResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetRangesResult(result, headers);
         }
-    }}
+    }
+}

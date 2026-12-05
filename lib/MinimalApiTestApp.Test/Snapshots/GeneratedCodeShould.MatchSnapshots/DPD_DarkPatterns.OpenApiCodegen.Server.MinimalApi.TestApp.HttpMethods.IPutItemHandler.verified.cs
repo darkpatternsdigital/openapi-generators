@@ -16,10 +16,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
         
         /// <param name="id"></param>
         /// <param name="putItemBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-http-methods.yml#/paths/~1items~1{id}/put
         global::System.Threading.Tasks.Task<PutItemResult> PutItem(
-            string id, 
-            string putItemBody);
+            string id,
+            string putItemBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PutItemResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -51,4 +55,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
             public static PutItemResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PutItemResult(result, headers);
         }
-    }}
+    }
+}

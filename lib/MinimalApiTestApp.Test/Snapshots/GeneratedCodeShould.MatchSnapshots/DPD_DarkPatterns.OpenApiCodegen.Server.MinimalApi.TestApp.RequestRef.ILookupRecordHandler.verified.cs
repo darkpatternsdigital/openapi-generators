@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef
     {
         
         /// <param name="lookupRecordBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/request-ref.yaml#/paths/~1address/post
         global::System.Threading.Tasks.Task<LookupRecordResult> LookupRecord(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordRequest lookupRecordBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordRequest lookupRecordBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct LookupRecordResult : global::Microsoft.AspNetCore.Http.IResult
         {
@@ -61,4 +65,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef
             public static LookupRecordResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new LookupRecordResult(result, headers);
         }
-    }}
+    }
+}

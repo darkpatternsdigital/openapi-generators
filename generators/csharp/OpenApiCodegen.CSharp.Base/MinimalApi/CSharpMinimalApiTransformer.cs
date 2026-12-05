@@ -23,7 +23,7 @@ public class CSharpMinimalApiTransformer(TransformSettings settings, OpenApiDocu
 		var endpointsClassName = apiName + "Endpoints";
 
 		var operations = new List<ControllerOperation>();
-		var visitor = new ControllerOperationVisitor(settings.SchemaRegistry, options, controllerClassName: endpointsClassName, documentSecurityRequirements: document.SecurityRequirements, securitySchemes: document.SecuritySchemes, toSourceReference: settings.ToSourceReference, operationNameScope: null);
+		var visitor = new ControllerOperationVisitor(settings.SchemaRegistry, options, controllerClassName: endpointsClassName, documentSecurityRequirements: document.SecurityRequirements, securitySchemes: document.SecuritySchemes, toSourceReference: settings.ToSourceReference, operationNameScope: null, reservedParameterNames: ["httpContext", "cancellationToken"]);
 		foreach (var (path, method, operation) in new OperationSourceTransformer(settings.SchemaRegistry.DocumentRegistry, document, NoOperationTransformer.Instance).GetOperations(diagnostic))
 		{
 			try
@@ -38,28 +38,31 @@ public class CSharpMinimalApiTransformer(TransformSettings settings, OpenApiDocu
 
 		var handlers = from operation in operations
 					   let interfaceName = HandlerInterfaceName(operation)
-					   select Render($"{baseNamespace}.{interfaceName}.cs", new Templates.MinimalApiTemplate(
-						   Header: settings.Header(document.Id),
-						   PackageName: baseNamespace,
-						   InterfaceName: interfaceName,
-						   EndpointsClassName: null,
-						   MapMethodName: null,
-						   SecurityAttribute: null,
-						   Operations: [operation]
-					   ));
+					   select new SourceEntry(
+						   Key: $"{baseNamespace}.{interfaceName}.cs",
+						   SourceText: handlebarsFactory.Handlebars.ProcessMinimalApiHandler(new Templates.MinimalApiHandlerTemplate(
+							   Header: settings.Header(document.Id),
+							   PackageName: baseNamespace,
+							   InterfaceName: interfaceName,
+							   Operation: operation
+						   ))
+					   );
 		var endpoints = operations is []
 			? []
 			: new[]
 			{
-				Render($"{baseNamespace}.{endpointsClassName}.cs", new Templates.MinimalApiTemplate(
-					Header: settings.Header(document.Id),
-					PackageName: baseNamespace,
-					InterfaceName: null,
-					EndpointsClassName: endpointsClassName,
-					MapMethodName: "Map" + apiName,
-					SecurityAttribute: options.SecurityAttribute,
-					Operations: [.. operations]
-				)),
+				new SourceEntry(
+					Key: $"{baseNamespace}.{endpointsClassName}.cs",
+					SourceText: handlebarsFactory.Handlebars.ProcessMinimalApiEndpoints(new Templates.MinimalApiEndpointsTemplate(
+						Header: settings.Header(document.Id),
+						PackageName: baseNamespace,
+						EndpointsClassName: endpointsClassName,
+						MapMethodName: "Map" + apiName,
+						RequireMethodName: $"Require{apiName}Handlers",
+						SecurityAttribute: options.SecurityAttribute,
+						Operations: [.. operations]
+					))
+				),
 			};
 
 		return new SourcesResult([.. handlers, .. endpoints], [.. diagnostic.Diagnostics]);
@@ -67,9 +70,6 @@ public class CSharpMinimalApiTransformer(TransformSettings settings, OpenApiDocu
 
 	// Matches the template, which names each endpoint's handler interface the same way
 	private static string HandlerInterfaceName(ControllerOperation operation) => $"I{operation.Name}Handler";
-
-	private SourceEntry Render(string key, Templates.MinimalApiTemplate template) =>
-		new(Key: key, SourceText: handlebarsFactory.Handlebars.ProcessMinimalApi(template));
 
 	// Only the operations are needed from OperationSourceTransformer; each one's source is rendered here
 	private sealed class NoOperationTransformer : IOpenApiOperationTransformer

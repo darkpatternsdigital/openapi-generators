@@ -53,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RegexEscape
             public static TestForRegexResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new TestForRegexResult(result, headers);
         }
-    }}
+    }
+}

@@ -53,4 +53,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
             public static PostTextResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PostTextResult(result, headers);
         }
-    }}
+    }
+}

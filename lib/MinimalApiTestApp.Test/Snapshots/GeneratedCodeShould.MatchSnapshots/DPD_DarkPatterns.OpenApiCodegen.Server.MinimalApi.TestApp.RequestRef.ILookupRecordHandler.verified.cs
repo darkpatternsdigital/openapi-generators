@@ -65,4 +65,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef
             public static LookupRecordResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new LookupRecordResult(result, headers);
         }
-    }}
+    }
+}

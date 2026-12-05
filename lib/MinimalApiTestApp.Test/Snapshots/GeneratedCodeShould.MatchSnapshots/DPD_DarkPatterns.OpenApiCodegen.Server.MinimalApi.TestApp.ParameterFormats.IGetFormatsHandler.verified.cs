@@ -65,4 +65,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
             public static GetFormatsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetFormatsResult(result, headers);
         }
-    }}
+    }
+}

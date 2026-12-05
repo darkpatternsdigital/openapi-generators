@@ -51,4 +51,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.CSharpNameOverri
             public static GetTreeResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetTreeResult(result, headers);
         }
-    }}
+    }
+}

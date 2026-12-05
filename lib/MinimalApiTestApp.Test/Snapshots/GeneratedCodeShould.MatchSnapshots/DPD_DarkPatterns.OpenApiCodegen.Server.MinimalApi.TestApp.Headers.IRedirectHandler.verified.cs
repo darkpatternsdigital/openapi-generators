@@ -52,4 +52,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
             public static RedirectResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new RedirectResult(result, headers);
         }
-    }}
+    }
+}

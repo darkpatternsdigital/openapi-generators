@@ -3,19 +3,26 @@ using DarkPatterns.OpenApiCodegen.Handlebars.Templates;
 
 namespace DarkPatterns.OpenApiCodegen.CSharp.MinimalApi.Templates;
 
-/// <summary>
-/// Either one operation's handler interface (<see cref="InterfaceName"/>), or the document's method that maps every
-/// operation's route (<see cref="EndpointsClassName"/>)
-/// </summary>
-public record MinimalApiTemplate(
+/// <summary>One operation's handler interface, with its result type</summary>
+public record MinimalApiHandlerTemplate(
 	PartialHeader Header,
 
 	string PackageName,
-	string? InterfaceName,
-	string? EndpointsClassName,
-	string? MapMethodName,
+	string InterfaceName,
+
+	// The same operation as the MVC output
+	ControllerOperation Operation
+);
+
+/// <summary>The document's methods that map every operation's route and check that every handler is registered</summary>
+public record MinimalApiEndpointsTemplate(
+	PartialHeader Header,
+
+	string PackageName,
+	string EndpointsClassName,
+	string MapMethodName,
+	string RequireMethodName,
 	string? SecurityAttribute,
-	string? RequireMethodName,
 
 	// The same operations as the MVC output
 	ControllerOperation[] Operations

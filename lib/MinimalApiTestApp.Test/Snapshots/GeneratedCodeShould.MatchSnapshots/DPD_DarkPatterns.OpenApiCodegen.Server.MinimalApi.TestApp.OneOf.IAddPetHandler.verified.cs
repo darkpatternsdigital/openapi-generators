@@ -103,4 +103,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
             public static AddPetResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new AddPetResult(result, headers);
         }
-    }}
+    }
+}

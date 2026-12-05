@@ -105,4 +105,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart
             public static PostFieldsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new PostFieldsResult(result, headers);
         }
-    }}
+    }
+}

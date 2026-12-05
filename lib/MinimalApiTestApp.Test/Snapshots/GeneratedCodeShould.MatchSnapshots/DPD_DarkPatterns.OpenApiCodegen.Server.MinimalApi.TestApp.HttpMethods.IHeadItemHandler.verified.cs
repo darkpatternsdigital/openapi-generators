@@ -106,4 +106,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
             public static HeadItemResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new HeadItemResult(result, headers);
         }
-    }}
+    }
+}

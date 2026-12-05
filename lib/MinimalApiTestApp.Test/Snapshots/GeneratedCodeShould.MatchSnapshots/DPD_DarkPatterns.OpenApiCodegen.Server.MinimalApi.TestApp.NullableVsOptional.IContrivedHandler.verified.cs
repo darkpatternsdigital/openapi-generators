@@ -105,4 +105,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.NullableVsOption
             public static ContrivedResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new ContrivedResult(result, headers);
         }
-    }}
+    }
+}

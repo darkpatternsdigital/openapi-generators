@@ -4,10 +4,10 @@
 #pragma warning disable
 
 namespace {{PackageName}}
-{ {{#if InterfaceName}}
+{ 
     public interface {{InterfaceName}}
     {
-        {{#each Operations as |Operation|}}{{#each RequestBodies as |RequestBody|}}{{#if Operation.Summary}}
+        {{#with Operation as |Operation|}}{{#each RequestBodies as |RequestBody|}}{{#if Operation.Summary}}
         /// <summary>
         /// {{linewrap Operation.Summary "
         /// "}}
@@ -139,92 +139,6 @@ namespace {{PackageName}}
             public static {{Name}}Result Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new {{Name}}Result(result, headers);
         }
-        {{/each}}
-    }{{else}}
-    public static class {{EndpointsClassName}}
-    {
-        /// <summary>Maps the routes of the document. Each operation's handler interface is resolved from the request's services.</summary>
-        /// <returns>The group of these routes, to add conventions such as authorization to all of them</returns>
-        public static global::Microsoft.AspNetCore.Routing.RouteGroupBuilder {{MapMethodName}}(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
-        {
-            var group = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapGroup(endpoints, "");
-            {{#each Operations as |Operation|}}{{#each RequestBodies as |RequestBody|}}
-            // Generated from operation: {{{Operation.SourceReference}}}
-            var {{RequestBody.Name}}Endpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "{{{Operation.Path}}}", new[] { "{{Operation.HttpMethodName}}" }, static async (
-                {{#each RequestBody.EntryParams}}[{{!
-                }}{{#if IsPathParam}}global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "{{RawName}}"){{/if}}{{!
-                }}{{#if IsQueryParam}}global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "{{RawName}}"){{/if}}{{!
-                }}{{#if IsHeaderParam}}global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "{{RawName}}"){{/if}}{{!
-                }}{{#if IsBodyParam}}global::Microsoft.AspNetCore.Mvc.FromBody{{#unless Required}}(EmptyBodyBehavior = global::Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow){{/unless}}{{/if}}{{!
-                }}] {{#if IsBase64}}Base64Value{{#unless Required}}?{{/unless}}{{else}}{{#if EnumType}}EnumValue<{{{EnumType}}}>{{#if DataTypeEnumerable}}[]{{/if}}{{#unless Required}}?{{/unless}}{{else}}{{{DataType}}}{{#if Optional}}{{#unless DataTypeNullable}}?{{/unless}}{{/if}}{{/if}}{{/if}} {{ParamName}},
-                {{/each}}global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] I{{Operation.Name}}Handler? __handler
-            ) => __handler is null ? I{{Operation.Name}}Handler.{{Operation.Name}}Result.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.{{RequestBody.Name}}({{#each RequestBody.AllParams}}{{#if Optional}}{{#if IsBodyParam}}{{!
-                An optional body binds null when the request has none. A nullable body can also be
-                sent as JSON null, so check for content.
-                }}{{#if DataTypeNullable}}__httpRequest.ContentType == null || __httpRequest.ContentLength == 0 ? null : global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<{{{DataType}}}>({{ParamName}}){{else
-                }}{{ParamName}} is { } {{ParamName}}Value ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<{{{DataType}}}>({{ParamName}}Value) : null{{/if}}{{/if}}{{else}}{{#if EnumType}}{{#if DataTypeEnumerable}}{{#unless Required}}{{ParamName}} == null ? null : {{/unless}}global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select({{ParamName}}, value => value.Value)){{else}}{{ParamName}}{{#unless Required}}?{{/unless}}.Value{{/if}}{{else}}{{ParamName}}{{#if IsBase64}}{{#unless Required}}?{{/unless}}.Bytes{{/if}}{{/if}}{{/if}}, {{/each}}__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));{{!
-            }}{{#each Operation.Responses.StatusResponse as |Response StatusCode|}}{{#each Response.Content}}
-            global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces({{RequestBody.Name}}Endpoint, {{StatusCode}}{{#if DataType}}, typeof({{{DataType}}}), "{{MediaType}}"{{/if}});{{/each}}{{/each}}{{!
-            }}{{#if Operation.Responses.DefaultResponse}}{{#each Operation.Responses.DefaultResponse.Content}}
-            global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata({{RequestBody.Name}}Endpoint, new global::Microsoft.AspNetCore.Mvc.ProducesDefaultResponseTypeAttribute({{#if DataType}}typeof({{{DataType}}}){{/if}}));{{/each}}{{/if}}
-            {{/each}}{{/each}}
-            return group;
-        }
-
-        /// <summary>
-        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
-        /// routes of an unregistered handler answer 501 Not Implemented.
-        /// </summary>
-        public static void {{RequireMethodName}}(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
-        {
-            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
-                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
-            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
-                global::System.Linq.Enumerable.Where(new global::System.Type[] { {{#each Operations}}{{#unless @first}}, {{/unless}}typeof(I{{Name}}Handler){{/each}} }, handler => !isService.IsService(handler)),
-                handler => handler.Name));
-            if (missing.Length > 0)
-                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
-        }{{#if HasBase64Params}}
-
-        {{! Minimal API binds types with a TryParse method, and rejects values it can't parse with 400 Bad Request }}
-        private sealed class Base64Value
-        {
-            private Base64Value(byte[] bytes) => Bytes = bytes;
-
-            public byte[] Bytes { get; }
-
-            public static bool TryParse(string? value, out Base64Value? result)
-            {
-                try
-                {
-                    result = new Base64Value(global::System.Convert.FromBase64String(value ?? ""));
-                    return value != null;
-                }
-                catch (global::System.FormatException)
-                {
-                    result = null;
-                    return false;
-                }
-            }
-        }{{/if}}{{#if HasEnumParams}}
-
-        {{! Generated enums read their schema values through their TypeConverter, which Minimal API doesn't use }}
-        private sealed class EnumValue<T>
-            where T : struct
-        {
-            private EnumValue(T value) => Value = value;
-
-            public T Value { get; }
-
-            public static bool TryParse(string? value, out EnumValue<T>? result)
-            {
-                result = value != null && global::System.ComponentModel.TypeDescriptor.GetConverter(typeof(T)).ConvertFromInvariantString(value) is T converted
-                    ? new EnumValue<T>(converted)
-                    : null;
-                return result != null;
-            }
-        }{{/if}}
+        {{/with}}
     }
-{{/if}}
 }

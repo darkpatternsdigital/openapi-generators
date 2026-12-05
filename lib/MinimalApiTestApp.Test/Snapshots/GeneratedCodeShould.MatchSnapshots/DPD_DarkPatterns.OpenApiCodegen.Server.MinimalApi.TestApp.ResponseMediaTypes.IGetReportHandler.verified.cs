@@ -121,4 +121,5 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTyp
             public static GetReportResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
                 new GetReportResult(result, headers);
         }
-    }}
+    }
+}

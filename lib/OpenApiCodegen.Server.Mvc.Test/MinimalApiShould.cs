@@ -129,6 +129,35 @@ public class MinimalApiShould
 	}
 
 	[Fact]
+	public void Allow_anonymous_requests_when_a_requirement_is_empty()
+	{
+		// An empty requirement makes the others optional; the policies still authenticate the user when they can
+		var result = GenerateMinimalApi("""
+			openapi: 3.0.3
+			info: { title: Optional, version: 1.0.0 }
+			components:
+			  securitySchemes:
+			    Key: { type: apiKey, in: header, name: X-Key }
+			paths:
+			  /optional:
+			    get:
+			      operationId: getOptional
+			      security:
+			        - {}
+			        - Key: []
+			      responses:
+			        '204': { description: OK }
+			""");
+
+		Assert.Empty(result.Diagnostics);
+		var source = result.Sources.Single(s => s.Key == "DPD.Controller.OptionalApiEndpoints.cs").SourceText;
+		Assert.Contains("AuthorizationEndpointConventionBuilderExtensions.AllowAnonymous(GetOptionalEndpoint);", source);
+		Assert.Contains("AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetOptionalEndpoint, \"Key\");", source);
+		Assert.DoesNotContain("RequireOpenApiSecurity", source);
+		DynamicCompilation.Compile(result.Sources.Select(s => (s.Key, s.SourceText)));
+	}
+
+	[Fact]
 	public void Rename_parameters_named_like_the_handler_context()
 	{
 		// Every handler method ends with HttpContext httpContext and CancellationToken cancellationToken
@@ -149,7 +178,6 @@ public class MinimalApiShould
 		Assert.Empty(result.Diagnostics);
 		DynamicCompilation.Compile(result.Sources.Select(s => (s.Key, s.SourceText)));
 	}
-
 
 	[Theory]
 	[InlineData("false", true)]

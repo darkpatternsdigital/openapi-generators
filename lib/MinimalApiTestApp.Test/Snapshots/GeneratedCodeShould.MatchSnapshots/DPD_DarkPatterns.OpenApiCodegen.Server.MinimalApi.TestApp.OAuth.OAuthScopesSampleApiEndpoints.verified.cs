@@ -25,6 +25,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OAuth
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetInfoHandler? __handler
             ) => __handler is null ? IGetInfoHandler.GetInfoResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetInfo(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetInfoEndpoint, 200, typeof(string), "application/json");
+            global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.AllowAnonymous(GetInfoEndpoint);
+            global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetInfoEndpoint, "ApiKeyAuth");
             
             // Generated from operation: ../../schemas/oauth.yaml#/paths/~1address/get
             var GetAddressEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/oauth/address", new[] { "GET" }, static async (
@@ -32,6 +34,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OAuth
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetAddressHandler? __handler
             ) => __handler is null ? IGetAddressHandler.GetAddressResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAddress(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetAddressEndpoint, 200, typeof(string), "application/json");
+            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetAddressEndpoint, endpoints.ServiceProvider, "[{\u0022ApiKeyAuth\u0022:[]},{\u0022OAuth2\u0022:[\u0022read:user\u0022,\u0022user:email\u0022]}]");
             
             return group;
         }

@@ -63,7 +63,7 @@ Generators:
 
 Lib-level shared assemblies (Json.*, OpenApi.*) are versioned together; bump `SharedAnalyzerLibrariesVersion` in `Directory.Build.props` whenever any internal library changes.
 
-Consumers reference `OpenApiCodegen.Json.Extensions` themselves; the C# package doesn't depend on it. The same goes for `lib/OpenApiCodegen.AspNetCore.Extensions` (ASP.NET Core runtime support, such as the Minimal API output's binding and result types), which the Minimal API output uses; a missing reference is warning `DPDAPI006`, and there is no minimum-version check for it yet. When C# templates start using a newer `Json.Extensions` API, raise `MinimumJsonExtensionsVersion` in `OpenApiCSharpGenerator.cs`, so older references get warning `DPDAPI002` instead of a compile error.
+Consumers reference `OpenApiCodegen.Json.Extensions` themselves; the C# package doesn't depend on it. The same goes for `lib/OpenApiCodegen.AspNetCore.Extensions` (ASP.NET Core runtime support: OpenAPI security requirements, and the Minimal API output's binding and result types), which the Minimal API output uses; a missing reference is warning `DPDAPI006`, and there is no minimum-version check for it yet. When C# templates start using a newer `Json.Extensions` API, raise `MinimumJsonExtensionsVersion` in `OpenApiCSharpGenerator.cs`, so older references get warning `DPDAPI002` instead of a compile error.
 
 ## Testing conventions
 

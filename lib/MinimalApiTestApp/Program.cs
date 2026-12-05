@@ -3,6 +3,9 @@ using DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp;
 var builder = WebApplication.CreateBuilder(args);
 // So tests can check the response metadata that OpenAPI documents are built from
 builder.Services.AddEndpointsApiExplorer();
+// The test authentication schemes and policies for oas-server-security.yml, shared with TestApp
+builder.Services.AddAuthentication().AddServerSecurityPolicies();
+builder.Services.AddAuthorizationBuilder().AddServerSecurityPolicies();
 var app = builder.Build();
 app.MapTestApis();
 app.Run();
@@ -24,6 +27,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp
 			CookieParameters.CookieParametersApiEndpoints.MapCookieParametersApi(endpoints);
 			RequestBodies.RequestBodiesApiEndpoints.MapRequestBodiesApi(endpoints).DisableAntiforgery();
 			FormAndCookieTypes.FormCookieQueryAndHeaderTypesApiEndpoints.MapFormCookieQueryAndHeaderTypesApi(endpoints).DisableAntiforgery();
+			ServerSecurity.ServerSecurityApiEndpoints.MapServerSecurityApi(endpoints);
 			OneOf.OneOfExampleApiEndpoints.MapOneOfExampleApi(endpoints);
 			PathLevelParameters.PathLevelParametersApiEndpoints.MapPathLevelParametersApi(endpoints);
 			ResponseMediaTypes.ResponseMediaTypesApiEndpoints.MapResponseMediaTypesApi(endpoints);

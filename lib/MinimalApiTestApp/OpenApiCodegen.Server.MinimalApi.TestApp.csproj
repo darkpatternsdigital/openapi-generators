@@ -27,6 +27,9 @@
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-request-bodies.yml" Link="RequestBodies\oas-server-request-bodies.yml" PathPrefix="/request-bodies" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\form-and-cookie-types.yaml" Link="FormAndCookieTypes\form-and-cookie-types.yaml" PathPrefix="/form-and-cookie-types" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\response-media-types.yaml" Link="ResponseMediaTypes\response-media-types.yaml" PathPrefix="/response-media-types" />
+    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-security.yml" Link="ServerSecurity\oas-server-security.yml" PathPrefix="/security" />
+    <!-- The same test authentication schemes and policies as TestApp: one per security scheme in oas-server-security.yml -->
+    <Compile Include="..\TestApp\ServerSecurity\PolicyExtensions.cs" Link="ServerSecurity\PolicyExtensions.cs" />
 
     <Compile Remove="generated/**/*" />
     <Clean Include="generated/**/*" />
@@ -56,7 +59,6 @@
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-no-operation-id-body.yml" Link="NoOperationId\oas-server-no-operation-id-body.yml" PathPrefix="/no-operation-id" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-parameter-styles.yml" Link="ParameterStyles\oas-server-parameter-styles.yml" PathPrefix="/parameter-styles" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-multipart.yml" Link="Multipart\oas-server-multipart.yml" PathPrefix="/multipart" />
-    <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-security.yml" Link="ServerSecurity\oas-server-security.yml" PathPrefix="/security" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-models.yml" Link="Models\oas-server-models.yml" PathPrefix="/models" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-integer-enum.yml" Link="IntegerEnum\oas-server-integer-enum.yml" PathPrefix="/integer-enum" />
     <OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\oas-server-validation.yml" Link="Validation\oas-server-validation.yml" PathPrefix="/validation" />

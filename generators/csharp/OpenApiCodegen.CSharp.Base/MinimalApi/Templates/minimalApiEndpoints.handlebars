@@ -42,7 +42,14 @@ namespace {{PackageName}}
             }}{{#each Operation.Responses.StatusResponse as |Response StatusCode|}}{{#each Response.Content}}
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces({{RequestBody.Name}}Endpoint, {{StatusCode}}{{#if DataType}}, typeof({{{DataType}}}), "{{MediaType}}"{{/if}});{{/each}}{{/each}}{{!
             }}{{#if Operation.Responses.DefaultResponse}}{{#each Operation.Responses.DefaultResponse.Content}}
-            global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata({{RequestBody.Name}}Endpoint, new global::Microsoft.AspNetCore.Mvc.ProducesDefaultResponseTypeAttribute({{#if DataType}}typeof({{{DataType}}}){{/if}}));{{/each}}{{/if}}
+            global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata({{RequestBody.Name}}Endpoint, new global::Microsoft.AspNetCore.Mvc.ProducesDefaultResponseTypeAttribute({{#if DataType}}typeof({{{DataType}}}){{/if}}));{{/each}}{{/if}}{{!
+            Security, as in the MVC output: a policy for each scheme every requirement needs, and the generated requirement
+            when those can't express the requirements (alternatives or OAuth2/OpenID Connect scopes)
+            }}{{#if Operation.AllowAnonymous}}
+            global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.AllowAnonymous({{RequestBody.Name}}Endpoint);{{/if}}{{#each Operation.AuthorizePolicies}}
+            global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization({{RequestBody.Name}}Endpoint, "{{this}}");{{/each}}{{#if Operation.UseSecurityRequirementsAttribute}}
+            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity({{RequestBody.Name}}Endpoint, endpoints.ServiceProvider, {{{jsonString Operation.EnforcedSecurityRequirements}}});{{/if}}{{#if Operation.SecurityRequirements}}{{#if @root.SecurityAttribute}}
+            global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata({{RequestBody.Name}}Endpoint, new {{{@root.SecurityAttribute}}}({{{jsonString Operation.RawSecurityRequirements}}}));{{/if}}{{/if}}
             {{/each}}{{/each}}
             return group;
         }

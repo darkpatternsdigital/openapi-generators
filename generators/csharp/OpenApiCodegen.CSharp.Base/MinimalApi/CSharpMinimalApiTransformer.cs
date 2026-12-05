@@ -59,6 +59,7 @@ public class CSharpMinimalApiTransformer(TransformSettings settings, OpenApiDocu
 						EndpointsClassName: endpointsClassName,
 						MapMethodName: "Map" + apiName,
 						RequireMethodName: $"Require{apiName}Handlers",
+						SecurityAttribute: options.SecurityAttribute,
 						Operations: [.. operations]
 					))
 				),

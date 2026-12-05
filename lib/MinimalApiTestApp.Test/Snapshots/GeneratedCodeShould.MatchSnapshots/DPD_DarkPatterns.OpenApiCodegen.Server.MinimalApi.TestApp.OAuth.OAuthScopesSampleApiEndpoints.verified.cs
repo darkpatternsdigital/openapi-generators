@@ -22,18 +22,33 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OAuth
             // Generated from operation: ../../schemas/oauth.yaml#/paths/~1info/get
             var GetInfoEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/oauth/info", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetInfoHandler __handler
-            ) => await __handler.GetInfo());
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetInfoHandler? __handler
+            ) => __handler is null ? IGetInfoHandler.GetInfoResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetInfo(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetInfoEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oauth.yaml#/paths/~1address/get
             var GetAddressEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/oauth/address", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetAddressHandler __handler
-            ) => await __handler.GetAddress());
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetAddressHandler? __handler
+            ) => __handler is null ? IGetAddressHandler.GetAddressResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAddress(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetAddressEndpoint, 200, typeof(string), "application/json");
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequireOAuthScopesSampleApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(IGetInfoHandler), typeof(IGetAddressHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

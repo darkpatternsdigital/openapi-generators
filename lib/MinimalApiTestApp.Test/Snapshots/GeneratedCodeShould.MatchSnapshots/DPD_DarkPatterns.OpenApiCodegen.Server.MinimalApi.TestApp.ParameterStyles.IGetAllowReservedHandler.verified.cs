@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
     {
         
         /// <param name="path"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1query~1allow-reserved/get
         global::System.Threading.Tasks.Task<GetAllowReservedResult> GetAllowReserved(
-            string path);
+            string path,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetAllowReservedResult : global::Microsoft.AspNetCore.Http.IResult
         {

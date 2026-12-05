@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional
     {
         
         /// <param name="contrivedBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/nullable-vs-optional-legacy.yaml#/paths/~1contrived/post
         global::System.Threading.Tasks.Task<ContrivedResult> Contrived(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.ContrivedRequest contrivedBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.ContrivedRequest contrivedBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct ContrivedResult : global::Microsoft.AspNetCore.Http.IResult
         {

@@ -49,7 +49,7 @@ public class MinimalApiShould
 		Assert.Contains("public interface IAddPetHandler", sources["DPD.Controller.IAddPetHandler.cs"]);
 		var endpoints = sources["DPD.Controller.OneOfExampleApiEndpoints.cs"];
 		Assert.Contains("public static global::Microsoft.AspNetCore.Routing.RouteGroupBuilder MapOneOfExampleApi(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)", endpoints);
-		Assert.Contains("[global::Microsoft.AspNetCore.Mvc.FromServices] IAddPetHandler __handler", endpoints);
+		Assert.Contains("[global::Microsoft.AspNetCore.Mvc.FromServices] IAddPetHandler? __handler", endpoints);
 		Assert.DoesNotContain(sources.Keys, k => k.EndsWith("ControllerBase.cs"));
 	}
 
@@ -106,6 +106,28 @@ public class MinimalApiShould
 			        '200':
 			          description: OK
 			          content: { application/json: { schema: { type: string } } }
+			""");
+
+		Assert.Empty(result.Diagnostics);
+		DynamicCompilation.Compile(result.Sources.Select(s => (s.Key, s.SourceText)));
+	}
+
+	[Fact]
+	public void Rename_parameters_named_like_the_handler_context()
+	{
+		// Every handler method ends with HttpContext httpContext and CancellationToken cancellationToken
+		var result = GenerateMinimalApi("""
+			openapi: 3.0.3
+			info: { title: Names, version: 1.0.0 }
+			paths:
+			  /context:
+			    get:
+			      operationId: getContext
+			      parameters:
+			        - { name: httpContext, in: query, required: true, schema: { type: string } }
+			        - { name: cancellationToken, in: header, required: true, schema: { type: string } }
+			      responses:
+			        '204': { description: OK }
 			""");
 
 		Assert.Empty(result.Diagnostics);

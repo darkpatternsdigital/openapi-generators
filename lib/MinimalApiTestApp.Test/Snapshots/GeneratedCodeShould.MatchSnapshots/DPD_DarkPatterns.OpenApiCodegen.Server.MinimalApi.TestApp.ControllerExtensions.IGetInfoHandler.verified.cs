@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ControllerExtens
     {
         
         /// <param name="data">base-64 encoded data</param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/controller-extension.yaml#/paths/~1api~1info/get
         global::System.Threading.Tasks.Task<GetInfoResult> GetInfo(
-            byte[]? data);
+            byte[]? data,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetInfoResult : global::Microsoft.AspNetCore.Http.IResult
         {

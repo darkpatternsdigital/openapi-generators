@@ -12,8 +12,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
     public interface IGetIdOrNameHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/one-of.yaml#/paths/~1id-or-name/get
-        global::System.Threading.Tasks.Task<GetIdOrNameResult> GetIdOrName();
+        global::System.Threading.Tasks.Task<GetIdOrNameResult> GetIdOrName(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetIdOrNameResult : global::Microsoft.AspNetCore.Http.IResult
         {

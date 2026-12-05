@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum
     {
         
         /// <param name="_enum"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/enum.yaml#/paths/~1difficult-enum/get
         global::System.Threading.Tasks.Task<DifficultQueryStringEnumResult> DifficultQueryStringEnum(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.DifficultQueryStringEnumEnum _enum);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.DifficultQueryStringEnumEnum _enum,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct DifficultQueryStringEnumResult : global::Microsoft.AspNetCore.Http.IResult
         {

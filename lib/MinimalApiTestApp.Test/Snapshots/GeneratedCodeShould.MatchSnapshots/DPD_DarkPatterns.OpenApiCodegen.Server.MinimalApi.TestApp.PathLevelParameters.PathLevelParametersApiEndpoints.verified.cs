@@ -24,8 +24,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "widgetId")] string widgetId,
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "verbose")] bool? verbose,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetWidgetHandler __handler
-            ) => await __handler.GetWidget(widgetId, verbose));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetWidgetHandler? __handler
+            ) => __handler is null ? IGetWidgetHandler.GetWidgetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetWidget(widgetId, verbose, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetWidgetEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/path-level-parameters.yaml#/paths/~1widgets~1{widgetId}/delete
@@ -34,11 +34,26 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "verbose")] bool verbose,
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "reason")] string? reason,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IDeleteWidgetHandler __handler
-            ) => await __handler.DeleteWidget(widgetId, verbose, reason));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IDeleteWidgetHandler? __handler
+            ) => __handler is null ? IDeleteWidgetHandler.DeleteWidgetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.DeleteWidget(widgetId, verbose, reason, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(DeleteWidgetEndpoint, 204);
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequirePathLevelParametersApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(IGetWidgetHandler), typeof(IDeleteWidgetHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

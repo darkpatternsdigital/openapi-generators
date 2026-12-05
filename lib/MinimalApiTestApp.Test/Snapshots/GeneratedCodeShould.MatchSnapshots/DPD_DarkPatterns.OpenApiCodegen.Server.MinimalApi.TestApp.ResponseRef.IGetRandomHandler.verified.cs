@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef
     public interface IGetRandomHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/response-ref.yaml#/paths/~1random/get
-        global::System.Threading.Tasks.Task<GetRandomResult> GetRandom();
+        global::System.Threading.Tasks.Task<GetRandomResult> GetRandom(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetRandomResult : global::Microsoft.AspNetCore.Http.IResult
         {

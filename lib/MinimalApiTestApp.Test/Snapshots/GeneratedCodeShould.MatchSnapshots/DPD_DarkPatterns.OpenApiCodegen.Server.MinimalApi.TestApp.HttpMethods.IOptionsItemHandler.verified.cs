@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
     {
         
         /// <param name="id"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-http-methods.yml#/paths/~1items~1{id}/options
         global::System.Threading.Tasks.Task<OptionsItemResult> OptionsItem(
-            string id);
+            string id,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct OptionsItemResult : global::Microsoft.AspNetCore.Http.IResult
         {

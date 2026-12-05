@@ -18,10 +18,14 @@ namespace {{PackageName}}
         /// </remarks>{{/if}}{{#each RequestBody.AllParams}}
         /// <param name="{{ParamName}}">{{linewrap Description "
         /// "}}</param>{{/each}}
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: {{{Operation.SourceReference}}}
         global::System.Threading.Tasks.Task<{{Operation.Name}}Result> {{RequestBody.Name}}({{#each RequestBody.AllParams}}
             {{#unless Optional}}{{{DataType}}}{{else
-            }}global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<{{{DataType}}}>{{/unless}} {{ParamName}}{{#unless @last}}, {{/unless}}{{/each}});
+            }}global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<{{{DataType}}}>{{/unless}} {{ParamName}},{{/each}}
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
         {{/each}}
 
         public readonly struct {{Name}}Result : global::Microsoft.AspNetCore.Http.IResult
@@ -154,18 +158,33 @@ namespace {{PackageName}}
                 }}{{#if IsBodyParam}}global::Microsoft.AspNetCore.Mvc.FromBody{{#unless Required}}(EmptyBodyBehavior = global::Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow){{/unless}}{{/if}}{{!
                 }}] {{#if IsBase64}}Base64Value{{#unless Required}}?{{/unless}}{{else}}{{#if EnumType}}EnumValue<{{{EnumType}}}>{{#if DataTypeEnumerable}}[]{{/if}}{{#unless Required}}?{{/unless}}{{else}}{{{DataType}}}{{#if Optional}}{{#unless DataTypeNullable}}?{{/unless}}{{/if}}{{/if}}{{/if}} {{ParamName}},
                 {{/each}}global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] I{{Operation.Name}}Handler __handler
-            ) => await __handler.{{RequestBody.Name}}({{#each RequestBody.AllParams}}{{#if Optional}}{{#if IsBodyParam}}{{!
+                [global::Microsoft.AspNetCore.Mvc.FromServices] I{{Operation.Name}}Handler? __handler
+            ) => __handler is null ? I{{Operation.Name}}Handler.{{Operation.Name}}Result.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.{{RequestBody.Name}}({{#each RequestBody.AllParams}}{{#if Optional}}{{#if IsBodyParam}}{{!
                 An optional body binds null when the request has none. A nullable body can also be
                 sent as JSON null, so check for content.
                 }}{{#if DataTypeNullable}}__httpRequest.ContentType == null || __httpRequest.ContentLength == 0 ? null : global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<{{{DataType}}}>({{ParamName}}){{else
-                }}{{ParamName}} is { } {{ParamName}}Value ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<{{{DataType}}}>({{ParamName}}Value) : null{{/if}}{{/if}}{{else}}{{#if EnumType}}{{#if DataTypeEnumerable}}{{#unless Required}}{{ParamName}} == null ? null : {{/unless}}global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select({{ParamName}}, value => value.Value)){{else}}{{ParamName}}{{#unless Required}}?{{/unless}}.Value{{/if}}{{else}}{{ParamName}}{{#if IsBase64}}{{#unless Required}}?{{/unless}}.Bytes{{/if}}{{/if}}{{/if}}{{#unless @last}}, {{/unless}}{{/each}}));{{!
+                }}{{ParamName}} is { } {{ParamName}}Value ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<{{{DataType}}}>({{ParamName}}Value) : null{{/if}}{{/if}}{{else}}{{#if EnumType}}{{#if DataTypeEnumerable}}{{#unless Required}}{{ParamName}} == null ? null : {{/unless}}global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select({{ParamName}}, value => value.Value)){{else}}{{ParamName}}{{#unless Required}}?{{/unless}}.Value{{/if}}{{else}}{{ParamName}}{{#if IsBase64}}{{#unless Required}}?{{/unless}}.Bytes{{/if}}{{/if}}{{/if}}, {{/each}}__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));{{!
             }}{{#each Operation.Responses.StatusResponse as |Response StatusCode|}}{{#each Response.Content}}
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces({{RequestBody.Name}}Endpoint, {{StatusCode}}{{#if DataType}}, typeof({{{DataType}}}), "{{MediaType}}"{{/if}});{{/each}}{{/each}}{{!
             }}{{#if Operation.Responses.DefaultResponse}}{{#each Operation.Responses.DefaultResponse.Content}}
             global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata({{RequestBody.Name}}Endpoint, new global::Microsoft.AspNetCore.Mvc.ProducesDefaultResponseTypeAttribute({{#if DataType}}typeof({{{DataType}}}){{/if}}));{{/each}}{{/if}}
             {{/each}}{{/each}}
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void {{RequireMethodName}}(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { {{#each Operations}}{{#unless @first}}, {{/unless}}typeof(I{{Name}}Handler){{/each}} }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }{{#if HasBase64Params}}
 
         {{! Minimal API binds types with a TryParse method, and rejects values it can't parse with 400 Bad Request }}

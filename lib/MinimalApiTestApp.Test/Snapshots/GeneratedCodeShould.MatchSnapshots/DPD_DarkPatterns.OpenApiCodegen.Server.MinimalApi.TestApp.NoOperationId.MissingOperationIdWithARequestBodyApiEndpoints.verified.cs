@@ -23,11 +23,26 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.NoOperationId
             var PostNoOperationIdWidgetsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/no-operation-id/widgets", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody] string body,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IPostNoOperationIdWidgetsHandler __handler
-            ) => await __handler.PostNoOperationIdWidgets(body));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IPostNoOperationIdWidgetsHandler? __handler
+            ) => __handler is null ? IPostNoOperationIdWidgetsHandler.PostNoOperationIdWidgetsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostNoOperationIdWidgets(body, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostNoOperationIdWidgetsEndpoint, 204);
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequireMissingOperationIdWithARequestBodyApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(IPostNoOperationIdWidgetsHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

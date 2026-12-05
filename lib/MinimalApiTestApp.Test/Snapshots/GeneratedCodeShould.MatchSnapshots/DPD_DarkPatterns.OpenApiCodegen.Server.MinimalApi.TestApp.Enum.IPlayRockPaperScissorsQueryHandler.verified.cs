@@ -16,10 +16,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum
         
         /// <param name="player1"></param>
         /// <param name="player2"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/enum.yaml#/paths/~1rock-paper-scissors-query/get
         global::System.Threading.Tasks.Task<PlayRockPaperScissorsQueryResult> PlayRockPaperScissorsQuery(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.Option player1, 
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.Option player2);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.Option player1,
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.Option player2,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PlayRockPaperScissorsQueryResult : global::Microsoft.AspNetCore.Http.IResult
         {

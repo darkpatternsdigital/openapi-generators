@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
     {
         
         /// <param name="echoDefaultsBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1defaults/post
         global::System.Threading.Tasks.Task<EchoDefaultsResult> EchoDefaults(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.Defaults echoDefaultsBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.Defaults echoDefaultsBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct EchoDefaultsResult : global::Microsoft.AspNetCore.Http.IResult
         {

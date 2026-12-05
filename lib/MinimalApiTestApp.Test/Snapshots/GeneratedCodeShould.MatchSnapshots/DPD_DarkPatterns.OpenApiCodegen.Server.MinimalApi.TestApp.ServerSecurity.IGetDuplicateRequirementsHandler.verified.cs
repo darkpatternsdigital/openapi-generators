@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
     public interface IGetDuplicateRequirementsHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1duplicate-requirements/get
-        global::System.Threading.Tasks.Task<GetDuplicateRequirementsResult> GetDuplicateRequirements();
+        global::System.Threading.Tasks.Task<GetDuplicateRequirementsResult> GetDuplicateRequirements(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetDuplicateRequirementsResult : global::Microsoft.AspNetCore.Http.IResult
         {

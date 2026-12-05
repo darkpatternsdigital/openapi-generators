@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.IntegerEnum
     {
         
         /// <param name="setPriorityBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-integer-enum.yml#/paths/~1priority/post
         global::System.Threading.Tasks.Task<SetPriorityResult> SetPriority(
-            int setPriorityBody);
+            int setPriorityBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct SetPriorityResult : global::Microsoft.AspNetCore.Http.IResult
         {

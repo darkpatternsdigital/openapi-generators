@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
     {
         
         /// <param name="echoReadWriteBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1read-write/post
         global::System.Threading.Tasks.Task<EchoReadWriteResult> EchoReadWrite(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.ReadWrite echoReadWriteBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.ReadWrite echoReadWriteBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct EchoReadWriteResult : global::Microsoft.AspNetCore.Http.IResult
         {

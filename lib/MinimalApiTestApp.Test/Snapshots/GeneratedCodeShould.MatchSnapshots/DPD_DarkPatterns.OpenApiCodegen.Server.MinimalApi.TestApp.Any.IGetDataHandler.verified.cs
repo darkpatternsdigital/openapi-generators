@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
     public interface IGetDataHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/any.yaml#/paths/~1data/post
-        global::System.Threading.Tasks.Task<GetDataResult> GetData();
+        global::System.Threading.Tasks.Task<GetDataResult> GetData(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetDataResult : global::Microsoft.AspNetCore.Http.IResult
         {

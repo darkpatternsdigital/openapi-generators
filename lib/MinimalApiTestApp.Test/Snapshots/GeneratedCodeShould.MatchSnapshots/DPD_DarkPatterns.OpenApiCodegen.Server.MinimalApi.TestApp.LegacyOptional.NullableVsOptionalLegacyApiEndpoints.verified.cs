@@ -23,8 +23,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional
             var SearchEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/nullable-vs-optional-legacy/search", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.SearchRequest searchBody,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] ISearchHandler __handler
-            ) => await __handler.Search(searchBody));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] ISearchHandler? __handler
+            ) => __handler is null ? ISearchHandler.SearchResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.Search(searchBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(SearchEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.SearchRequest), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(SearchEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.SearchResponseItem>), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(SearchEndpoint, 400, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.Error), "application/json");
@@ -33,12 +33,27 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional
             var ContrivedEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/nullable-vs-optional-legacy/contrived", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.ContrivedRequest contrivedBody,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IContrivedHandler __handler
-            ) => await __handler.Contrived(contrivedBody));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IContrivedHandler? __handler
+            ) => __handler is null ? IContrivedHandler.ContrivedResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.Contrived(contrivedBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(ContrivedEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.ContrivedRequest), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(ContrivedEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.LegacyOptional.ContrivedResponse), "application/json");
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequireNullableVsOptionalLegacyApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(ISearchHandler), typeof(IContrivedHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

@@ -20,11 +20,15 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Form
         /// <param name="name"></param>
         /// <param name="tag"></param>
         /// <param name="hasIdTag"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/form.yaml#/paths/~1basic/post
         global::System.Threading.Tasks.Task<PostBasicFormResult> PostBasicForm(
-            string name, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? tag, 
-            bool hasIdTag);
+            string name,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? tag,
+            bool hasIdTag,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostBasicFormResult : global::Microsoft.AspNetCore.Http.IResult
         {

@@ -17,8 +17,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
         /// <summary>
         /// Lists the gadgets the old way
         /// </summary>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-documentation.yml#/paths/~1old-gadgets/get
-        global::System.Threading.Tasks.Task<ListOldGadgetsResult> ListOldGadgets();
+        global::System.Threading.Tasks.Task<ListOldGadgetsResult> ListOldGadgets(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct ListOldGadgetsResult : global::Microsoft.AspNetCore.Http.IResult
         {

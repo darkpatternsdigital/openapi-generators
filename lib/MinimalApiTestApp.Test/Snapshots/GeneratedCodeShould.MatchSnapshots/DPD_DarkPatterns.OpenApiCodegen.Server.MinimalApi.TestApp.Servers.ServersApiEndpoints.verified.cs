@@ -22,18 +22,33 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Servers
             // Generated from operation: ../../schemas/oas-server-servers.yml#/paths/~1things/get
             var ListThingsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/servers/things", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IListThingsHandler __handler
-            ) => await __handler.ListThings());
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IListThingsHandler? __handler
+            ) => __handler is null ? IListThingsHandler.ListThingsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.ListThings(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(ListThingsEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<string>), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-servers.yml#/paths/~1other-things/get
             var ListOtherThingsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/servers/other-things", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IListOtherThingsHandler __handler
-            ) => await __handler.ListOtherThings());
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IListOtherThingsHandler? __handler
+            ) => __handler is null ? IListOtherThingsHandler.ListOtherThingsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.ListOtherThings(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(ListOtherThingsEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<string>), "application/json");
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequireServersApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(IListThingsHandler), typeof(IListOtherThingsHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

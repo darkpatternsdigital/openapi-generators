@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using DarkPatterns.OpenApiCodegen.Json.Extensions;
 using DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes;
+using Microsoft.AspNetCore.Http;
 using Moq;
 using Xunit;
 
@@ -19,8 +21,8 @@ public class TypeConversionShould
 	{
 		FormTypes? request = null;
 		var api = new Mock<IPostFormTypesHandler>();
-		api.Setup(a => a.PostFormTypes(It.IsAny<Choice>(), It.IsAny<IOptional<Choice>>(), It.IsAny<byte[]>(), It.IsAny<IOptional<byte[]>>(), It.IsAny<string?>()))
-			.Callback((Choice choice, IOptional<Choice> optionalChoice, byte[] data, IOptional<byte[]> optionalData, string? note) => request = new(choice, optionalChoice, data, optionalData, note))
+		api.Setup(a => a.PostFormTypes(It.IsAny<Choice>(), It.IsAny<IOptional<Choice>>(), It.IsAny<byte[]>(), It.IsAny<IOptional<byte[]>>(), It.IsAny<string?>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
+			.Callback((Choice choice, IOptional<Choice> optionalChoice, byte[] data, IOptional<byte[]> optionalData, string? note, HttpContext _, CancellationToken _) => request = new(choice, optionalChoice, data, optionalData, note))
 			.ReturnsAsync(IPostFormTypesHandler.PostFormTypesResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/form-and-cookie-types/form-types", new FormUrlEncodedContent(fields)), VerifyResponse(expectedStatusCode));
@@ -78,8 +80,8 @@ public class TypeConversionShould
 	{
 		(IOptional<int>? Count, IOptional<Choice>? Choice)? request = null;
 		var api = new Mock<IGetCookieTypesHandler>();
-		api.Setup(a => a.GetCookieTypes(It.IsAny<IOptional<int>>(), It.IsAny<IOptional<Choice>>()))
-			.Callback((IOptional<int> countValue, IOptional<Choice> choiceValue) => request = (countValue, choiceValue))
+		api.Setup(a => a.GetCookieTypes(It.IsAny<IOptional<int>>(), It.IsAny<IOptional<Choice>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
+			.Callback((IOptional<int> countValue, IOptional<Choice> choiceValue, HttpContext _, CancellationToken _) => request = (countValue, choiceValue))
 			.ReturnsAsync(IGetCookieTypesHandler.GetCookieTypesResult.NoContent());
 
 		await SendAsync(api, client => client.SendAsync(new HttpRequestMessage(HttpMethod.Get, "/form-and-cookie-types/cookie-types") { Headers = { { "Cookie", cookie } } }),
@@ -95,8 +97,8 @@ public class TypeConversionShould
 	{
 		QueryAndHeaderTypes? request = null;
 		var api = new Mock<IGetQueryAndHeaderTypesHandler>();
-		api.Setup(a => a.GetQueryAndHeaderTypes(It.IsAny<IOptional<int>>(), It.IsAny<IOptional<Choice>>(), It.IsAny<IOptional<IEnumerable<Choice>>>(), It.IsAny<IOptional<string>>()))
-			.Callback((IOptional<int> count, IOptional<Choice> choice, IOptional<IEnumerable<Choice>> choices, IOptional<string> xNote) => request = new(count, choice, choices, xNote))
+		api.Setup(a => a.GetQueryAndHeaderTypes(It.IsAny<IOptional<int>>(), It.IsAny<IOptional<Choice>>(), It.IsAny<IOptional<IEnumerable<Choice>>>(), It.IsAny<IOptional<string>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
+			.Callback((IOptional<int> count, IOptional<Choice> choice, IOptional<IEnumerable<Choice>> choices, IOptional<string> xNote, HttpContext _, CancellationToken _) => request = new(count, choice, choices, xNote))
 			.ReturnsAsync(IGetQueryAndHeaderTypesHandler.GetQueryAndHeaderTypesResult.NoContent());
 
 		var message = new HttpRequestMessage(HttpMethod.Get, "/form-and-cookie-types/query-and-header-types" + query);

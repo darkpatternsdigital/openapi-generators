@@ -20,14 +20,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
         /// <param name="flag"></param>
         /// <param name="tags"></param>
         /// <param name="note"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/parameter-formats.yaml#/paths/~1formats~1{name}/post
         global::System.Threading.Tasks.Task<PostFormatsResult> PostFormats(
-            string name, 
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size size, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.DateTimeOffset>? when, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<bool>? flag, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.Collections.Generic.IEnumerable<string>>? tags, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?>? note);
+            string name,
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size size,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.DateTimeOffset>? when,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<bool>? flag,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.Collections.Generic.IEnumerable<string>>? tags,
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?>? note,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostFormatsResult : global::Microsoft.AspNetCore.Http.IResult
         {

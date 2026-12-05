@@ -14,6 +14,7 @@ public record MinimalApiTemplate(
 	string? InterfaceName,
 	string? EndpointsClassName,
 	string? MapMethodName,
+	string? RequireMethodName,
 
 	// The same operations as the MVC output
 	ControllerOperation[] Operations

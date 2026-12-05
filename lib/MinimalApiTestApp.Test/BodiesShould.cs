@@ -3,8 +3,10 @@ using System.IO;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using DarkPatterns.OpenApiCodegen.Json.Extensions;
+using Microsoft.AspNetCore.Http;
 using Moq;
 using Xunit;
 
@@ -20,8 +22,8 @@ public class BodiesShould
 	{
 		(string Name, IOptional<string>? Tag, bool HasIdTag)? request = null;
 		var api = new Mock<Form.IPostBasicFormHandler>();
-		api.Setup(a => a.PostBasicForm(It.IsAny<string>(), It.IsAny<IOptional<string>>(), It.IsAny<bool>()))
-			.Callback((string name, IOptional<string> tag, bool hasIdTag) => request = (name, tag, hasIdTag))
+		api.Setup(a => a.PostBasicForm(It.IsAny<string>(), It.IsAny<IOptional<string>>(), It.IsAny<bool>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
+			.Callback((string name, IOptional<string> tag, bool hasIdTag, HttpContext _, CancellationToken _) => request = (name, tag, hasIdTag))
 			.ReturnsAsync(Form.IPostBasicFormHandler.PostBasicFormResult.Ok(17));
 
 		await SendAsync(api, client => client.PostAsync("/form/basic", new FormUrlEncodedContent(new Dictionary<string, string>
@@ -88,8 +90,8 @@ public class BodiesShould
 	{
 		(IOptional<string>? Name, IOptional<string>? Code, IOptional<int>? Count, IOptional<string?>? Note)? request = null;
 		var api = new Mock<ValidationOptional.IPostFormHandler>();
-		api.Setup(a => a.PostForm(It.IsAny<IOptional<string>>(), It.IsAny<IOptional<string>>(), It.IsAny<IOptional<int>>(), It.IsAny<IOptional<string?>>()))
-			.Callback((IOptional<string> name, IOptional<string> code, IOptional<int> count, IOptional<string?> note) => request = (name, code, count, note))
+		api.Setup(a => a.PostForm(It.IsAny<IOptional<string>>(), It.IsAny<IOptional<string>>(), It.IsAny<IOptional<int>>(), It.IsAny<IOptional<string?>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
+			.Callback((IOptional<string> name, IOptional<string> code, IOptional<int> count, IOptional<string?> note, HttpContext _, CancellationToken _) => request = (name, code, count, note))
 			.ReturnsAsync(ValidationOptional.IPostFormHandler.PostFormResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation-optional/form", new FormUrlEncodedContent(fields)), VerifyResponse(204));
@@ -104,7 +106,7 @@ public class BodiesShould
 	public async Task Bind_cookie_parameters(string cookie, string? theme)
 	{
 		var api = new Mock<CookieParameters.IGetSessionHandler>();
-		api.Setup(a => a.GetSession("s-1", theme == null ? null! : Optional.Create(theme))).ReturnsAsync(CookieParameters.IGetSessionHandler.GetSessionResult.Ok("s-1"));
+		api.Setup(a => a.GetSession("s-1", theme == null ? null! : Optional.Create(theme), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(CookieParameters.IGetSessionHandler.GetSessionResult.Ok("s-1"));
 
 		await SendAsync(api, client => client.SendAsync(new HttpRequestMessage(HttpMethod.Get, "/cookie-parameters/session") { Headers = { { "Cookie", cookie } } }),
 			VerifyResponse(200, "application/json", "\"s-1\""));
@@ -122,7 +124,7 @@ public class BodiesShould
 	public async Task Read_text_bodies()
 	{
 		var api = new Mock<RequestBodies.IPostTextHandler>();
-		api.Setup(a => a.PostText("hello")).ReturnsAsync(RequestBodies.IPostTextHandler.PostTextResult.Ok("hello"));
+		api.Setup(a => a.PostText("hello", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(RequestBodies.IPostTextHandler.PostTextResult.Ok("hello"));
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/text", new StringContent("hello", Encoding.UTF8, "text/plain")),
 			VerifyResponse(200));
@@ -133,8 +135,8 @@ public class BodiesShould
 	{
 		byte[]? body = null;
 		var api = new Mock<RequestBodies.IPostBinaryHandler>();
-		api.Setup(a => a.PostBinary(It.IsAny<Stream>()))
-			.Returns(async (Stream stream) =>
+		api.Setup(a => a.PostBinary(It.IsAny<Stream>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
+			.Returns(async (Stream stream, HttpContext _, CancellationToken _) =>
 			{
 				using var copy = new MemoryStream();
 				await stream.CopyToAsync(copy);
@@ -162,8 +164,8 @@ public class BodiesShould
 	{
 		IOptional<RequestBodies.Note>? body = null;
 		var api = new Mock<RequestBodies.IPostOptionalHandler>();
-		api.Setup(a => a.PostOptional(It.IsAny<IOptional<RequestBodies.Note>>()))
-			.Callback((IOptional<RequestBodies.Note> value) => body = value)
+		api.Setup(a => a.PostOptional(It.IsAny<IOptional<RequestBodies.Note>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
+			.Callback((IOptional<RequestBodies.Note> value, HttpContext _, CancellationToken _) => body = value)
 			.ReturnsAsync(RequestBodies.IPostOptionalHandler.PostOptionalResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/optional", send ? JsonContent.Create(new { text = "note" }) : null),
@@ -179,7 +181,7 @@ public class BodiesShould
 	public async Task Select_the_operation_for_the_JSON_media_type_of_several()
 	{
 		var api = new Mock<RequestBodies.IPostMultipleHandler>(MockBehavior.Strict);
-		api.Setup(a => a.PostMultipleapplicationJson(new RequestBodies.Note("json"))).ReturnsAsync(RequestBodies.IPostMultipleHandler.PostMultipleResult.NoContent());
+		api.Setup(a => a.PostMultipleapplicationJson(new RequestBodies.Note("json"), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(RequestBodies.IPostMultipleHandler.PostMultipleResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/multiple", JsonContent.Create(new { text = "json" })),
 			VerifyResponse(204));
@@ -189,7 +191,7 @@ public class BodiesShould
 	public async Task Select_the_operation_for_the_form_media_type_of_several()
 	{
 		var api = new Mock<RequestBodies.IPostMultipleHandler>(MockBehavior.Strict);
-		api.Setup(a => a.PostMultipleapplicationXWwwFormUrlencoded("form")).ReturnsAsync(RequestBodies.IPostMultipleHandler.PostMultipleResult.NoContent());
+		api.Setup(a => a.PostMultipleapplicationXWwwFormUrlencoded("form", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(RequestBodies.IPostMultipleHandler.PostMultipleResult.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/multiple", new FormUrlEncodedContent(new Dictionary<string, string> { ["text"] = "form" })),
 			VerifyResponse(204));

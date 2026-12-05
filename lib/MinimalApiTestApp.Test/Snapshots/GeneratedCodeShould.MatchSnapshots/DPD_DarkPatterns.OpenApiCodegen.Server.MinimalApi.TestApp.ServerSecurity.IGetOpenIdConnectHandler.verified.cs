@@ -14,8 +14,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
     public interface IGetOpenIdConnectHandler
     {
         
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1open-id-connect/get
-        global::System.Threading.Tasks.Task<GetOpenIdConnectResult> GetOpenIdConnect();
+        global::System.Threading.Tasks.Task<GetOpenIdConnectResult> GetOpenIdConnect(
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct GetOpenIdConnectResult : global::Microsoft.AspNetCore.Http.IResult
         {

@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models
     {
         
         /// <param name="echoTypedAdditionalPropertiesBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-models.yml#/paths/~1typed-additional-properties/post
         global::System.Threading.Tasks.Task<EchoTypedAdditionalPropertiesResult> EchoTypedAdditionalProperties(
-            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.TypedAdditionalProperties echoTypedAdditionalPropertiesBody);
+            global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Models.TypedAdditionalProperties echoTypedAdditionalPropertiesBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct EchoTypedAdditionalPropertiesResult : global::Microsoft.AspNetCore.Http.IResult
         {

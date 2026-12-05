@@ -23,8 +23,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
             var GetItemEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/http-methods/items/{id}", new[] { "GET" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "id")] string id,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetItemHandler __handler
-            ) => await __handler.GetItem(id));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetItemHandler? __handler
+            ) => __handler is null ? IGetItemHandler.GetItemResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetItem(id, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetItemEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-http-methods.yml#/paths/~1items~1{id}/put
@@ -32,8 +32,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "id")] string id,
                 [global::Microsoft.AspNetCore.Mvc.FromBody] string putItemBody,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IPutItemHandler __handler
-            ) => await __handler.PutItem(id, putItemBody));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IPutItemHandler? __handler
+            ) => __handler is null ? IPutItemHandler.PutItemResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PutItem(id, putItemBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PutItemEndpoint, typeof(string), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PutItemEndpoint, 204);
             
@@ -42,8 +42,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "id")] string id,
                 [global::Microsoft.AspNetCore.Mvc.FromBody] string postItemBody,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IPostItemHandler __handler
-            ) => await __handler.PostItem(id, postItemBody));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IPostItemHandler? __handler
+            ) => __handler is null ? IPostItemHandler.PostItemResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostItem(id, postItemBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostItemEndpoint, typeof(string), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostItemEndpoint, 204);
             
@@ -51,8 +51,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
             var DeleteItemEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/http-methods/items/{id}", new[] { "DELETE" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "id")] string id,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IDeleteItemHandler __handler
-            ) => await __handler.DeleteItem(id));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IDeleteItemHandler? __handler
+            ) => __handler is null ? IDeleteItemHandler.DeleteItemResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.DeleteItem(id, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(DeleteItemEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-http-methods.yml#/paths/~1items~1{id}/patch
@@ -60,8 +60,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "id")] string id,
                 [global::Microsoft.AspNetCore.Mvc.FromBody] string patchItemBody,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IPatchItemHandler __handler
-            ) => await __handler.PatchItem(id, patchItemBody));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IPatchItemHandler? __handler
+            ) => __handler is null ? IPatchItemHandler.PatchItemResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PatchItem(id, patchItemBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PatchItemEndpoint, typeof(string), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PatchItemEndpoint, 200, typeof(string), "application/json");
             
@@ -69,19 +69,34 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
             var HeadItemEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/http-methods/items/{id}", new[] { "HEAD" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "id")] string id,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IHeadItemHandler __handler
-            ) => await __handler.HeadItem(id));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IHeadItemHandler? __handler
+            ) => __handler is null ? IHeadItemHandler.HeadItemResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.HeadItem(id, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(HeadItemEndpoint, 200);
             
             // Generated from operation: ../../schemas/oas-server-http-methods.yml#/paths/~1items~1{id}/options
             var OptionsItemEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/http-methods/items/{id}", new[] { "OPTIONS" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "id")] string id,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IOptionsItemHandler __handler
-            ) => await __handler.OptionsItem(id));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IOptionsItemHandler? __handler
+            ) => __handler is null ? IOptionsItemHandler.OptionsItemResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.OptionsItem(id, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(OptionsItemEndpoint, 204);
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequireHttpMethodsApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(IGetItemHandler), typeof(IPutItemHandler), typeof(IPostItemHandler), typeof(IDeleteItemHandler), typeof(IPatchItemHandler), typeof(IHeadItemHandler), typeof(IOptionsItemHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

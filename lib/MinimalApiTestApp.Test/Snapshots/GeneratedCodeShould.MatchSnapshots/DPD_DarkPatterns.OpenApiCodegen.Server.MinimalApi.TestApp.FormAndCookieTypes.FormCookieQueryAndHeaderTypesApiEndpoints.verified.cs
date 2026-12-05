@@ -27,8 +27,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "optionalData")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.Base64Value? optionalData,
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "note")] string? note,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IPostFormTypesHandler __handler
-            ) => await __handler.PostFormTypes(choice.Value, optionalChoice is { } optionalChoiceValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>(optionalChoiceValue.Value) : null, data.Bytes, optionalData is { } optionalDataValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<byte[]>(optionalDataValue.Bytes) : null, global::System.String.IsNullOrEmpty(note) ? null : note));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IPostFormTypesHandler? __handler
+            ) => __handler is null ? IPostFormTypesHandler.PostFormTypesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostFormTypes(choice.Value, optionalChoice is { } optionalChoiceValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>(optionalChoiceValue.Value) : null, data.Bytes, optionalData is { } optionalDataValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<byte[]>(optionalDataValue.Bytes) : null, global::System.String.IsNullOrEmpty(note) ? null : note, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostFormTypesEndpoint, typeof(object), false, "application/x-www-form-urlencoded");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostFormTypesEndpoint, 204);
             
@@ -37,8 +37,8 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
                 [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromCookieValue(Name = "count")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<int> count,
                 [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromCookieValue(Name = "choice")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice> choice,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetCookieTypesHandler __handler
-            ) => await __handler.GetCookieTypes(count.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(count.Value) : null, choice.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>(choice.Value) : null));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetCookieTypesHandler? __handler
+            ) => __handler is null ? IGetCookieTypesHandler.GetCookieTypesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetCookieTypes(count.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(count.Value) : null, choice.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>(choice.Value) : null, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetCookieTypesEndpoint, 204);
             
             // Generated from operation: ../../schemas/form-and-cookie-types.yaml#/paths/~1query-and-header-types/get
@@ -48,11 +48,26 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
                 [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromQueryValue(Name = "choices")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>> choices,
                 [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromHeaderValue(Name = "X-Note")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<string> xNote,
                 global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
-                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetQueryAndHeaderTypesHandler __handler
-            ) => await __handler.GetQueryAndHeaderTypes(count.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(count.Value) : null, choice.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>(choice.Value) : null, choices.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>>(choices.Value) : null, xNote.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(xNote.Value) : null));
+                [global::Microsoft.AspNetCore.Mvc.FromServices] IGetQueryAndHeaderTypesHandler? __handler
+            ) => __handler is null ? IGetQueryAndHeaderTypesHandler.GetQueryAndHeaderTypesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetQueryAndHeaderTypes(count.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(count.Value) : null, choice.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>(choice.Value) : null, choices.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTypes.Choice>>(choices.Value) : null, xNote.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(xNote.Value) : null, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetQueryAndHeaderTypesEndpoint, 204);
             
             return group;
+        }
+
+        /// <summary>
+        /// Throws unless each operation's handler interface is registered, such as at startup. Without this check, the
+        /// routes of an unregistered handler answer 501 Not Implemented.
+        /// </summary>
+        public static void RequireFormCookieQueryAndHeaderTypesApiHandlers(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
+        {
+            var isService = (global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService?)endpoints.ServiceProvider.GetService(typeof(global::Microsoft.Extensions.DependencyInjection.IServiceProviderIsService))
+                ?? throw new global::System.InvalidOperationException("The service provider can't report which services are registered.");
+            var missing = global::System.Linq.Enumerable.ToArray(global::System.Linq.Enumerable.Select(
+                global::System.Linq.Enumerable.Where(new global::System.Type[] { typeof(IPostFormTypesHandler), typeof(IGetCookieTypesHandler), typeof(IGetQueryAndHeaderTypesHandler) }, handler => !isService.IsService(handler)),
+                handler => handler.Name));
+            if (missing.Length > 0)
+                throw new global::System.InvalidOperationException("These handlers aren't registered: " + string.Join(", ", missing));
         }
     }
 }

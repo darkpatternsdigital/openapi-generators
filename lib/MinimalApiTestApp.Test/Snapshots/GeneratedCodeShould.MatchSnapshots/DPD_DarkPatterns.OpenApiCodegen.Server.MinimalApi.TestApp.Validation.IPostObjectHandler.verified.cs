@@ -15,9 +15,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
     {
         
         /// <param name="postObjectBody"></param>
+        /// <param name="httpContext">The request's HTTP context</param>
+        /// <param name="cancellationToken">Canceled when the request is aborted</param>
         // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1objects/post
         global::System.Threading.Tasks.Task<PostObjectResult> PostObject(
-            global::System.Collections.Generic.Dictionary<string, string> postObjectBody);
+            global::System.Collections.Generic.Dictionary<string, string> postObjectBody,
+            global::Microsoft.AspNetCore.Http.HttpContext httpContext,
+            global::System.Threading.CancellationToken cancellationToken);
 
         public readonly struct PostObjectResult : global::Microsoft.AspNetCore.Http.IResult
         {

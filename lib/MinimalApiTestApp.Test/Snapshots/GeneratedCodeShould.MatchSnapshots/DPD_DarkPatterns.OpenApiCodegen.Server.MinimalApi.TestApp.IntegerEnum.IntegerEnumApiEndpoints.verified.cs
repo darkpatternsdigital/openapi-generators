@@ -24,7 +24,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.IntegerEnum
                 [global::Microsoft.AspNetCore.Mvc.FromBody] int setPriorityBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] ISetPriorityHandler? __handler
-            ) => __handler is null ? ISetPriorityHandler.SetPriorityResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.SetPriority(setPriorityBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? ISetPriorityHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.SetPriority(setPriorityBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(SetPriorityEndpoint, typeof(int), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(SetPriorityEndpoint, 204);
             

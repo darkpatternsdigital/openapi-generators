@@ -23,6 +23,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// The ids
+        /// </summary>
+        public static GetSpaceDelimitedResult Ok(global::System.Collections.Generic.IEnumerable<int> result) =>
+            new GetSpaceDelimitedResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::System.Collections.Generic.IEnumerable<int>>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetSpaceDelimitedResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetSpaceDelimitedResult(result, headers);
+
         public readonly struct GetSpaceDelimitedResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -37,21 +49,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetSpaceDelimitedResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private GetSpaceDelimitedResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetSpaceDelimitedResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// The ids
-            /// </summary>
-            public static GetSpaceDelimitedResult Ok(global::System.Collections.Generic.IEnumerable<int> result) =>
-                new GetSpaceDelimitedResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::System.Collections.Generic.IEnumerable<int>>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetSpaceDelimitedResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetSpaceDelimitedResult(result, headers);
         }
     }
 }

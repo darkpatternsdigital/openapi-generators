@@ -23,6 +23,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RegexEscape
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// OK
+        /// </summary>
+        public static TestForRegexResult Ok() =>
+            new TestForRegexResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(200), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static TestForRegexResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new TestForRegexResult(result, headers);
+
         public readonly struct TestForRegexResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -37,21 +49,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RegexEscape
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("TestForRegexResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private TestForRegexResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal TestForRegexResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// OK
-            /// </summary>
-            public static TestForRegexResult Ok() =>
-                new TestForRegexResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(200), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static TestForRegexResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new TestForRegexResult(result, headers);
         }
     }
 }

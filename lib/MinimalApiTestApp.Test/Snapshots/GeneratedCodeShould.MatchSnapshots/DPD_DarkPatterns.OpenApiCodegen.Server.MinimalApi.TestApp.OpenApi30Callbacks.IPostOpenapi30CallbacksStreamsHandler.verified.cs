@@ -26,6 +26,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbac
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// subscription successfully created
+        /// </summary>
+        public static PostOpenapi30CallbacksStreamsResult Created(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbacks.PostStreamsResponse result) =>
+            new PostOpenapi30CallbacksStreamsResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbacks.PostStreamsResponse>(201, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static PostOpenapi30CallbacksStreamsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new PostOpenapi30CallbacksStreamsResult(result, headers);
+
         public readonly struct PostOpenapi30CallbacksStreamsResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -40,21 +52,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbac
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("PostOpenapi30CallbacksStreamsResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private PostOpenapi30CallbacksStreamsResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal PostOpenapi30CallbacksStreamsResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// subscription successfully created
-            /// </summary>
-            public static PostOpenapi30CallbacksStreamsResult Created(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbacks.PostStreamsResponse result) =>
-                new PostOpenapi30CallbacksStreamsResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbacks.PostStreamsResponse>(201, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static PostOpenapi30CallbacksStreamsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new PostOpenapi30CallbacksStreamsResult(result, headers);
+            public static implicit operator PostOpenapi30CallbacksStreamsResult(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbacks.PostStreamsResponse result) => Created(result);
         }
     }
 }

@@ -26,7 +26,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Form
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "hasIdTag")] bool hasIdTag,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostBasicFormHandler? __handler
-            ) => __handler is null ? IPostBasicFormHandler.PostBasicFormResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostBasicForm(name, tag is { } tagValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(tagValue) : null, hasIdTag, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPostBasicFormHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostBasicForm(name, tag is { } tagValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(tagValue) : null, hasIdTag, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostBasicFormEndpoint, typeof(object), false, "application/x-www-form-urlencoded");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostBasicFormEndpoint, 200, typeof(int), "application/json");
             

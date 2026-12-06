@@ -21,6 +21,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// Allowed with both API keys
+        /// </summary>
+        public static GetAllOfResult NoContent() =>
+            new GetAllOfResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(204), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetAllOfResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetAllOfResult(result, headers);
+
         public readonly struct GetAllOfResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,21 +47,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetAllOfResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private GetAllOfResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetAllOfResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// Allowed with both API keys
-            /// </summary>
-            public static GetAllOfResult NoContent() =>
-                new GetAllOfResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(204), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetAllOfResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetAllOfResult(result, headers);
         }
     }
 }

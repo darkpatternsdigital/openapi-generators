@@ -24,7 +24,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOption
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOptional.OptionalValues postJsonBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostJsonHandler? __handler
-            ) => __handler is null ? IPostJsonHandler.PostJsonResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostJson(postJsonBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPostJsonHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostJson(postJsonBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostJsonEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOptional.OptionalValues), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostJsonEndpoint, 204);
             
@@ -36,7 +36,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationOption
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "note")] string? note,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostFormHandler? __handler
-            ) => __handler is null ? IPostFormHandler.PostFormResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostForm(name is { } nameValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(nameValue) : null, code is { } codeValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(codeValue) : null, count is { } countValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(countValue) : null, __httpContext.Request.HasFormContentType && __httpContext.Request.Form.ContainsKey("note") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string?>(global::System.String.IsNullOrEmpty(note) ? null : note) : null, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPostFormHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostForm(name is { } nameValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(nameValue) : null, code is { } codeValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(codeValue) : null, count is { } countValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(countValue) : null, __httpContext.Request.HasFormContentType && __httpContext.Request.Form.ContainsKey("note") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string?>(global::System.String.IsNullOrEmpty(note) ? null : note) : null, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostFormEndpoint, typeof(object), false, "application/x-www-form-urlencoded");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostFormEndpoint, 204);
             

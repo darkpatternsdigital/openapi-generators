@@ -15,10 +15,21 @@ using static Utilities;
 public class ResponsesShould
 {
 	[Fact]
+	public async Task Convert_a_body_to_its_result_implicitly()
+	{
+		Responses.IGetRefHandler.GetRefResult result = "found";
+		var api = new Mock<Responses.IGetRefHandler>();
+		api.Setup(a => a.GetRef(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(result);
+
+		await SendAsync(api, client => client.GetAsync("/responses/ref"),
+			VerifyResponse(200, "application/json", "\"found\""));
+	}
+
+	[Fact]
 	public async Task Write_a_oneOf_body_as_its_case()
 	{
 		var api = new Mock<OneOf.IGetRandomPetHandler>();
-		api.Setup(a => a.GetRandomPet(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(OneOf.IGetRandomPetHandler.GetRandomPetResult.Ok(new(Dog: new(true, "Shiba Inu"))));
+		api.Setup(a => a.GetRandomPet(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(OneOf.IGetRandomPetHandler.Ok(new(Dog: new(true, "Shiba Inu"))));
 
 		await SendAsync(api, client => client.GetAsync("/one-of/pet"),
 			VerifyResponse(200, "application/json", """{ "bark": true, "breed": "Shiba Inu" }"""));
@@ -28,7 +39,7 @@ public class ResponsesShould
 	public async Task Add_response_headers()
 	{
 		var api = new Mock<Headers.IGetInfoHandler>();
-		api.Setup(a => a.GetInfo(It.IsAny<byte[]>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Headers.IGetInfoHandler.GetInfoResult.Ok(new() { ["key"] = "value" }, "abc"));
+		api.Setup(a => a.GetInfo(It.IsAny<byte[]>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Headers.IGetInfoHandler.Ok(new() { ["key"] = "value" }, "abc"));
 
 		await SendAsync(api, client => client.SendAsync(new HttpRequestMessage(HttpMethod.Get, "/headers/info") { Headers = { { "X-Data", "AQID" } } }), async response =>
 		{
@@ -41,7 +52,7 @@ public class ResponsesShould
 	public async Task Write_status_codes_in_a_range()
 	{
 		var api = new Mock<Responses.IGetRangesHandler>();
-		api.Setup(a => a.GetRanges(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Responses.IGetRangesHandler.GetRangesResult.Successful(202, "accepted"));
+		api.Setup(a => a.GetRanges(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Responses.IGetRangesHandler.Successful(202, "accepted"));
 
 		await SendAsync(api, client => client.GetAsync("/responses/ranges"),
 			VerifyResponse(202, "application/json", "\"accepted\""));
@@ -50,14 +61,14 @@ public class ResponsesShould
 	[Fact]
 	public void Reject_status_codes_outside_the_range()
 	{
-		Assert.Throws<System.ArgumentOutOfRangeException>(() => Responses.IGetRangesHandler.GetRangesResult.Successful(404, "missing"));
+		Assert.Throws<System.ArgumentOutOfRangeException>(() => Responses.IGetRangesHandler.Successful(404, "missing"));
 	}
 
 	[Fact]
 	public async Task Write_the_default_response_with_any_status_code()
 	{
 		var api = new Mock<Responses.IGetDefaultHandler>();
-		api.Setup(a => a.GetDefault(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Responses.IGetDefaultHandler.GetDefaultResult.OtherStatusCode(503, new("unavailable")));
+		api.Setup(a => a.GetDefault(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Responses.IGetDefaultHandler.OtherStatusCode(503, new("unavailable")));
 
 		await SendAsync(api, client => client.GetAsync("/responses/default"),
 			VerifyResponse(503, "application/json", """{ "code": "unavailable" }"""));
@@ -67,7 +78,7 @@ public class ResponsesShould
 	public async Task Write_text_bodies_as_text()
 	{
 		var api = new Mock<Responses.IGetMediaTypesHandler>();
-		api.Setup(a => a.GetMediaTypes(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Responses.IGetMediaTypesHandler.GetMediaTypesResult.TextPlainOk("plain text"));
+		api.Setup(a => a.GetMediaTypes(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Responses.IGetMediaTypesHandler.TextPlainOk("plain text"));
 
 		await SendAsync(api, client => client.GetAsync("/responses/media-types"), async response =>
 		{
@@ -82,7 +93,7 @@ public class ResponsesShould
 	{
 		var stream = new TrackingStream([1, 2, 3]);
 		var api = new Mock<ResponseMediaTypes.IGetReportHandler>();
-		api.Setup(a => a.GetReport(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(ResponseMediaTypes.IGetReportHandler.GetReportResult.ApplicationOctetStreamOk(stream));
+		api.Setup(a => a.GetReport(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(ResponseMediaTypes.IGetReportHandler.ApplicationOctetStreamOk(stream));
 
 		await SendAsync(api, client => client.GetAsync("/response-media-types/report"), async response =>
 		{
@@ -108,7 +119,7 @@ public class ResponsesShould
 	public async Task Write_status_codes_without_a_body()
 	{
 		var api = new Mock<Headers.IRedirectHandler>();
-		api.Setup(a => a.Redirect(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Headers.IRedirectHandler.RedirectResult.Redirect("/elsewhere"));
+		api.Setup(a => a.Redirect(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Headers.IRedirectHandler.Redirect("/elsewhere"));
 
 		await SendAsync(api, client => client.GetAsync("/headers/redirect"), response =>
 		{
@@ -122,7 +133,7 @@ public class ResponsesShould
 	public async Task Write_unsafe_results_with_their_headers()
 	{
 		var api = new Mock<Responses.IGetRefHandler>();
-		api.Setup(a => a.GetRef(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Responses.IGetRefHandler.GetRefResult.Unsafe(Results.StatusCode(418), new KeyValuePair<string, string>("X-Teapot", "yes")));
+		api.Setup(a => a.GetRef(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Responses.IGetRefHandler.Unsafe(Results.StatusCode(418), new KeyValuePair<string, string>("X-Teapot", "yes")));
 
 		await SendAsync(api, client => client.GetAsync("/responses/ref"), response =>
 		{
@@ -135,7 +146,7 @@ public class ResponsesShould
 	[Fact]
 	public void Expose_the_underlying_result_and_headers()
 	{
-		var result = Headers.IGetInfoHandler.GetInfoResult.NoContent("abc");
+		var result = Headers.IGetInfoHandler.NoContent("abc");
 
 		Assert.IsAssignableFrom<IStatusCodeHttpResult>(result.UnderlyingResult);
 		Assert.Equal(204, ((IStatusCodeHttpResult)result.UnderlyingResult).StatusCode);

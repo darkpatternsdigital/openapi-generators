@@ -23,7 +23,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef
             var GetRandomEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/response-ref/random", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetRandomHandler? __handler
-            ) => __handler is null ? IGetRandomHandler.GetRandomResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetRandom(__httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetRandomHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetRandom(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetRandomEndpoint, 200, typeof(int), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetRandomEndpoint, 400, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef.BadRequestResponse), "application/json");
             global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata(GetRandomEndpoint, new global::Microsoft.AspNetCore.Mvc.ProducesDefaultResponseTypeAttribute(typeof(global::System.Text.Json.Nodes.JsonNode)));

@@ -23,6 +23,19 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// The item exists
+        /// </summary>
+        public static HeadItemResult Ok(string headerXItemSize) =>
+            new HeadItemResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(200), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Item-Size", headerXItemSize), });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static HeadItemResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new HeadItemResult(result, headers);
+
         public readonly struct HeadItemResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -37,22 +50,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("HeadItemResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private HeadItemResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal HeadItemResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// The item exists
-            /// </summary>
-            public static HeadItemResult Ok(string headerXItemSize) =>
-                new HeadItemResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(200), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Item-Size", headerXItemSize), });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static HeadItemResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new HeadItemResult(result, headers);
         }
     }
 }

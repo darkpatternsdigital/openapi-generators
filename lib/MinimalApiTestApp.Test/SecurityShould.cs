@@ -43,7 +43,7 @@ public class SecurityShould
 	public Task Allow_requests_that_satisfy_document_level_security()
 	{
 		var api = new Mock<IGetDocumentLevelHandler>();
-		api.Setup(a => a.GetDocumentLevel(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetDocumentLevelHandler.GetDocumentLevelResult.NoContent());
+		api.Setup(a => a.GetDocumentLevel(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetDocumentLevelHandler.NoContent());
 		return SendAsync(api, Get("/security/document-level", ("X-Header-Key", "key")), VerifyResponse(204));
 	}
 
@@ -51,7 +51,7 @@ public class SecurityShould
 	public Task Allow_anonymous_requests_when_security_is_empty()
 	{
 		var api = new Mock<IGetPublicHandler>();
-		api.Setup(a => a.GetPublic(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetPublicHandler.GetPublicResult.NoContent());
+		api.Setup(a => a.GetPublic(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetPublicHandler.NoContent());
 		return SendAsync(api, Get("/security/public"), VerifyResponse(204));
 	}
 
@@ -59,7 +59,7 @@ public class SecurityShould
 	public Task Allow_api_keys_in_the_query()
 	{
 		var api = new Mock<IGetQueryKeyHandler>();
-		api.Setup(a => a.GetQueryKey(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetQueryKeyHandler.GetQueryKeyResult.NoContent());
+		api.Setup(a => a.GetQueryKey(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetQueryKeyHandler.NoContent());
 		return SendAsync(api, Get("/security/query-key?api_key=key"), VerifyResponse(204));
 	}
 
@@ -71,7 +71,7 @@ public class SecurityShould
 	public Task Ignore_scopes_on_api_key_schemes()
 	{
 		var api = new Mock<IGetApiKeyScopesHandler>();
-		api.Setup(a => a.GetApiKeyScopes(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetApiKeyScopesHandler.GetApiKeyScopesResult.NoContent());
+		api.Setup(a => a.GetApiKeyScopes(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetApiKeyScopesHandler.NoContent());
 		return SendAsync(api, Get("/security/api-key-scopes?api_key=key"), VerifyResponse(204));
 	}
 
@@ -79,7 +79,7 @@ public class SecurityShould
 	public Task Allow_api_keys_in_a_cookie()
 	{
 		var api = new Mock<IGetCookieKeyHandler>();
-		api.Setup(a => a.GetCookieKey(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetCookieKeyHandler.GetCookieKeyResult.NoContent());
+		api.Setup(a => a.GetCookieKey(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetCookieKeyHandler.NoContent());
 		return SendAsync(api, Get("/security/cookie-key", ("Cookie", "api_key=key")), VerifyResponse(204));
 	}
 
@@ -87,7 +87,7 @@ public class SecurityShould
 	public Task Allow_http_basic_authentication()
 	{
 		var api = new Mock<IGetBasicHandler>();
-		api.Setup(a => a.GetBasic(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetBasicHandler.GetBasicResult.NoContent());
+		api.Setup(a => a.GetBasic(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetBasicHandler.NoContent());
 		return SendAsync(api, Get("/security/basic", ("Authorization", BasicCredentials("user", "password"))), VerifyResponse(204));
 	}
 
@@ -99,7 +99,7 @@ public class SecurityShould
 	public Task Allow_open_id_connect_authentication()
 	{
 		var api = new Mock<IGetOpenIdConnectHandler>();
-		api.Setup(a => a.GetOpenIdConnect(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetOpenIdConnectHandler.GetOpenIdConnectResult.NoContent());
+		api.Setup(a => a.GetOpenIdConnect(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetOpenIdConnectHandler.NoContent());
 		return SendAsync(api, Get("/security/open-id-connect", ("Authorization", "Bearer scopes:read")), VerifyResponse(204));
 	}
 
@@ -107,7 +107,7 @@ public class SecurityShould
 	public Task Allow_oauth2_tokens_with_the_required_scopes()
 	{
 		var api = new Mock<IGetOAuthScopesHandler>();
-		api.Setup(a => a.GetOAuthScopes(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetOAuthScopesHandler.GetOAuthScopesResult.NoContent());
+		api.Setup(a => a.GetOAuthScopes(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetOAuthScopesHandler.NoContent());
 		return SendAsync(api, Get("/security/oauth-scopes", ("Authorization", "Bearer scopes:write")), VerifyResponse(204));
 	}
 
@@ -119,7 +119,7 @@ public class SecurityShould
 	public Task Allow_requests_that_satisfy_every_scheme_of_a_requirement()
 	{
 		var api = new Mock<IGetAllOfHandler>();
-		api.Setup(a => a.GetAllOf(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetAllOfHandler.GetAllOfResult.NoContent());
+		api.Setup(a => a.GetAllOf(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetAllOfHandler.NoContent());
 		return SendAsync(api, Get("/security/all-of?api_key=key", ("X-Header-Key", "key")), VerifyResponse(204));
 	}
 
@@ -137,7 +137,7 @@ public class SecurityShould
 	public Task Allow_requests_that_satisfy_one_of_several_requirements(string path, string? header)
 	{
 		var api = new Mock<IGetAnyOfHandler>();
-		api.Setup(a => a.GetAnyOf(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetAnyOfHandler.GetAnyOfResult.NoContent());
+		api.Setup(a => a.GetAnyOf(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetAnyOfHandler.NoContent());
 		return SendAsync(api, header == null ? Get(path) : Get(path, (header, "key")), VerifyResponse(204));
 	}
 
@@ -149,7 +149,7 @@ public class SecurityShould
 	public Task Allow_requests_that_satisfy_duplicate_requirements()
 	{
 		var api = new Mock<IGetDuplicateRequirementsHandler>();
-		api.Setup(a => a.GetDuplicateRequirements(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetDuplicateRequirementsHandler.GetDuplicateRequirementsResult.NoContent());
+		api.Setup(a => a.GetDuplicateRequirements(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetDuplicateRequirementsHandler.NoContent());
 		return SendAsync(api, Get("/security/duplicate-requirements?api_key=key"), VerifyResponse(204));
 	}
 
@@ -159,7 +159,7 @@ public class SecurityShould
 	public Task Allow_oauth2_tokens_with_any_alternative_scope(string token)
 	{
 		var api = new Mock<IGetOAuthAlternativesHandler>();
-		api.Setup(a => a.GetOAuthAlternatives(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetOAuthAlternativesHandler.GetOAuthAlternativesResult.NoContent());
+		api.Setup(a => a.GetOAuthAlternatives(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IGetOAuthAlternativesHandler.NoContent());
 		return SendAsync(api, Get("/security/oauth-alternatives", ("Authorization", $"Bearer {token}")), VerifyResponse(204));
 	}
 

@@ -24,7 +24,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.PlayRockPaperScissorsRequest playRockPaperScissorsBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPlayRockPaperScissorsHandler? __handler
-            ) => __handler is null ? IPlayRockPaperScissorsHandler.PlayRockPaperScissorsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PlayRockPaperScissors(playRockPaperScissorsBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPlayRockPaperScissorsHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PlayRockPaperScissors(playRockPaperScissorsBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PlayRockPaperScissorsEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.PlayRockPaperScissorsRequest), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PlayRockPaperScissorsEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.PlayRockPaperScissorsResponse), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PlayRockPaperScissorsEndpoint, 409);
@@ -35,7 +35,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "player2")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.Option> player2,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPlayRockPaperScissorsQueryHandler? __handler
-            ) => __handler is null ? IPlayRockPaperScissorsQueryHandler.PlayRockPaperScissorsQueryResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PlayRockPaperScissorsQuery(player1.Value, player2.Value, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPlayRockPaperScissorsQueryHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PlayRockPaperScissorsQuery(player1.Value, player2.Value, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PlayRockPaperScissorsQueryEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.PlayRockPaperScissorsQueryResponse), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PlayRockPaperScissorsQueryEndpoint, 409);
             
@@ -44,7 +44,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "enum")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.DifficultQueryStringEnumEnum> _enum,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IDifficultQueryStringEnumHandler? __handler
-            ) => __handler is null ? IDifficultQueryStringEnumHandler.DifficultQueryStringEnumResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.DifficultQueryStringEnum(_enum.Value, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IDifficultQueryStringEnumHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.DifficultQueryStringEnum(_enum.Value, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(DifficultQueryStringEnumEndpoint, 200, typeof(string), "application/json");
             
             return group;

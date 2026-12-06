@@ -27,7 +27,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "exclusive")] int? exclusive,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetNumbersHandler? __handler
-            ) => __handler is null ? IGetNumbersHandler.GetNumbersResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetNumbers(multipleOfFive, atLeastOne, atMostTen, exclusive, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetNumbersHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetNumbers(multipleOfFive, atLeastOne, atMostTen, exclusive, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetNumbersEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1arrays/post
@@ -35,7 +35,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::System.Collections.Generic.IEnumerable<string> postArrayBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostArrayHandler? __handler
-            ) => __handler is null ? IPostArrayHandler.PostArrayResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostArray(postArrayBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPostArrayHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostArray(postArrayBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostArrayEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1objects/post
@@ -43,7 +43,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::System.Collections.Generic.Dictionary<string, string> postObjectBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostObjectHandler? __handler
-            ) => __handler is null ? IPostObjectHandler.PostObjectResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostObject(postObjectBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPostObjectHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostObject(postObjectBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostObjectEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1properties/post
@@ -51,7 +51,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation.Measurements postPropertiesBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostPropertiesHandler? __handler
-            ) => __handler is null ? IPostPropertiesHandler.PostPropertiesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostProperties(postPropertiesBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPostPropertiesHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostProperties(postPropertiesBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostPropertiesEndpoint, 204);
             
             return group;

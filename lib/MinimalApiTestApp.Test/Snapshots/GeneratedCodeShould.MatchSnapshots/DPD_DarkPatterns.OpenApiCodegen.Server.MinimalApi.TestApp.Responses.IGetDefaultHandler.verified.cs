@@ -21,6 +21,24 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// OK
+        /// </summary>
+        public static GetDefaultResult Ok(string result) =>
+            new GetDefaultResult(new GetDefaultResult.__BodyResult<string>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+        /// <summary>
+        /// Unexpected error
+        /// </summary>
+        public static GetDefaultResult OtherStatusCode(int statusCode, global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses.Error result) =>
+            new GetDefaultResult(new GetDefaultResult.__BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses.Error>(statusCode, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetDefaultResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetDefaultResult(result, headers);
+
         public readonly struct GetDefaultResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,7 +53,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetDefaultResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
             {
                 public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
                 {
@@ -54,7 +72,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
                 }
             }
 
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
                 private readonly string mediaType;
@@ -87,27 +105,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
                 }
             }
 
-            private GetDefaultResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetDefaultResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new __HeaderResult(result, headers);
             }
-            
-            /// <summary>
-            /// OK
-            /// </summary>
-            public static GetDefaultResult Ok(string result) =>
-                new GetDefaultResult(new __BodyResult<string>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
-            /// <summary>
-            /// Unexpected error
-            /// </summary>
-            public static GetDefaultResult OtherStatusCode(int statusCode, global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses.Error result) =>
-                new GetDefaultResult(new __BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses.Error>(statusCode, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetDefaultResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetDefaultResult(result, headers);
+            public static implicit operator GetDefaultResult(string result) => Ok(result);
         }
     }
 }

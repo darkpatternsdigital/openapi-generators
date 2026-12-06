@@ -19,6 +19,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// OK
+        /// </summary>
+        public static GetContactResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf.ContactWithId result) =>
+            new GetContactResult(new GetContactResult.__BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf.ContactWithId>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetContactResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetContactResult(result, headers);
+
         public readonly struct GetContactResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -33,7 +45,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetContactResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
             {
                 public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
                 {
@@ -52,7 +64,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf
                 }
             }
 
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
                 private readonly string mediaType;
@@ -85,21 +97,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf
                 }
             }
 
-            private GetContactResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetContactResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new __HeaderResult(result, headers);
             }
-            
-            /// <summary>
-            /// OK
-            /// </summary>
-            public static GetContactResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf.ContactWithId result) =>
-                new GetContactResult(new __BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf.ContactWithId>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetContactResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetContactResult(result, headers);
+            public static implicit operator GetContactResult(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf.ContactWithId result) => Ok(result);
         }
     }
 }

@@ -23,6 +23,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// The book
+        /// </summary>
+        public static AddBookResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book result) =>
+            new AddBookResult(new AddBookResult.__BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book>(200, "application/xml", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static AddBookResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new AddBookResult(result, headers);
+
         public readonly struct AddBookResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -37,7 +49,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("AddBookResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
             {
                 public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
                 {
@@ -56,7 +68,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml
                 }
             }
 
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
                 private readonly string mediaType;
@@ -89,21 +101,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml
                 }
             }
 
-            private AddBookResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal AddBookResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new __HeaderResult(result, headers);
             }
-            
-            /// <summary>
-            /// The book
-            /// </summary>
-            public static AddBookResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book result) =>
-                new AddBookResult(new __BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book>(200, "application/xml", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static AddBookResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new AddBookResult(result, headers);
+            public static implicit operator AddBookResult(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book result) => Ok(result);
         }
     }
 }

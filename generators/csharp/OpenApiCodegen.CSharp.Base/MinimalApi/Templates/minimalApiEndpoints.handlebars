@@ -23,7 +23,7 @@ namespace {{PackageName}}
                 }}] {{#if IsBase64}}Base64Value{{#unless Required}}?{{/unless}}{{else}}{{#if EnumType}}EnumValue<{{{EnumType}}}>{{#if DataTypeEnumerable}}[]{{/if}}{{#unless Required}}?{{/unless}}{{else}}{{{DataType}}}{{#if Optional}}{{#unless DataTypeNullable}}?{{/unless}}{{/if}}{{/if}}{{/if}} {{ParamName}},
                 {{/each}}global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] I{{Operation.Name}}Handler? __handler
-            ) => __handler is null ? I{{Operation.Name}}Handler.{{Operation.Name}}Result.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.{{RequestBody.Name}}({{#each RequestBody.AllParams}}{{#if Optional}}{{#if IsBodyParam}}{{!
+            ) => __handler is null ? I{{Operation.Name}}Handler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.{{RequestBody.Name}}({{#each RequestBody.AllParams}}{{#if Optional}}{{#if IsBodyParam}}{{!
                 An optional body binds null when the request has none. A nullable body can also be
                 sent as JSON null, so check for content.
                 }}{{#if DataTypeNullable}}__httpContext.Request.ContentType == null || __httpContext.Request.ContentLength == 0 ? null : global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<{{{DataType}}}>({{ParamName}}){{else

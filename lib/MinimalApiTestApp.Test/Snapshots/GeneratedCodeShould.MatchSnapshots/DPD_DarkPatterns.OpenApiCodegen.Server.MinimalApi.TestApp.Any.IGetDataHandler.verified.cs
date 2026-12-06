@@ -21,6 +21,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// Gets any kind of JSON data
+        /// </summary>
+        public static GetDataResult Ok(global::System.Text.Json.Nodes.JsonNode result) =>
+            new GetDataResult(new GetDataResult.__BodyResult<global::System.Text.Json.Nodes.JsonNode>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetDataResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetDataResult(result, headers);
+
         public readonly struct GetDataResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,7 +47,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetDataResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
             {
                 public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
                 {
@@ -54,7 +66,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
                 }
             }
 
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
                 private readonly string mediaType;
@@ -87,21 +99,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
                 }
             }
 
-            private GetDataResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetDataResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new __HeaderResult(result, headers);
             }
-            
-            /// <summary>
-            /// Gets any kind of JSON data
-            /// </summary>
-            public static GetDataResult Ok(global::System.Text.Json.Nodes.JsonNode result) =>
-                new GetDataResult(new __BodyResult<global::System.Text.Json.Nodes.JsonNode>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetDataResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetDataResult(result, headers);
+            public static implicit operator GetDataResult(global::System.Text.Json.Nodes.JsonNode result) => Ok(result);
         }
     }
 }

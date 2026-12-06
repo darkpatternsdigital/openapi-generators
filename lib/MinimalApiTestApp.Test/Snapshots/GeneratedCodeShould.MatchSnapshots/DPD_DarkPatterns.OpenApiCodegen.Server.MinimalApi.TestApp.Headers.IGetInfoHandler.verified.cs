@@ -23,6 +23,37 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// Sample Response
+        /// </summary>
+        public static GetInfoResult Ok(global::System.Collections.Generic.Dictionary<string, string> result,
+            string headerXData) =>
+            new GetInfoResult(new GetInfoResult.__BodyResult<global::System.Collections.Generic.Dictionary<string, string>>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", headerXData), });
+        
+        /// <summary>
+        /// Sample Response
+        /// </summary>
+        public static GetInfoResult NoContent(string headerXData) =>
+            new GetInfoResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(204), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", headerXData), });
+        
+        /// <summary>
+        /// Another Response
+        /// </summary>
+        public static GetInfoResult OtherStatusCode(int statusCode,
+            string headerXData,
+            string headerXDiag) =>
+            new GetInfoResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(statusCode), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", headerXData),
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Diag", headerXDiag), });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetInfoResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetInfoResult(result, headers);
+
         public readonly struct GetInfoResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -37,7 +68,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetInfoResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
             {
                 public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
                 {
@@ -56,7 +87,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
                 }
             }
 
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
                 private readonly string mediaType;
@@ -89,40 +120,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
                 }
             }
 
-            private GetInfoResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetInfoResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new __HeaderResult(result, headers);
             }
-            
-            /// <summary>
-            /// Sample Response
-            /// </summary>
-            public static GetInfoResult Ok(global::System.Collections.Generic.Dictionary<string, string> result,
-                string headerXData) =>
-                new GetInfoResult(new __BodyResult<global::System.Collections.Generic.Dictionary<string, string>>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", headerXData), });
-            
-            /// <summary>
-            /// Sample Response
-            /// </summary>
-            public static GetInfoResult NoContent(string headerXData) =>
-                new GetInfoResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(204), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", headerXData), });
-            
-            /// <summary>
-            /// Another Response
-            /// </summary>
-            public static GetInfoResult OtherStatusCode(int statusCode,
-                string headerXData,
-                string headerXDiag) =>
-                new GetInfoResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(statusCode), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", headerXData),
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Diag", headerXDiag), });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetInfoResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetInfoResult(result, headers);
         }
     }
 }

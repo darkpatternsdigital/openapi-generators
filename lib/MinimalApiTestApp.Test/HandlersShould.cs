@@ -30,7 +30,7 @@ public class HandlersShould
 		var handler = new Mock<HttpTrace.ITraceItemsHandler>();
 		handler.Setup(h => h.TraceItems(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
 			.Callback((HttpContext context, CancellationToken token) => (receivedPath, receivedRequestAborted) = (context.Request.Path.Value, token == context.RequestAborted))
-			.ReturnsAsync(HttpTrace.ITraceItemsHandler.TraceItemsResult.Ok("traced"));
+			.ReturnsAsync(HttpTrace.ITraceItemsHandler.Ok("traced"));
 
 		await SendAsync(handler, client => client.SendAsync(new HttpRequestMessage(HttpMethod.Trace, "/http-trace/items")),
 			VerifyResponse(200));

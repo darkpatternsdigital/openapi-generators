@@ -21,6 +21,30 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// OK
+        /// </summary>
+        public static GetRandomResult Ok(int result) =>
+            new GetRandomResult(new GetRandomResult.__BodyResult<int>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+        /// <summary>
+        /// unexpected error
+        /// </summary>
+        public static GetRandomResult BadRequest(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef.BadRequestResponse result) =>
+            new GetRandomResult(new GetRandomResult.__BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef.BadRequestResponse>(400, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+        /// <summary>
+        /// unexpected error
+        /// </summary>
+        public static GetRandomResult OtherStatusCode(int statusCode, global::System.Text.Json.Nodes.JsonNode result) =>
+            new GetRandomResult(new GetRandomResult.__BodyResult<global::System.Text.Json.Nodes.JsonNode>(statusCode, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetRandomResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetRandomResult(result, headers);
+
         public readonly struct GetRandomResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,7 +59,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetRandomResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
             {
                 public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
                 {
@@ -54,7 +78,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef
                 }
             }
 
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
                 private readonly string mediaType;
@@ -87,33 +111,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef
                 }
             }
 
-            private GetRandomResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetRandomResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new __HeaderResult(result, headers);
             }
-            
-            /// <summary>
-            /// OK
-            /// </summary>
-            public static GetRandomResult Ok(int result) =>
-                new GetRandomResult(new __BodyResult<int>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
-            /// <summary>
-            /// unexpected error
-            /// </summary>
-            public static GetRandomResult BadRequest(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef.BadRequestResponse result) =>
-                new GetRandomResult(new __BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef.BadRequestResponse>(400, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
-            /// <summary>
-            /// unexpected error
-            /// </summary>
-            public static GetRandomResult OtherStatusCode(int statusCode, global::System.Text.Json.Nodes.JsonNode result) =>
-                new GetRandomResult(new __BodyResult<global::System.Text.Json.Nodes.JsonNode>(statusCode, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetRandomResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetRandomResult(result, headers);
+            public static implicit operator GetRandomResult(int result) => Ok(result);
+            public static implicit operator GetRandomResult(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseRef.BadRequestResponse result) => BadRequest(result);
         }
     }
 }

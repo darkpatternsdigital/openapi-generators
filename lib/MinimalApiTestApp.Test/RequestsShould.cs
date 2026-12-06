@@ -21,7 +21,7 @@ public class RequestsShould
 	public async Task Bind_path_and_query_parameters()
 	{
 		var api = new Mock<PathLevelParameters.IGetWidgetHandler>();
-		api.Setup(a => a.GetWidget("w1", true, It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(PathLevelParameters.IGetWidgetHandler.GetWidgetResult.Ok("found"));
+		api.Setup(a => a.GetWidget("w1", true, It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(PathLevelParameters.IGetWidgetHandler.Ok("found"));
 
 		await SendAsync(api, client => client.GetAsync("/path-level-parameters/widgets/w1?verbose=true"),
 			VerifyResponse(200, "application/json", "\"found\""));
@@ -31,7 +31,7 @@ public class RequestsShould
 	public async Task Bind_missing_optional_query_parameters_as_null()
 	{
 		var api = new Mock<PathLevelParameters.IDeleteWidgetHandler>();
-		api.Setup(a => a.DeleteWidget("w1", false, null, It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(PathLevelParameters.IDeleteWidgetHandler.DeleteWidgetResult.NoContent());
+		api.Setup(a => a.DeleteWidget("w1", false, null, It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(PathLevelParameters.IDeleteWidgetHandler.NoContent());
 
 		await SendAsync(api, client => client.DeleteAsync("/path-level-parameters/widgets/w1?verbose=false"),
 			VerifyResponse(204));
@@ -50,7 +50,7 @@ public class RequestsShould
 	public async Task Bind_base64_header_parameters()
 	{
 		var api = new Mock<Headers.IGetInfoHandler>();
-		api.Setup(a => a.GetInfo(new byte[] { 1, 2, 3 }, It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Headers.IGetInfoHandler.GetInfoResult.NoContent("ok"));
+		api.Setup(a => a.GetInfo(new byte[] { 1, 2, 3 }, It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(Headers.IGetInfoHandler.NoContent("ok"));
 
 		await SendAsync(api, client => client.SendAsync(new HttpRequestMessage(HttpMethod.Get, "/headers/info") { Headers = { { "X-Data", Convert.ToBase64String([1, 2, 3]) } } }),
 			VerifyResponse(204));
@@ -69,7 +69,7 @@ public class RequestsShould
 	public async Task Bind_a_discriminated_oneOf_body()
 	{
 		var api = new Mock<OneOf.IAddPetHandler>();
-		api.Setup(a => a.AddPet(It.Is<OneOf.SpecifiedPet>(p => p.Dog != null && p.Dog.Breed == "Shiba Inu"), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(OneOf.IAddPetHandler.AddPetResult.Ok());
+		api.Setup(a => a.AddPet(It.Is<OneOf.SpecifiedPet>(p => p.Dog != null && p.Dog.Breed == "Shiba Inu"), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(OneOf.IAddPetHandler.Ok());
 
 		await SendAsync(api, client => client.PostAsync("/one-of/pet", Json("""{ "petType": "dog", "bark": true, "breed": "Shiba Inu" }""")),
 			VerifyResponse(200));
@@ -105,19 +105,19 @@ public class RequestsShould
 	public async Task Route_each_HTTP_method_to_its_operation(string method)
 	{
 		var get = new Mock<HttpMethods.IGetItemHandler>();
-		get.Setup(a => a.GetItem("i1", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IGetItemHandler.GetItemResult.Ok("got"));
+		get.Setup(a => a.GetItem("i1", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IGetItemHandler.Ok("got"));
 		var put = new Mock<HttpMethods.IPutItemHandler>();
-		put.Setup(a => a.PutItem("i1", "body", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IPutItemHandler.PutItemResult.NoContent());
+		put.Setup(a => a.PutItem("i1", "body", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IPutItemHandler.NoContent());
 		var post = new Mock<HttpMethods.IPostItemHandler>();
-		post.Setup(a => a.PostItem("i1", "body", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IPostItemHandler.PostItemResult.NoContent());
+		post.Setup(a => a.PostItem("i1", "body", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IPostItemHandler.NoContent());
 		var delete = new Mock<HttpMethods.IDeleteItemHandler>();
-		delete.Setup(a => a.DeleteItem("i1", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IDeleteItemHandler.DeleteItemResult.NoContent());
+		delete.Setup(a => a.DeleteItem("i1", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IDeleteItemHandler.NoContent());
 		var patch = new Mock<HttpMethods.IPatchItemHandler>();
-		patch.Setup(a => a.PatchItem("i1", "body", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IPatchItemHandler.PatchItemResult.Ok("patched"));
+		patch.Setup(a => a.PatchItem("i1", "body", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IPatchItemHandler.Ok("patched"));
 		var head = new Mock<HttpMethods.IHeadItemHandler>();
-		head.Setup(a => a.HeadItem("i1", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IHeadItemHandler.HeadItemResult.Ok("3"));
+		head.Setup(a => a.HeadItem("i1", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IHeadItemHandler.Ok("3"));
 		var options = new Mock<HttpMethods.IOptionsItemHandler>();
-		options.Setup(a => a.OptionsItem("i1", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IOptionsItemHandler.OptionsItemResult.NoContent("GET, PUT"));
+		options.Setup(a => a.OptionsItem("i1", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpMethods.IOptionsItemHandler.NoContent("GET, PUT"));
 		Mock[] handlers = [get, put, post, delete, patch, head, options];
 
 		await SendAsync(handlers, client => client.SendAsync(new HttpRequestMessage(new HttpMethod(method), "/http-methods/items/i1")
@@ -135,7 +135,7 @@ public class RequestsShould
 	public async Task Route_TRACE_requests()
 	{
 		var api = new Mock<HttpTrace.ITraceItemsHandler>();
-		api.Setup(a => a.TraceItems(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpTrace.ITraceItemsHandler.TraceItemsResult.Ok("traced"));
+		api.Setup(a => a.TraceItems(It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(HttpTrace.ITraceItemsHandler.Ok("traced"));
 
 		await SendAsync(api, client => client.SendAsync(new HttpRequestMessage(HttpMethod.Trace, "/http-trace/items")),
 			VerifyResponse(200));

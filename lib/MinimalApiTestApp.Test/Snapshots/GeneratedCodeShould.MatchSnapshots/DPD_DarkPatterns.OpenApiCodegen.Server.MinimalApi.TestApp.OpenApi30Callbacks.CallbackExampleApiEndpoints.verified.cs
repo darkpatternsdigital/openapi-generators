@@ -22,7 +22,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbac
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "callbackUrl")] string callbackUrl,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostOpenapi30CallbacksStreamsHandler? __handler
-            ) => __handler is null ? IPostOpenapi30CallbacksStreamsHandler.PostOpenapi30CallbacksStreamsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostOpenapi30CallbacksStreams(callbackUrl, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPostOpenapi30CallbacksStreamsHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostOpenapi30CallbacksStreams(callbackUrl, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostOpenapi30CallbacksStreamsEndpoint, 201, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbacks.PostStreamsResponse), "application/json");
             
             return group;

@@ -24,7 +24,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart.UploadRequest uploadBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IUploadHandler? __handler
-            ) => __handler is null ? IUploadHandler.UploadResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.Upload(uploadBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IUploadHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.Upload(uploadBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(UploadEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-multipart.yml#/paths/~1fields/post
@@ -32,7 +32,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Multipart.PostFieldsRequest postFieldsBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostFieldsHandler? __handler
-            ) => __handler is null ? IPostFieldsHandler.PostFieldsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostFields(postFieldsBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPostFieldsHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostFields(postFieldsBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostFieldsEndpoint, 200, typeof(string), "application/json");
             
             return group;

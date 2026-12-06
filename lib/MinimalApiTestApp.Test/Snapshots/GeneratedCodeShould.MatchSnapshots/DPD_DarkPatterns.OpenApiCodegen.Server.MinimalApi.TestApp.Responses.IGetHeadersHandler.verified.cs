@@ -21,6 +21,22 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// OK
+        /// </summary>
+        public static GetHeadersResult Ok(string result,
+            string headerXRateLimit,
+            string headerXRequestId) =>
+            new GetHeadersResult(new GetHeadersResult.__BodyResult<string>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Rate-Limit", headerXRateLimit),
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Request-Id", headerXRequestId), });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetHeadersResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetHeadersResult(result, headers);
+
         public readonly struct GetHeadersResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,7 +51,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetHeadersResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
             {
                 public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
                 {
@@ -54,7 +70,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
                 }
             }
 
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
                 private readonly string mediaType;
@@ -87,25 +103,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
                 }
             }
 
-            private GetHeadersResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetHeadersResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new __HeaderResult(result, headers);
             }
-            
-            /// <summary>
-            /// OK
-            /// </summary>
-            public static GetHeadersResult Ok(string result,
-                string headerXRateLimit,
-                string headerXRequestId) =>
-                new GetHeadersResult(new __BodyResult<string>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Rate-Limit", headerXRateLimit),
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Request-Id", headerXRequestId), });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetHeadersResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetHeadersResult(result, headers);
         }
     }
 }

@@ -21,6 +21,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Servers
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// The things
+        /// </summary>
+        public static ListOtherThingsResult Ok(global::System.Collections.Generic.IEnumerable<string> result) =>
+            new ListOtherThingsResult(new ListOtherThingsResult.__BodyResult<global::System.Collections.Generic.IEnumerable<string>>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static ListOtherThingsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new ListOtherThingsResult(result, headers);
+
         public readonly struct ListOtherThingsResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,7 +47,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Servers
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("ListOtherThingsResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
             {
                 public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
                 {
@@ -54,7 +66,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Servers
                 }
             }
 
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
                 private readonly string mediaType;
@@ -87,21 +99,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Servers
                 }
             }
 
-            private ListOtherThingsResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal ListOtherThingsResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new __HeaderResult(result, headers);
             }
-            
-            /// <summary>
-            /// The things
-            /// </summary>
-            public static ListOtherThingsResult Ok(global::System.Collections.Generic.IEnumerable<string> result) =>
-                new ListOtherThingsResult(new __BodyResult<global::System.Collections.Generic.IEnumerable<string>>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static ListOtherThingsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new ListOtherThingsResult(result, headers);
         }
     }
 }

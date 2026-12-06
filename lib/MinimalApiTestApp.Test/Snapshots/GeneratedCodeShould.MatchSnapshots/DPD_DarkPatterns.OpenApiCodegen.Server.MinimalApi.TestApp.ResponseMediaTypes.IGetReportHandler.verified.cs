@@ -21,6 +21,36 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTyp
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// The report, in the requested format
+        /// </summary>
+        public static GetReportResult ApplicationJsonOk(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTypes.Report result) =>
+            new GetReportResult(new GetReportResult.__BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTypes.Report>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+        /// <summary>
+        /// The report, in the requested format
+        /// </summary>
+        public static GetReportResult TextPlainOk(string result) =>
+            new GetReportResult(new GetReportResult.__BodyResult<string>(200, "text/plain", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+        /// <summary>
+        /// The report, in the requested format
+        /// </summary>
+        public static GetReportResult ApplicationOctetStreamOk(global::System.IO.Stream result) =>
+            new GetReportResult(new GetReportResult.__BodyResult<global::System.IO.Stream>(200, "application/octet-stream", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+        /// <summary>
+        /// No report yet
+        /// </summary>
+        public static GetReportResult NoContent() =>
+            new GetReportResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(204), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetReportResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetReportResult(result, headers);
+
         public readonly struct GetReportResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,7 +65,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTyp
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetReportResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __HeaderResult : global::Microsoft.AspNetCore.Http.IResult
             {
                 public __HeaderResult(global::Microsoft.AspNetCore.Http.IResult original, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> headers)
                 {
@@ -54,7 +84,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTyp
                 }
             }
 
-            private sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
+            internal sealed class __BodyResult<T> : global::Microsoft.AspNetCore.Http.IResult
             {
                 private readonly int statusCode;
                 private readonly string mediaType;
@@ -87,39 +117,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTyp
                 }
             }
 
-            private GetReportResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetReportResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new __HeaderResult(result, headers);
             }
-            
-            /// <summary>
-            /// The report, in the requested format
-            /// </summary>
-            public static GetReportResult ApplicationJsonOk(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTypes.Report result) =>
-                new GetReportResult(new __BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTypes.Report>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
-            /// <summary>
-            /// The report, in the requested format
-            /// </summary>
-            public static GetReportResult TextPlainOk(string result) =>
-                new GetReportResult(new __BodyResult<string>(200, "text/plain", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
-            /// <summary>
-            /// The report, in the requested format
-            /// </summary>
-            public static GetReportResult ApplicationOctetStreamOk(global::System.IO.Stream result) =>
-                new GetReportResult(new __BodyResult<global::System.IO.Stream>(200, "application/octet-stream", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
-            /// <summary>
-            /// No report yet
-            /// </summary>
-            public static GetReportResult NoContent() =>
-                new GetReportResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(204), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetReportResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetReportResult(result, headers);
+            public static implicit operator GetReportResult(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTypes.Report result) => ApplicationJsonOk(result);
+            public static implicit operator GetReportResult(string result) => TextPlainOk(result);
+            public static implicit operator GetReportResult(global::System.IO.Stream result) => ApplicationOctetStreamOk(result);
         }
     }
 }

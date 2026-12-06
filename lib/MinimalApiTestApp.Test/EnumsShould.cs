@@ -18,7 +18,7 @@ public class EnumsShould
 	{
 		var api = new Mock<Enum.IPlayRockPaperScissorsQueryHandler>();
 		api.Setup(a => a.PlayRockPaperScissorsQuery(Enum.Option.Rock, Enum.Option.Scissors, It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
-			.ReturnsAsync(Enum.IPlayRockPaperScissorsQueryHandler.PlayRockPaperScissorsQueryResult.Ok(Enum.PlayRockPaperScissorsQueryResponse.Player1));
+			.ReturnsAsync(Enum.IPlayRockPaperScissorsQueryHandler.Ok(Enum.PlayRockPaperScissorsQueryResponse.Player1));
 
 		await SendAsync(api, client => client.GetAsync("/enum/rock-paper-scissors-query?player1=rock&player2=scissors"),
 			VerifyResponse(200, "application/json", "\"player1\""));
@@ -29,7 +29,7 @@ public class EnumsShould
 	{
 		var api = new Mock<Enum.IDifficultQueryStringEnumHandler>();
 		api.Setup(a => a.DifficultQueryStringEnum(Enum.DifficultQueryStringEnumEnum.PlayerOne, It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
-			.ReturnsAsync(Enum.IDifficultQueryStringEnumHandler.DifficultQueryStringEnumResult.Ok("ok"));
+			.ReturnsAsync(Enum.IDifficultQueryStringEnumHandler.Ok("ok"));
 
 		await SendAsync(api, client => client.GetAsync("/enum/difficult-enum?enum=player%20one"),
 			VerifyResponse(200));
@@ -53,7 +53,7 @@ public class EnumsShould
 	{
 		var api = new Mock<Enum.IPlayRockPaperScissorsHandler>();
 		api.Setup(a => a.PlayRockPaperScissors(new(Enum.Option.Paper, Enum.Option.Rock), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
-			.ReturnsAsync(Enum.IPlayRockPaperScissorsHandler.PlayRockPaperScissorsResult.Ok(Enum.PlayRockPaperScissorsResponse.Player1));
+			.ReturnsAsync(Enum.IPlayRockPaperScissorsHandler.Ok(Enum.PlayRockPaperScissorsResponse.Player1));
 
 		await SendAsync(api, client => client.PostAsync("/enum/rock-paper-scissors", new StringContent("""{ "player1": "paper", "player2": "rock" }""", Encoding.UTF8, "application/json")),
 			VerifyResponse(200, "application/json", "\"player1\""));

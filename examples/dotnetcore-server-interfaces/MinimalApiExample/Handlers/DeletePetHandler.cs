@@ -9,6 +9,6 @@ public class DeletePetHandler(PetStore store) : IDeletePetHandler
 {
 	public async Task<IDeletePetHandler.DeletePetResult> DeletePet(long id, HttpContext httpContext, CancellationToken cancellationToken) =>
 		store.Remove(id)
-			? IDeletePetHandler.DeletePetResult.NoContent()
-			: IDeletePetHandler.DeletePetResult.OtherStatusCode(StatusCodes.Status404NotFound, new Error(404, $"No pet {id}"));
+			? IDeletePetHandler.NoContent()
+			: IDeletePetHandler.OtherStatusCode(StatusCodes.Status404NotFound, new Error(404, $"No pet {id}"));
 }

@@ -50,7 +50,7 @@ public class FindPetsHandler(PetStore store) : IFindPetsHandler
 	public async Task<IFindPetsHandler.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit, HttpContext httpContext, CancellationToken cancellationToken)
 	{
 		var pets = store.Find(tags?.Value ?? [], limit is { Value: var max } ? max : int.MaxValue);
-		return IFindPetsHandler.FindPetsResult.Ok(pets);
+		return IFindPetsHandler.Ok(pets);
 	}
 }
 ```
@@ -91,8 +91,9 @@ The `Map…Api` method returns the document's `RouteGroupBuilder`.
 ## Results
 
 Each operation's **result type** is nested in its handler interface, such as
-`IFindPetsHandler.FindPetsResult`. It implements `IResult`, and has a factory
-method for each documented response, named from the response's key:
+`IFindPetsHandler.FindPetsResult`, and implements `IResult`. The handler
+interface has a static factory method for each documented response, such as
+`IFindPetsHandler.Ok(pets)`, named from the response's key:
 
 | Response key | Factory method |
 | :----------- | :------------- |
@@ -105,6 +106,12 @@ media type first: `TextPlainOk(…)` and `ApplicationJsonOk(…)`. A response
 without a body takes no body argument, and each response header adds a `string`
 argument after the body.
 
+When no other status code response has a body of the same type, and the response
+has no headers, its body converts implicitly to the result, so a handler can
+return the body itself, as `FindPetByIdHandler` below does with `pet`. C# doesn't
+allow conversions from interfaces, so array bodies, which are `IEnumerable<T>`,
+need the factory.
+
 To return a status code the document doesn't list, use `OtherStatusCode` when the
 operation has a `default` response:
 
@@ -115,17 +122,17 @@ public class FindPetByIdHandler(PetStore store) : IFindPetByIdHandler
 {
 	public async Task<IFindPetByIdHandler.FindPetByIdResult> FindPetById(long id, HttpContext httpContext, CancellationToken cancellationToken) =>
 		store.Get(id) is { } pet
-			? IFindPetByIdHandler.FindPetByIdResult.Ok(pet)
+			? pet
 			// The document doesn't list 404, but its default response covers any status code
-			: IFindPetByIdHandler.FindPetByIdResult.OtherStatusCode(StatusCodes.Status404NotFound, new Error(404, $"No pet {id}"));
+			: IFindPetByIdHandler.OtherStatusCode(StatusCodes.Status404NotFound, new Error(404, $"No pet {id}"));
 }
 ```
 <sup><a href='/examples/dotnetcore-server-interfaces/MinimalApiExample/Handlers/FindPetByIdHandler.cs#L8-L17' title='Snippet source file'>snippet source</a> | <a href='#snippet-minimal-api-other-status-code' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Otherwise, use `Unsafe`, which takes any `IResult`, such as
-`IFindPetByIdHandler.FindPetByIdResult.Unsafe(Results.NotFound())`. Like MVC's `…ActionResult`, the
-result type has `Headers` and `UnderlyingResult` for tests.
+`IFindPetByIdHandler.Unsafe(Results.NotFound())`. Like MVC's `…ActionResult`,
+the result type has `Headers` and `UnderlyingResult` for tests.
 
 ## Optional values
 

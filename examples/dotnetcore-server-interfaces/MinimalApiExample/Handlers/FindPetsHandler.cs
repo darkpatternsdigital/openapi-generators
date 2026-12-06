@@ -13,7 +13,7 @@ public class FindPetsHandler(PetStore store) : IFindPetsHandler
 	public async Task<IFindPetsHandler.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit, HttpContext httpContext, CancellationToken cancellationToken)
 	{
 		var pets = store.Find(tags?.Value ?? [], limit is { Value: var max } ? max : int.MaxValue);
-		return IFindPetsHandler.FindPetsResult.Ok(pets);
+		return IFindPetsHandler.Ok(pets);
 	}
 }
 // end-snippet

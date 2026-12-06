@@ -23,7 +23,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTyp
             var GetReportEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/response-media-types/report", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetReportHandler? __handler
-            ) => __handler is null ? IGetReportHandler.GetReportResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetReport(__httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetReportHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetReport(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetReportEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ResponseMediaTypes.Report), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetReportEndpoint, 200, typeof(string), "text/plain");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetReportEndpoint, 200, typeof(global::System.IO.Stream), "application/octet-stream");

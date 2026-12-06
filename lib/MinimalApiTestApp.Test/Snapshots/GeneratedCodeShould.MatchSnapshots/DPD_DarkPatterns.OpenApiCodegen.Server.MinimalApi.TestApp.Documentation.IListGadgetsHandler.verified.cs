@@ -31,6 +31,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// The gadgets
+        /// </summary>
+        public static ListGadgetsResult Ok(global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation.Gadget> result) =>
+            new ListGadgetsResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation.Gadget>>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static ListGadgetsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new ListGadgetsResult(result, headers);
+
         public readonly struct ListGadgetsResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -45,21 +57,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("ListGadgetsResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private ListGadgetsResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal ListGadgetsResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// The gadgets
-            /// </summary>
-            public static ListGadgetsResult Ok(global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation.Gadget> result) =>
-                new ListGadgetsResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation.Gadget>>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static ListGadgetsResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new ListGadgetsResult(result, headers);
         }
     }
 }

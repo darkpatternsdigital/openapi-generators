@@ -29,6 +29,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// Received
+        /// </summary>
+        public static GetQueryAndHeaderTypesResult NoContent() =>
+            new GetQueryAndHeaderTypesResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(204), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetQueryAndHeaderTypesResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetQueryAndHeaderTypesResult(result, headers);
+
         public readonly struct GetQueryAndHeaderTypesResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -43,21 +55,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.FormAndCookieTyp
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetQueryAndHeaderTypesResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private GetQueryAndHeaderTypesResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetQueryAndHeaderTypesResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// Received
-            /// </summary>
-            public static GetQueryAndHeaderTypesResult NoContent() =>
-                new GetQueryAndHeaderTypesResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(204), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetQueryAndHeaderTypesResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetQueryAndHeaderTypesResult(result, headers);
         }
     }
 }

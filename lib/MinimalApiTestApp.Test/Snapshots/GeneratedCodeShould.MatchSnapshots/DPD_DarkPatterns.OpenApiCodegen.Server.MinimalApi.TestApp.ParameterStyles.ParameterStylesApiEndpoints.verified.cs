@@ -24,7 +24,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "ids")] global::System.Collections.Generic.IEnumerable<int> ids,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetFormExplodeHandler? __handler
-            ) => __handler is null ? IGetFormExplodeHandler.GetFormExplodeResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFormExplode(ids, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetFormExplodeHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFormExplode(ids, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetFormExplodeEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<int>), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1query~1form-no-explode/get
@@ -32,7 +32,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "ids")] global::System.Collections.Generic.IEnumerable<int> ids,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetFormNoExplodeHandler? __handler
-            ) => __handler is null ? IGetFormNoExplodeHandler.GetFormNoExplodeResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFormNoExplode(ids, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetFormNoExplodeHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFormNoExplode(ids, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetFormNoExplodeEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<int>), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1query~1space-delimited/get
@@ -40,7 +40,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "ids")] global::System.Collections.Generic.IEnumerable<int> ids,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetSpaceDelimitedHandler? __handler
-            ) => __handler is null ? IGetSpaceDelimitedHandler.GetSpaceDelimitedResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetSpaceDelimited(ids, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetSpaceDelimitedHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetSpaceDelimited(ids, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetSpaceDelimitedEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<int>), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1query~1pipe-delimited/get
@@ -48,7 +48,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "ids")] global::System.Collections.Generic.IEnumerable<int> ids,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetPipeDelimitedHandler? __handler
-            ) => __handler is null ? IGetPipeDelimitedHandler.GetPipeDelimitedResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPipeDelimited(ids, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetPipeDelimitedHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPipeDelimited(ids, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetPipeDelimitedEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<int>), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1query~1deep-object/get
@@ -56,7 +56,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "filter")] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter filter,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetDeepObjectHandler? __handler
-            ) => __handler is null ? IGetDeepObjectHandler.GetDeepObjectResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetDeepObject(filter, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetDeepObjectHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetDeepObject(filter, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetDeepObjectEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1query~1form-object/get
@@ -64,7 +64,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "filter")] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter filter,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetFormObjectHandler? __handler
-            ) => __handler is null ? IGetFormObjectHandler.GetFormObjectResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFormObject(filter, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetFormObjectHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFormObject(filter, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetFormObjectEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1query~1allow-empty-value/get
@@ -72,7 +72,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "search")] string search,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetAllowEmptyValueHandler? __handler
-            ) => __handler is null ? IGetAllowEmptyValueHandler.GetAllowEmptyValueResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAllowEmptyValue(search, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetAllowEmptyValueHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAllowEmptyValue(search, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetAllowEmptyValueEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1query~1allow-reserved/get
@@ -80,7 +80,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "path")] string path,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetAllowReservedHandler? __handler
-            ) => __handler is null ? IGetAllowReservedHandler.GetAllowReservedResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAllowReserved(path, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetAllowReservedHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAllowReserved(path, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetAllowReservedEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1query~1content/get
@@ -88,7 +88,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "filter")] object filter,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetContentParameterHandler? __handler
-            ) => __handler is null ? IGetContentParameterHandler.GetContentParameterResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetContentParameter(filter, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetContentParameterHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetContentParameter(filter, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetContentParameterEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1header~1simple/get
@@ -96,7 +96,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "X-Ids")] global::System.Collections.Generic.IEnumerable<int> xIds,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetHeaderArrayHandler? __handler
-            ) => __handler is null ? IGetHeaderArrayHandler.GetHeaderArrayResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetHeaderArray(xIds, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetHeaderArrayHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetHeaderArray(xIds, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetHeaderArrayEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<int>), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1path~1simple~1{ids}/get
@@ -104,7 +104,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "ids")] global::System.Collections.Generic.IEnumerable<int> ids,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetPathSimpleArrayHandler? __handler
-            ) => __handler is null ? IGetPathSimpleArrayHandler.GetPathSimpleArrayResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPathSimpleArray(ids, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetPathSimpleArrayHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPathSimpleArray(ids, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetPathSimpleArrayEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<int>), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1path~1label~1{id}/get
@@ -112,7 +112,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "id")] int id,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetPathLabelHandler? __handler
-            ) => __handler is null ? IGetPathLabelHandler.GetPathLabelResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPathLabel(id, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetPathLabelHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPathLabel(id, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetPathLabelEndpoint, 200, typeof(int), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-parameter-styles.yml#/paths/~1path~1matrix~1{id}/get
@@ -120,7 +120,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "id")] int id,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetPathMatrixHandler? __handler
-            ) => __handler is null ? IGetPathMatrixHandler.GetPathMatrixResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPathMatrix(id, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetPathMatrixHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPathMatrix(id, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetPathMatrixEndpoint, 200, typeof(int), "application/json");
             
             return group;

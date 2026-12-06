@@ -23,7 +23,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.CSharpNameOverri
             var GetTreeEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/csharp-name-override/tree", new[] { "POST" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetTreeHandler? __handler
-            ) => __handler is null ? IGetTreeHandler.GetTreeResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetTree(__httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetTreeHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetTree(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetTreeEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.CSharpNameOverride.TreeNode), "application/json");
             
             return group;

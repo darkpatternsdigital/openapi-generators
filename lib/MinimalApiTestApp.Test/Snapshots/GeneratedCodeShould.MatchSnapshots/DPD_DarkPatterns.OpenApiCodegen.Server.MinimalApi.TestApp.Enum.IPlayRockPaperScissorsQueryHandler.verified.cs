@@ -25,6 +25,24 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// One player won
+        /// </summary>
+        public static PlayRockPaperScissorsQueryResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.PlayRockPaperScissorsQueryResponse result) =>
+            new PlayRockPaperScissorsQueryResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.PlayRockPaperScissorsQueryResponse>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+        /// <summary>
+        /// Tie
+        /// </summary>
+        public static PlayRockPaperScissorsQueryResult Conflict() =>
+            new PlayRockPaperScissorsQueryResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(409), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static PlayRockPaperScissorsQueryResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new PlayRockPaperScissorsQueryResult(result, headers);
+
         public readonly struct PlayRockPaperScissorsQueryResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -39,27 +57,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("PlayRockPaperScissorsQueryResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private PlayRockPaperScissorsQueryResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal PlayRockPaperScissorsQueryResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// One player won
-            /// </summary>
-            public static PlayRockPaperScissorsQueryResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.PlayRockPaperScissorsQueryResponse result) =>
-                new PlayRockPaperScissorsQueryResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.PlayRockPaperScissorsQueryResponse>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
-            /// <summary>
-            /// Tie
-            /// </summary>
-            public static PlayRockPaperScissorsQueryResult Conflict() =>
-                new PlayRockPaperScissorsQueryResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(409), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static PlayRockPaperScissorsQueryResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new PlayRockPaperScissorsQueryResult(result, headers);
+            public static implicit operator PlayRockPaperScissorsQueryResult(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Enum.PlayRockPaperScissorsQueryResponse result) => Ok(result);
         }
     }
 }

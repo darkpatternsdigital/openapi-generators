@@ -23,14 +23,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Servers
             var ListThingsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/servers/things", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IListThingsHandler? __handler
-            ) => __handler is null ? IListThingsHandler.ListThingsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.ListThings(__httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IListThingsHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.ListThings(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(ListThingsEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<string>), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-servers.yml#/paths/~1other-things/get
             var ListOtherThingsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/servers/other-things", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IListOtherThingsHandler? __handler
-            ) => __handler is null ? IListOtherThingsHandler.ListOtherThingsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.ListOtherThings(__httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IListOtherThingsHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.ListOtherThings(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(ListOtherThingsEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<string>), "application/json");
             
             return group;

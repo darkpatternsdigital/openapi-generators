@@ -21,6 +21,40 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// OK
+        /// </summary>
+        public static GetRangesResult Ok(string result) =>
+            new GetRangesResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<string>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+        /// <summary>
+        /// Any other success
+        /// </summary>
+        /// <param name="statusCode">A status code from 200 to 299</param>
+        public static GetRangesResult Successful(int statusCode, string result)
+        {
+            if (statusCode / 100 != 2)
+                throw new global::System.ArgumentOutOfRangeException(nameof(statusCode));
+            return new GetRangesResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<string>(statusCode, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        }
+        
+        /// <summary>
+        /// Any client error
+        /// </summary>
+        /// <param name="statusCode">A status code from 400 to 499</param>
+        public static GetRangesResult ClientError(int statusCode, string result)
+        {
+            if (statusCode / 100 != 4)
+                throw new global::System.ArgumentOutOfRangeException(nameof(statusCode));
+            return new GetRangesResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<string>(statusCode, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        }
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetRangesResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetRangesResult(result, headers);
+
         public readonly struct GetRangesResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,43 +69,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetRangesResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private GetRangesResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetRangesResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// OK
-            /// </summary>
-            public static GetRangesResult Ok(string result) =>
-                new GetRangesResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<string>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
-            /// <summary>
-            /// Any other success
-            /// </summary>
-            /// <param name="statusCode">A status code from 200 to 299</param>
-            public static GetRangesResult Successful(int statusCode, string result)
-            {
-                if (statusCode / 100 != 2)
-                    throw new global::System.ArgumentOutOfRangeException(nameof(statusCode));
-                return new GetRangesResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<string>(statusCode, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            }
-            
-            /// <summary>
-            /// Any client error
-            /// </summary>
-            /// <param name="statusCode">A status code from 400 to 499</param>
-            public static GetRangesResult ClientError(int statusCode, string result)
-            {
-                if (statusCode / 100 != 4)
-                    throw new global::System.ArgumentOutOfRangeException(nameof(statusCode));
-                return new GetRangesResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<string>(statusCode, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            }
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetRangesResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetRangesResult(result, headers);
+            public static implicit operator GetRangesResult(string result) => Ok(result);
         }
     }
 }

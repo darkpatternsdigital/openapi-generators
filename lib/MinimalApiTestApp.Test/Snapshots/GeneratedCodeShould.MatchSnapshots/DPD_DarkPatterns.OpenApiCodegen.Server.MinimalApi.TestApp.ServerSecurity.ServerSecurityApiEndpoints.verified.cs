@@ -21,107 +21,107 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1document-level/get
             var GetDocumentLevelEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/document-level", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetDocumentLevelHandler? __handler
-            ) => __handler is null ? IGetDocumentLevelHandler.GetDocumentLevelResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetDocumentLevel(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetDocumentLevelHandler.GetDocumentLevelResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetDocumentLevel(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetDocumentLevelEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetDocumentLevelEndpoint, "HeaderKey");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1public/get
             var GetPublicEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/public", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetPublicHandler? __handler
-            ) => __handler is null ? IGetPublicHandler.GetPublicResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPublic(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetPublicHandler.GetPublicResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPublic(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetPublicEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1query-key/get
             var GetQueryKeyEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/query-key", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetQueryKeyHandler? __handler
-            ) => __handler is null ? IGetQueryKeyHandler.GetQueryKeyResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetQueryKey(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetQueryKeyHandler.GetQueryKeyResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetQueryKey(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetQueryKeyEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetQueryKeyEndpoint, "QueryKey");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1api-key-scopes/get
             var GetApiKeyScopesEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/api-key-scopes", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetApiKeyScopesHandler? __handler
-            ) => __handler is null ? IGetApiKeyScopesHandler.GetApiKeyScopesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetApiKeyScopes(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetApiKeyScopesHandler.GetApiKeyScopesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetApiKeyScopes(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetApiKeyScopesEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetApiKeyScopesEndpoint, "QueryKey");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1cookie-key/get
             var GetCookieKeyEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/cookie-key", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetCookieKeyHandler? __handler
-            ) => __handler is null ? IGetCookieKeyHandler.GetCookieKeyResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetCookieKey(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetCookieKeyHandler.GetCookieKeyResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetCookieKey(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetCookieKeyEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetCookieKeyEndpoint, "CookieKey");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1basic/get
             var GetBasicEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/basic", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetBasicHandler? __handler
-            ) => __handler is null ? IGetBasicHandler.GetBasicResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetBasic(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetBasicHandler.GetBasicResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetBasic(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetBasicEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetBasicEndpoint, "Basic");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1bearer/get
             var GetBearerEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/bearer", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetBearerHandler? __handler
-            ) => __handler is null ? IGetBearerHandler.GetBearerResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetBearer(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetBearerHandler.GetBearerResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetBearer(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetBearerEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetBearerEndpoint, "Bearer");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1open-id-connect/get
             var GetOpenIdConnectEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/open-id-connect", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetOpenIdConnectHandler? __handler
-            ) => __handler is null ? IGetOpenIdConnectHandler.GetOpenIdConnectResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOpenIdConnect(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetOpenIdConnectHandler.GetOpenIdConnectResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOpenIdConnect(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetOpenIdConnectEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetOpenIdConnectEndpoint, "Oidc");
             global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetOpenIdConnectEndpoint, endpoints.ServiceProvider, "[{\u0022Oidc\u0022:[\u0022read\u0022]}]");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1oauth-scopes/get
             var GetOAuthScopesEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/oauth-scopes", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetOAuthScopesHandler? __handler
-            ) => __handler is null ? IGetOAuthScopesHandler.GetOAuthScopesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOAuthScopes(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetOAuthScopesHandler.GetOAuthScopesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOAuthScopes(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetOAuthScopesEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetOAuthScopesEndpoint, "OAuth");
             global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetOAuthScopesEndpoint, endpoints.ServiceProvider, "[{\u0022OAuth\u0022:[\u0022write\u0022]}]");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1all-of/get
             var GetAllOfEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/all-of", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetAllOfHandler? __handler
-            ) => __handler is null ? IGetAllOfHandler.GetAllOfResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAllOf(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetAllOfHandler.GetAllOfResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAllOf(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetAllOfEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetAllOfEndpoint, "HeaderKey");
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetAllOfEndpoint, "QueryKey");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1any-of/get
             var GetAnyOfEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/any-of", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetAnyOfHandler? __handler
-            ) => __handler is null ? IGetAnyOfHandler.GetAnyOfResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAnyOf(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetAnyOfHandler.GetAnyOfResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAnyOf(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetAnyOfEndpoint, 204);
             global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetAnyOfEndpoint, endpoints.ServiceProvider, "[{\u0022HeaderKey\u0022:[]},{\u0022QueryKey\u0022:[]}]");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1duplicate-requirements/get
             var GetDuplicateRequirementsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/duplicate-requirements", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetDuplicateRequirementsHandler? __handler
-            ) => __handler is null ? IGetDuplicateRequirementsHandler.GetDuplicateRequirementsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetDuplicateRequirements(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetDuplicateRequirementsHandler.GetDuplicateRequirementsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetDuplicateRequirements(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetDuplicateRequirementsEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetDuplicateRequirementsEndpoint, "QueryKey");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1oauth-alternatives/get
             var GetOAuthAlternativesEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/oauth-alternatives", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetOAuthAlternativesHandler? __handler
-            ) => __handler is null ? IGetOAuthAlternativesHandler.GetOAuthAlternativesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOAuthAlternatives(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetOAuthAlternativesHandler.GetOAuthAlternativesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOAuthAlternatives(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetOAuthAlternativesEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetOAuthAlternativesEndpoint, "OAuth");
             global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetOAuthAlternativesEndpoint, endpoints.ServiceProvider, "[{\u0022OAuth\u0022:[\u0022read\u0022]},{\u0022OAuth\u0022:[\u0022write\u0022]}]");

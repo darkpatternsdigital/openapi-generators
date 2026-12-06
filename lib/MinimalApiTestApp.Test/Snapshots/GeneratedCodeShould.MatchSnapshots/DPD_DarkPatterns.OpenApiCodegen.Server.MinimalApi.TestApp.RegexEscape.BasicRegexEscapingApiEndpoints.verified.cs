@@ -22,9 +22,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RegexEscape
             // Generated from operation: ../../schemas/regex-escape.yaml#/paths/~1/post
             var TestForRegexEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/regex-escape/", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody, global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("testForRegexBody"), global::System.ComponentModel.DataAnnotations.RegularExpression(@".*""foo"".*")] string testForRegexBody,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] ITestForRegexHandler? __handler
-            ) => __handler is null ? ITestForRegexHandler.TestForRegexResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.TestForRegex(testForRegexBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? ITestForRegexHandler.TestForRegexResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.TestForRegex(testForRegexBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(TestForRegexEndpoint, typeof(string), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(TestForRegexEndpoint, 200);
             

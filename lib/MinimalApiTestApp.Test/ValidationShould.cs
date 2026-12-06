@@ -47,7 +47,7 @@ public class ValidationShould
 	{
 		var api = new Mock<IGetNumbersHandler>();
 		api.Setup(a => a.GetNumbers(It.IsAny<IOptional<int>>(), It.IsAny<IOptional<int>>(), It.IsAny<IOptional<int>>(), It.IsAny<IOptional<int>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
-			.ReturnsAsync(IGetNumbersHandler.GetNumbersResult.NoContent());
+			.ReturnsAsync(IGetNumbersHandler.NoContent());
 
 		await SendAsync(api, client => client.GetAsync("/validation/numbers?" + query), VerifyResponse(expectedStatusCode));
 	}
@@ -59,7 +59,7 @@ public class ValidationShould
 	public async Task Validate_required_parameters(string id, bool valid)
 	{
 		var api = new Mock<ValidationMinMax.IGetColorHandler>();
-		api.Setup(a => a.GetColor(It.IsAny<long>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(ValidationMinMax.IGetColorHandler.GetColorResult.Ok("red"));
+		api.Setup(a => a.GetColor(It.IsAny<long>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(ValidationMinMax.IGetColorHandler.Ok("red"));
 
 		await SendAsync(api, client => client.GetAsync("/validation-min-max/colors?id=" + id), VerifyResponse(valid || !Validates ? 200 : 400));
 	}
@@ -72,7 +72,7 @@ public class ValidationShould
 	public async Task Validate_array_bodies(string json, int expectedStatusCode)
 	{
 		var api = new Mock<IPostArrayHandler>();
-		api.Setup(a => a.PostArray(It.IsAny<IEnumerable<string>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IPostArrayHandler.PostArrayResult.NoContent());
+		api.Setup(a => a.PostArray(It.IsAny<IEnumerable<string>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IPostArrayHandler.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation/arrays", Json(json)), VerifyResponse(expectedStatusCode));
 	}
@@ -84,7 +84,7 @@ public class ValidationShould
 	public async Task Validate_object_bodies(string json, int expectedStatusCode)
 	{
 		var api = new Mock<IPostObjectHandler>();
-		api.Setup(a => a.PostObject(It.IsAny<Dictionary<string, string>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IPostObjectHandler.PostObjectResult.NoContent());
+		api.Setup(a => a.PostObject(It.IsAny<Dictionary<string, string>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IPostObjectHandler.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation/objects", Json(json)), VerifyResponse(expectedStatusCode));
 	}
@@ -99,7 +99,7 @@ public class ValidationShould
 	public async Task Validate_model_properties(string json, int expectedStatusCode)
 	{
 		var api = new Mock<IPostPropertiesHandler>();
-		api.Setup(a => a.PostProperties(It.IsAny<Measurements>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IPostPropertiesHandler.PostPropertiesResult.NoContent());
+		api.Setup(a => a.PostProperties(It.IsAny<Measurements>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(IPostPropertiesHandler.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation/properties", Json(json)), VerifyResponse(expectedStatusCode));
 	}
@@ -113,7 +113,7 @@ public class ValidationShould
 	public async Task Validate_optional_model_properties(string json, int expectedStatusCode)
 	{
 		var api = new Mock<ValidationOptional.IPostJsonHandler>();
-		api.Setup(a => a.PostJson(It.IsAny<ValidationOptional.OptionalValues>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(ValidationOptional.IPostJsonHandler.PostJsonResult.NoContent());
+		api.Setup(a => a.PostJson(It.IsAny<ValidationOptional.OptionalValues>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(ValidationOptional.IPostJsonHandler.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation-optional/json", Json(json)), VerifyResponse(expectedStatusCode));
 	}
@@ -126,7 +126,7 @@ public class ValidationShould
 	{
 		var api = new Mock<ValidationOptional.IPostFormHandler>();
 		api.Setup(a => a.PostForm(It.IsAny<IOptional<string>>(), It.IsAny<IOptional<string>>(), It.IsAny<IOptional<int>>(), It.IsAny<IOptional<string?>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
-			.ReturnsAsync(ValidationOptional.IPostFormHandler.PostFormResult.NoContent());
+			.ReturnsAsync(ValidationOptional.IPostFormHandler.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation-optional/form", new FormUrlEncodedContent(new Dictionary<string, string> { ["name"] = name })), VerifyResponse(expectedStatusCode));
 	}

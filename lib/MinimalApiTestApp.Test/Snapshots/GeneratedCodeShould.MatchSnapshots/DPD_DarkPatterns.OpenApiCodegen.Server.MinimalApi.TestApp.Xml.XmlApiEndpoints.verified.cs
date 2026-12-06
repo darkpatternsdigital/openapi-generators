@@ -22,9 +22,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml
             // Generated from operation: ../../schemas/oas-server-xml.yml#/paths/~1books/post
             var AddBookEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/xml/books", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book addBookBody,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IAddBookHandler? __handler
-            ) => __handler is null ? IAddBookHandler.AddBookResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.AddBook(addBookBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IAddBookHandler.AddBookResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.AddBook(addBookBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(AddBookEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book), false, "application/xml");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(AddBookEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Xml.Book), "application/xml");
             

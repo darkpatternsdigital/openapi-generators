@@ -23,9 +23,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.CookieParameters
             var GetSessionEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/cookie-parameters/session", new[] { "GET" }, static async (
                 [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromCookieValue(Name = "sessionId", Required = true)] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<string> sessionId,
                 [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromCookieValue(Name = "theme")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<string> theme,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetSessionHandler? __handler
-            ) => __handler is null ? IGetSessionHandler.GetSessionResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetSession(sessionId.Value, theme.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(theme.Value) : null, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetSessionHandler.GetSessionResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetSession(sessionId.Value, theme.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(theme.Value) : null, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetSessionEndpoint, 200, typeof(string), "application/json");
             
             return group;

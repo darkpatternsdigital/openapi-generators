@@ -21,53 +21,53 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
             
             // Generated from operation: ../../schemas/oas-server-request-bodies.yml#/paths/~1text/post
             var PostTextEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/request-bodies/text", new[] { "POST" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostTextHandler? __handler
-            ) => __handler is null ? IPostTextHandler.PostTextResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : __httpRequest.ContentType == null ? IPostTextHandler.PostTextResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(415)) : await __handler.PostText(await new global::System.IO.StreamReader(__httpRequest.Body).ReadToEndAsync(), __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IPostTextHandler.PostTextResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : __httpContext.Request.ContentType == null ? IPostTextHandler.PostTextResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(415)) : await __handler.PostText(await new global::System.IO.StreamReader(__httpContext.Request.Body).ReadToEndAsync(), __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostTextEndpoint, typeof(string), false, "text/plain");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostTextEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-request-bodies.yml#/paths/~1binary/post
             var PostBinaryEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/request-bodies/binary", new[] { "POST" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostBinaryHandler? __handler
-            ) => __handler is null ? IPostBinaryHandler.PostBinaryResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : __httpRequest.ContentType == null ? IPostBinaryHandler.PostBinaryResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(415)) : await __handler.PostBinary(__httpRequest.Body, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IPostBinaryHandler.PostBinaryResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : __httpContext.Request.ContentType == null ? IPostBinaryHandler.PostBinaryResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(415)) : await __handler.PostBinary(__httpContext.Request.Body, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostBinaryEndpoint, typeof(global::System.IO.Stream), false, "application/octet-stream");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostBinaryEndpoint, 200, typeof(int), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-request-bodies.yml#/paths/~1optional/post
             var PostOptionalEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/request-bodies/optional", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody(EmptyBodyBehavior = global::Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow)] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note? postOptionalBody,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostOptionalHandler? __handler
-            ) => __handler is null ? IPostOptionalHandler.PostOptionalResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostOptional(postOptionalBody is { } postOptionalBodyValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note>(postOptionalBodyValue) : null, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IPostOptionalHandler.PostOptionalResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostOptional(postOptionalBody is { } postOptionalBodyValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note>(postOptionalBodyValue) : null, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostOptionalEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note), true, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostOptionalEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-request-bodies.yml#/paths/~1multiple/post
             var PostMultipleapplicationJsonEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/request-bodies/multiple", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note postMultipleBody,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostMultipleHandler? __handler
-            ) => __handler is null ? IPostMultipleHandler.PostMultipleResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostMultipleapplicationJson(postMultipleBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IPostMultipleHandler.PostMultipleResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostMultipleapplicationJson(postMultipleBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostMultipleapplicationJsonEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostMultipleapplicationJsonEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-request-bodies.yml#/paths/~1multiple/post
             var PostMultipleapplicationXWwwFormUrlencodedEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/request-bodies/multiple", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "text")] string text,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostMultipleHandler? __handler
-            ) => __handler is null ? IPostMultipleHandler.PostMultipleResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostMultipleapplicationXWwwFormUrlencoded(text, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IPostMultipleHandler.PostMultipleResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostMultipleapplicationXWwwFormUrlencoded(text, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostMultipleapplicationXWwwFormUrlencodedEndpoint, typeof(object), false, "application/x-www-form-urlencoded");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostMultipleapplicationXWwwFormUrlencodedEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-request-bodies.yml#/paths/~1ref/post
             var PostRefEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/request-bodies/ref", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note postRefBody,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostRefHandler? __handler
-            ) => __handler is null ? IPostRefHandler.PostRefResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostRef(postRefBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IPostRefHandler.PostRefResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostRef(postRefBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostRefEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostRefEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note), "application/json");
             

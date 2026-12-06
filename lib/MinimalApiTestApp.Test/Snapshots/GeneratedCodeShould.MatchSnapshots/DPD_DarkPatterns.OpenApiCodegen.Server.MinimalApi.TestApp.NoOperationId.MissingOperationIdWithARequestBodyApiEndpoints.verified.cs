@@ -22,9 +22,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.NoOperationId
             // Generated from operation: ../../schemas/oas-server-no-operation-id-body.yml#/paths/~1widgets/post
             var PostNoOperationIdWidgetsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/no-operation-id/widgets", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody] string body,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostNoOperationIdWidgetsHandler? __handler
-            ) => __handler is null ? IPostNoOperationIdWidgetsHandler.PostNoOperationIdWidgetsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostNoOperationIdWidgets(body, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IPostNoOperationIdWidgetsHandler.PostNoOperationIdWidgetsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostNoOperationIdWidgets(body, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostNoOperationIdWidgetsEndpoint, typeof(string), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostNoOperationIdWidgetsEndpoint, 204);
             

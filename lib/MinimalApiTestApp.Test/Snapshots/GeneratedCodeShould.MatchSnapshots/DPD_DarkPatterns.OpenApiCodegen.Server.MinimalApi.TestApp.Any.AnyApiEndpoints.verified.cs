@@ -21,17 +21,17 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
             
             // Generated from operation: ../../schemas/any.yaml#/paths/~1data/post
             var GetDataEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/any/data", new[] { "POST" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetDataHandler? __handler
-            ) => __handler is null ? IGetDataHandler.GetDataResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetData(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetDataHandler.GetDataResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetData(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetDataEndpoint, 200, typeof(global::System.Text.Json.Nodes.JsonNode), "application/json");
             
             // Generated from operation: ../../schemas/any.yaml#/paths/~1data/put
             var PutDataEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/any/data", new[] { "PUT" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::System.Text.Json.Nodes.JsonNode putDataBody,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPutDataHandler? __handler
-            ) => __handler is null ? IPutDataHandler.PutDataResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PutData(putDataBody, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IPutDataHandler.PutDataResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PutData(putDataBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PutDataEndpoint, typeof(global::System.Text.Json.Nodes.JsonNode), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PutDataEndpoint, 200);
             

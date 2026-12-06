@@ -23,6 +23,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// The note
+        /// </summary>
+        public static PostRefResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note result) =>
+            new PostRefResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static PostRefResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new PostRefResult(result, headers);
+
         public readonly struct PostRefResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -37,21 +49,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("PostRefResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private PostRefResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal PostRefResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// The note
-            /// </summary>
-            public static PostRefResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note result) =>
-                new PostRefResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static PostRefResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new PostRefResult(result, headers);
+            public static implicit operator PostRefResult(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestBodies.Note result) => Ok(result);
         }
     }
 }

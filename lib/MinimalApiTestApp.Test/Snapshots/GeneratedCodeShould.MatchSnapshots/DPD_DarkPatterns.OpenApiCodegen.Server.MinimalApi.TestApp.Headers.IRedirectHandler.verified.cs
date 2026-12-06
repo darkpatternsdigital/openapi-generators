@@ -21,6 +21,19 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// Redirection Response
+        /// </summary>
+        public static RedirectResult Redirect(string headerLocation) =>
+            new RedirectResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(302), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
+                new global::System.Collections.Generic.KeyValuePair<string, string>("Location", headerLocation), });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static RedirectResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new RedirectResult(result, headers);
+
         public readonly struct RedirectResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,22 +48,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("RedirectResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private RedirectResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal RedirectResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// Redirection Response
-            /// </summary>
-            public static RedirectResult Redirect(string headerLocation) =>
-                new RedirectResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(302), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("Location", headerLocation), });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static RedirectResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new RedirectResult(result, headers);
         }
     }
 }

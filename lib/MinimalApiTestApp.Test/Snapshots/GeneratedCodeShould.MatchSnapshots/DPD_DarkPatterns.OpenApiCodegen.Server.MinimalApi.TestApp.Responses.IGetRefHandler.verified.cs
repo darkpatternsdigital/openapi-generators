@@ -21,6 +21,24 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// The greeting
+        /// </summary>
+        public static GetRefResult Ok(string result) =>
+            new GetRefResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<string>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+        /// <summary>
+        /// Not found
+        /// </summary>
+        public static GetRefResult NotFound(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses.Error result) =>
+            new GetRefResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses.Error>(404, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetRefResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetRefResult(result, headers);
+
         public readonly struct GetRefResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,27 +53,13 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetRefResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private GetRefResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetRefResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// The greeting
-            /// </summary>
-            public static GetRefResult Ok(string result) =>
-                new GetRefResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<string>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
-            /// <summary>
-            /// Not found
-            /// </summary>
-            public static GetRefResult NotFound(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses.Error result) =>
-                new GetRefResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses.Error>(404, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetRefResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetRefResult(result, headers);
+            public static implicit operator GetRefResult(string result) => Ok(result);
+            public static implicit operator GetRefResult(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses.Error result) => NotFound(result);
         }
     }
 }

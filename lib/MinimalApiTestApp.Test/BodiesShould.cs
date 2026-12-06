@@ -24,7 +24,7 @@ public class BodiesShould
 		var api = new Mock<Form.IPostBasicFormHandler>();
 		api.Setup(a => a.PostBasicForm(It.IsAny<string>(), It.IsAny<IOptional<string>>(), It.IsAny<bool>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
 			.Callback((string name, IOptional<string> tag, bool hasIdTag, HttpContext _, CancellationToken _) => request = (name, tag, hasIdTag))
-			.ReturnsAsync(Form.IPostBasicFormHandler.PostBasicFormResult.Ok(17));
+			.ReturnsAsync(Form.IPostBasicFormHandler.Ok(17));
 
 		await SendAsync(api, client => client.PostAsync("/form/basic", new FormUrlEncodedContent(new Dictionary<string, string>
 		{
@@ -92,7 +92,7 @@ public class BodiesShould
 		var api = new Mock<ValidationOptional.IPostFormHandler>();
 		api.Setup(a => a.PostForm(It.IsAny<IOptional<string>>(), It.IsAny<IOptional<string>>(), It.IsAny<IOptional<int>>(), It.IsAny<IOptional<string?>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
 			.Callback((IOptional<string> name, IOptional<string> code, IOptional<int> count, IOptional<string?> note, HttpContext _, CancellationToken _) => request = (name, code, count, note))
-			.ReturnsAsync(ValidationOptional.IPostFormHandler.PostFormResult.NoContent());
+			.ReturnsAsync(ValidationOptional.IPostFormHandler.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/validation-optional/form", new FormUrlEncodedContent(fields)), VerifyResponse(204));
 
@@ -106,7 +106,7 @@ public class BodiesShould
 	public async Task Bind_cookie_parameters(string cookie, string? theme)
 	{
 		var api = new Mock<CookieParameters.IGetSessionHandler>();
-		api.Setup(a => a.GetSession("s-1", theme == null ? null! : Optional.Create(theme), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(CookieParameters.IGetSessionHandler.GetSessionResult.Ok("s-1"));
+		api.Setup(a => a.GetSession("s-1", theme == null ? null! : Optional.Create(theme), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(CookieParameters.IGetSessionHandler.Ok("s-1"));
 
 		await SendAsync(api, client => client.SendAsync(new HttpRequestMessage(HttpMethod.Get, "/cookie-parameters/session") { Headers = { { "Cookie", cookie } } }),
 			VerifyResponse(200, "application/json", "\"s-1\""));
@@ -124,7 +124,7 @@ public class BodiesShould
 	public async Task Read_text_bodies()
 	{
 		var api = new Mock<RequestBodies.IPostTextHandler>();
-		api.Setup(a => a.PostText("hello", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(RequestBodies.IPostTextHandler.PostTextResult.Ok("hello"));
+		api.Setup(a => a.PostText("hello", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(RequestBodies.IPostTextHandler.Ok("hello"));
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/text", new StringContent("hello", Encoding.UTF8, "text/plain")),
 			VerifyResponse(200));
@@ -141,7 +141,7 @@ public class BodiesShould
 				using var copy = new MemoryStream();
 				await stream.CopyToAsync(copy);
 				body = copy.ToArray();
-				return RequestBodies.IPostBinaryHandler.PostBinaryResult.Ok(body.Length);
+				return RequestBodies.IPostBinaryHandler.Ok(body.Length);
 			});
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/binary", new ByteArrayContent([1, 2, 3]) { Headers = { { "Content-Type", "application/octet-stream" } } }),
@@ -166,7 +166,7 @@ public class BodiesShould
 		var api = new Mock<RequestBodies.IPostOptionalHandler>();
 		api.Setup(a => a.PostOptional(It.IsAny<IOptional<RequestBodies.Note>>(), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>()))
 			.Callback((IOptional<RequestBodies.Note> value, HttpContext _, CancellationToken _) => body = value)
-			.ReturnsAsync(RequestBodies.IPostOptionalHandler.PostOptionalResult.NoContent());
+			.ReturnsAsync(RequestBodies.IPostOptionalHandler.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/optional", send ? JsonContent.Create(new { text = "note" }) : null),
 			VerifyResponse(204));
@@ -181,7 +181,7 @@ public class BodiesShould
 	public async Task Select_the_operation_for_the_JSON_media_type_of_several()
 	{
 		var api = new Mock<RequestBodies.IPostMultipleHandler>(MockBehavior.Strict);
-		api.Setup(a => a.PostMultipleapplicationJson(new RequestBodies.Note("json"), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(RequestBodies.IPostMultipleHandler.PostMultipleResult.NoContent());
+		api.Setup(a => a.PostMultipleapplicationJson(new RequestBodies.Note("json"), It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(RequestBodies.IPostMultipleHandler.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/multiple", JsonContent.Create(new { text = "json" })),
 			VerifyResponse(204));
@@ -191,7 +191,7 @@ public class BodiesShould
 	public async Task Select_the_operation_for_the_form_media_type_of_several()
 	{
 		var api = new Mock<RequestBodies.IPostMultipleHandler>(MockBehavior.Strict);
-		api.Setup(a => a.PostMultipleapplicationXWwwFormUrlencoded("form", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(RequestBodies.IPostMultipleHandler.PostMultipleResult.NoContent());
+		api.Setup(a => a.PostMultipleapplicationXWwwFormUrlencoded("form", It.IsAny<HttpContext>(), It.IsAny<CancellationToken>())).ReturnsAsync(RequestBodies.IPostMultipleHandler.NoContent());
 
 		await SendAsync(api, client => client.PostAsync("/request-bodies/multiple", new FormUrlEncodedContent(new Dictionary<string, string> { ["text"] = "form" })),
 			VerifyResponse(204));

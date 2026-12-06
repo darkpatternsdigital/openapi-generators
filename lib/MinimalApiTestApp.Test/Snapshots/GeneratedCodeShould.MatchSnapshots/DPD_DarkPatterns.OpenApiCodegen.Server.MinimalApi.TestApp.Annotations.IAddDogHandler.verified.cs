@@ -21,6 +21,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Annotations
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// OK
+        /// </summary>
+        public static AddDogResult Ok() =>
+            new AddDogResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(200), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static AddDogResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new AddDogResult(result, headers);
+
         public readonly struct AddDogResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,21 +47,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Annotations
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("AddDogResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private AddDogResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal AddDogResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// OK
-            /// </summary>
-            public static AddDogResult Ok() =>
-                new AddDogResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(200), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static AddDogResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new AddDogResult(result, headers);
         }
     }
 }

@@ -179,6 +179,39 @@ public class MinimalApiShould
 		DynamicCompilation.Compile(result.Sources.Select(s => (s.Key, s.SourceText)));
 	}
 
+	[Fact]
+	public void Convert_only_unambiguous_bodies_to_results()
+	{
+		// getOne's string body converts; getMany's bodies don't: two status codes share string, an array is an interface,
+		// and a response with headers needs them set
+		var result = GenerateMinimalApi("""
+			openapi: 3.0.3
+			info: { title: Conversions, version: 1.0.0 }
+			paths:
+			  /one:
+			    get:
+			      operationId: getOne
+			      responses:
+			        '200': { description: OK, content: { application/json: { schema: { type: string } } } }
+			  /many:
+			    get:
+			      operationId: getMany
+			      responses:
+			        '200': { description: OK, content: { application/json: { schema: { type: string } } } }
+			        '201': { description: Created, content: { application/json: { schema: { type: string } } } }
+			        '202': { description: Accepted, content: { application/json: { schema: { type: array, items: { type: integer } } } } }
+			        '203':
+			          description: Partial
+			          headers: { X-Count: { schema: { type: string } } }
+			          content: { application/json: { schema: { type: integer } } }
+			""");
+
+		Assert.Empty(result.Diagnostics);
+		Assert.Contains("public static implicit operator GetOneResult(string result) => Ok(result);", result.Sources.Single(s => s.Key == "DPD.Controller.IGetOneHandler.cs").SourceText, StringComparison.Ordinal);
+		Assert.DoesNotContain("implicit operator", result.Sources.Single(s => s.Key == "DPD.Controller.IGetManyHandler.cs").SourceText, StringComparison.Ordinal);
+		DynamicCompilation.Compile(result.Sources.Select(s => (s.Key, s.SourceText)));
+	}
+
 	[Theory]
 	[InlineData("false", true)]
 	[InlineData("true", false)]

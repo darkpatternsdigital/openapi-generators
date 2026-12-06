@@ -23,14 +23,14 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.MultiFileRef
             var DoSomethingEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/multi-file-ref/endpoint", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IDoSomethingHandler? __handler
-            ) => __handler is null ? IDoSomethingHandler.DoSomethingResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.DoSomething(__httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IDoSomethingHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.DoSomething(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(DoSomethingEndpoint, 200, typeof(int), "application/json");
             
             // Generated from operation: proj://darkpatterns-openapi/multi-file-ref.yaml#/paths/~1random/get
             var GetRandomEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/multi-file-ref/random", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetRandomHandler? __handler
-            ) => __handler is null ? IGetRandomHandler.GetRandomResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetRandom(__httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetRandomHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetRandom(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetRandomEndpoint, 200, typeof(int), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetRandomEndpoint, 400, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.MultiFileRef.Types.BadRequest), "application/json");
             global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata(GetRandomEndpoint, new global::Microsoft.AspNetCore.Mvc.ProducesDefaultResponseTypeAttribute(typeof(global::System.Text.Json.Nodes.JsonNode)));

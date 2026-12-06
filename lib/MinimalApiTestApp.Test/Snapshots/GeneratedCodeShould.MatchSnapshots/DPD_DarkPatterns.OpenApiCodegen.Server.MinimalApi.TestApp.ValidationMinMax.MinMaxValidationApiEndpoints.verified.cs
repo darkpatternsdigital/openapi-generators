@@ -24,7 +24,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ValidationMinMax
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "id")] long id,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetColorHandler? __handler
-            ) => __handler is null ? IGetColorHandler.GetColorResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetColor(id, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetColorHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetColor(id, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetColorEndpoint, 200, typeof(string), "application/json");
             
             return group;

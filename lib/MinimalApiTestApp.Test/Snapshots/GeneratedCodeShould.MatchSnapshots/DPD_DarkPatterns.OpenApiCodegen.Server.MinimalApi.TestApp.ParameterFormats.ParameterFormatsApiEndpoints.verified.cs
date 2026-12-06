@@ -28,9 +28,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "size")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size> size,
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "data")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.Base64Value data,
                 [global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "X-Size")] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.EnumValue<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats.Size> xSize,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetFormatsHandler? __handler
-            ) => __handler is null ? IGetFormatsHandler.GetFormatsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFormats(name, when, amount, flag, size.Value, data.Bytes, xSize.Value, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetFormatsHandler.GetFormatsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFormats(name, when, amount, flag, size.Value, data.Bytes, xSize.Value, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetFormatsEndpoint, 204);
             
             // Generated from operation: ../../schemas/parameter-formats.yaml#/paths/~1formats~1{name}/post
@@ -41,9 +41,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterFormats
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "flag")] bool? flag,
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "tags")] global::System.Collections.Generic.IEnumerable<string>? tags,
                 [global::Microsoft.AspNetCore.Mvc.FromForm(Name = "note")] string? note,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostFormatsHandler? __handler
-            ) => __handler is null ? IPostFormatsHandler.PostFormatsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostFormats(name, size.Value, when is { } whenValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.DateTimeOffset>(whenValue) : null, flag is { } flagValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<bool>(flagValue) : null, __httpRequest.HasFormContentType && __httpRequest.Form.ContainsKey("tags") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.Collections.Generic.IEnumerable<string>>(tags) : null, __httpRequest.HasFormContentType && __httpRequest.Form.ContainsKey("note") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string?>(global::System.String.IsNullOrEmpty(note) ? null : note) : null, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IPostFormatsHandler.PostFormatsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostFormats(name, size.Value, when is { } whenValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.DateTimeOffset>(whenValue) : null, flag is { } flagValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<bool>(flagValue) : null, __httpContext.Request.HasFormContentType && __httpContext.Request.Form.ContainsKey("tags") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::System.Collections.Generic.IEnumerable<string>>(tags) : null, __httpContext.Request.HasFormContentType && __httpContext.Request.Form.ContainsKey("note") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string?>(global::System.String.IsNullOrEmpty(note) ? null : note) : null, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostFormatsEndpoint, typeof(object), false, "application/x-www-form-urlencoded");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostFormatsEndpoint, 204);
             

@@ -21,9 +21,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpTrace
             
             // Generated from operation: ../../schemas/oas-server-http-trace.yml#/paths/~1items/trace
             var TraceItemsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/http-trace/items", new[] { "TRACE" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] ITraceItemsHandler? __handler
-            ) => __handler is null ? ITraceItemsHandler.TraceItemsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.TraceItems(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? ITraceItemsHandler.TraceItemsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.TraceItems(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(TraceItemsEndpoint, 200, typeof(string), "message/http");
             
             return group;

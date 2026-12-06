@@ -23,9 +23,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
             var GetWidgetEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/path-level-parameters/widgets/{widgetId}", new[] { "GET" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "widgetId")] string widgetId,
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "verbose")] bool? verbose,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetWidgetHandler? __handler
-            ) => __handler is null ? IGetWidgetHandler.GetWidgetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetWidget(widgetId, verbose, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetWidgetHandler.GetWidgetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetWidget(widgetId, verbose, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetWidgetEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/path-level-parameters.yaml#/paths/~1widgets~1{widgetId}/delete
@@ -33,9 +33,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathLevelParamet
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "widgetId")] string widgetId,
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "verbose")] bool verbose,
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "reason")] string? reason,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IDeleteWidgetHandler? __handler
-            ) => __handler is null ? IDeleteWidgetHandler.DeleteWidgetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.DeleteWidget(widgetId, verbose, reason, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IDeleteWidgetHandler.DeleteWidgetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.DeleteWidget(widgetId, verbose, reason, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(DeleteWidgetEndpoint, 204);
             
             return group;

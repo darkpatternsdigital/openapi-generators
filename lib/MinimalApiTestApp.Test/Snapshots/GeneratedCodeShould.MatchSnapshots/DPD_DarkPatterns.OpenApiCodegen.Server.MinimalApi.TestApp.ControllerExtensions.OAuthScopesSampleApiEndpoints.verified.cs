@@ -22,9 +22,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ControllerExtens
             // Generated from operation: ../../schemas/controller-extension.yaml#/paths/~1api~1info/get
             var GetInfoEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/controller-extensions/api/info", new[] { "GET" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "data")] Base64Value? data,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetInfoHandler? __handler
-            ) => __handler is null ? IGetInfoHandler.GetInfoResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetInfo(data?.Bytes, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetInfoHandler.GetInfoResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetInfo(data?.Bytes, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetInfoEndpoint, 200, typeof(string), "application/json");
             
             return group;

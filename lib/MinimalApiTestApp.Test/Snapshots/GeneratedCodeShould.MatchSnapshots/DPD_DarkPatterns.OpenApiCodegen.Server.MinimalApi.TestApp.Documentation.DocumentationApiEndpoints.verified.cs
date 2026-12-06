@@ -23,16 +23,16 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation
             var ListGadgetsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/documentation/gadgets", new[] { "GET" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "color")] string? color,
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "legacyFilter")] string? legacyFilter,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IListGadgetsHandler? __handler
-            ) => __handler is null ? IListGadgetsHandler.ListGadgetsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.ListGadgets(color, legacyFilter, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IListGadgetsHandler.ListGadgetsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.ListGadgets(color, legacyFilter, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(ListGadgetsEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation.Gadget>), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-documentation.yml#/paths/~1old-gadgets/get
             var ListOldGadgetsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/documentation/old-gadgets", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IListOldGadgetsHandler? __handler
-            ) => __handler is null ? IListOldGadgetsHandler.ListOldGadgetsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.ListOldGadgets(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IListOldGadgetsHandler.ListOldGadgetsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.ListOldGadgets(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(ListOldGadgetsEndpoint, 200, typeof(global::System.Collections.Generic.IEnumerable<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Documentation.Gadget>), "application/json");
             
             return group;

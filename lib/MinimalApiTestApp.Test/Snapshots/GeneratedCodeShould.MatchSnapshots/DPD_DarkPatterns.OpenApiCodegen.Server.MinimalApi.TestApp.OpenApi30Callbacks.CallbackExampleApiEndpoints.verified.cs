@@ -20,9 +20,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbac
             // Generated from operation: proj://darkpatterns-openapi/openapi-3.0-callbacks.yaml#/paths/~1streams/post
             var PostOpenapi30CallbacksStreamsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/openapi-3.0-callbacks/streams", new[] { "POST" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "callbackUrl")] string callbackUrl,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostOpenapi30CallbacksStreamsHandler? __handler
-            ) => __handler is null ? IPostOpenapi30CallbacksStreamsHandler.PostOpenapi30CallbacksStreamsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostOpenapi30CallbacksStreams(callbackUrl, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IPostOpenapi30CallbacksStreamsHandler.PostOpenapi30CallbacksStreamsResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostOpenapi30CallbacksStreams(callbackUrl, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostOpenapi30CallbacksStreamsEndpoint, 201, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OpenApi30Callbacks.PostStreamsResponse), "application/json");
             
             return group;

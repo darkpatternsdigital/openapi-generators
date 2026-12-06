@@ -19,9 +19,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf
             
             // Generated from operation: ../../schemas/all-of.yaml#/paths/~1contact/get
             var GetContactEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/all-of/contact", new[] { "GET" }, static async (
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetContactHandler? __handler
-            ) => __handler is null ? IGetContactHandler.GetContactResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetContact(__httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetContactHandler.GetContactResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetContact(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetContactEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.AllOf.ContactWithId), "application/json");
             
             return group;

@@ -23,35 +23,35 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
             var GetOwnerPetEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/paths/owners/{ownerId}/pets/{petId}", new[] { "GET" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "ownerId")] int ownerId,
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "petId")] string petId,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetOwnerPetHandler? __handler
-            ) => __handler is null ? IGetOwnerPetHandler.GetOwnerPetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOwnerPet(ownerId, petId, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetOwnerPetHandler.GetOwnerPetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOwnerPet(ownerId, petId, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetOwnerPetEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-paths.yml#/paths/~1files~1{name}.{ext}/get
             var GetFileEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/paths/files/{name}.{ext}", new[] { "GET" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "name")] string name,
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "ext")] string ext,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetFileHandler? __handler
-            ) => __handler is null ? IGetFileHandler.GetFileResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFile(name, ext, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetFileHandler.GetFileResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetFile(name, ext, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetFileEndpoint, 200, typeof(string), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-paths.yml#/paths/~1shared-parameters/get
             var GetWithSharedParametersEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/paths/shared-parameters", new[] { "GET" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromQuery(Name = "limit")] int limit,
                 [global::Microsoft.AspNetCore.Mvc.FromHeader(Name = "X-Trace-Id")] string? xTraceId,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetWithSharedParametersHandler? __handler
-            ) => __handler is null ? IGetWithSharedParametersHandler.GetWithSharedParametersResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetWithSharedParameters(limit, xTraceId, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetWithSharedParametersHandler.GetWithSharedParametersResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetWithSharedParameters(limit, xTraceId, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetWithSharedParametersEndpoint, 200, typeof(int), "application/json");
             
             // Generated from operation: ../../schemas/oas-server-paths.yml#/paths/~1no-operation-id~1{id}/get
             var GetPathsNoOperationIdIdEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/paths/no-operation-id/{id}", new[] { "GET" }, static async (
                 [global::Microsoft.AspNetCore.Mvc.FromRoute(Name = "id")] string id,
-                global::Microsoft.AspNetCore.Http.HttpRequest __httpRequest,
+                global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetPathsNoOperationIdIdHandler? __handler
-            ) => __handler is null ? IGetPathsNoOperationIdIdHandler.GetPathsNoOperationIdIdResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPathsNoOperationIdId(id, __httpRequest.HttpContext, __httpRequest.HttpContext.RequestAborted));
+            ) => __handler is null ? IGetPathsNoOperationIdIdHandler.GetPathsNoOperationIdIdResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetPathsNoOperationIdId(id, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetPathsNoOperationIdIdEndpoint, 200, typeof(string), "application/json");
             
             return group;

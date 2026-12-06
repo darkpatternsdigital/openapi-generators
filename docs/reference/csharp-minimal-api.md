@@ -39,9 +39,8 @@ For each operation, the generator writes a **handler interface**, named
 `I{Operation}Handler` after the operation: `IFindPetsHandler` for
 `operationId: findPets`. It has one method, or one for each content type when
 the request body has several. Each method takes the operation's parameters and
-request body, then the request's `HttpContext` and a `CancellationToken` that is
-canceled when the request is aborted. Implement each handler interface in its own
-class:
+request body, then the request's `HttpContext` and its `RequestAborted` token.
+Implement each handler interface in its own class:
 
 <!-- snippet: minimal-api-handler -->
 <a id='snippet-minimal-api-handler'></a>
@@ -64,9 +63,8 @@ PascalCase identifier, followed by `Api` unless it already ends with "API": a
 document titled "Swagger Petstore" gets `MapSwaggerPetstoreApi`, which maps
 every route of the document, and `RequireSwaggerPetstoreApiHandlers`.
 
-Register each handler class for its interface, as transient. Each request
-resolves its operation's handler once, from the request's services, so a
-handler can depend on scoped services:
+Register each handler class for its interface. Each request resolves its
+operation's handler from the request's services:
 
 <!-- snippet: minimal-api-registration -->
 <a id='snippet-minimal-api-registration'></a>
@@ -88,10 +86,7 @@ An operation whose handler isn't registered answers 501 Not Implemented.
 `Require…ApiHandlers` makes that a startup error instead: it throws, naming every
 unregistered handler.
 
-The `Map…Api` method returns the document's `RouteGroupBuilder`, so you can add
-conventions to all of its routes, such as `RequireRateLimiting(…)` or
-`DisableAntiforgery()`. Unlike the MVC output, operations aren't grouped into
-controllers, so `x-dotnet-mvc-server-controller` doesn't apply.
+The `Map…Api` method returns the document's `RouteGroupBuilder`.
 
 ## Results
 
@@ -152,8 +147,7 @@ Endpoints enforce the operation's `security` requirements, or the document's,
 as the MVC output does:
 
 - Each scheme that every requirement needs becomes
-  `RequireAuthorization("Scheme")`, so tools that read ASP.NET Core
-  authorization see it.
+  `RequireAuthorization("Scheme")`.
 - An empty requirement (`- {}`) becomes `AllowAnonymous()`. The policies still
   authenticate the user when they can.
 - Alternatives, and OAuth2 and OpenID Connect scopes, use
@@ -186,16 +180,9 @@ other generators.
 
 ## Forms
 
-Endpoints with `application/x-www-form-urlencoded` bodies bind form fields
-with `[FromForm]`, which ASP.NET Core protects from cross-site request forgery.
-Either set up antiforgery (`AddAntiforgery()` and `UseAntiforgery()`), or turn
-it off for the document:
-
-```csharp
-app.MapSwaggerPetstoreApi().DisableAntiforgery();
-```
-
-Without either, form requests fail with 500 Internal Server Error.
+Endpoints with `application/x-www-form-urlencoded` bodies bind with `[FromForm]`,
+so ASP.NET Core's antiforgery applies to them; set it up, or disable it on the
+document's route group.
 
 ## Differences from the MVC output
 

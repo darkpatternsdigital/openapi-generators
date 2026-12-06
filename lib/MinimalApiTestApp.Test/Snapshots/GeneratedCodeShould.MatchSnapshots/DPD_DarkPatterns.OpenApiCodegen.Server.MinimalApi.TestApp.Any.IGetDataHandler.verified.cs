@@ -21,6 +21,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// Gets any kind of JSON data
+        /// </summary>
+        public static GetDataResult Ok(global::System.Text.Json.Nodes.JsonNode result) =>
+            new GetDataResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::System.Text.Json.Nodes.JsonNode>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetDataResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetDataResult(result, headers);
+
         public readonly struct GetDataResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -35,21 +47,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Any
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetDataResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private GetDataResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetDataResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// Gets any kind of JSON data
-            /// </summary>
-            public static GetDataResult Ok(global::System.Text.Json.Nodes.JsonNode result) =>
-                new GetDataResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::System.Text.Json.Nodes.JsonNode>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetDataResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetDataResult(result, headers);
+            public static implicit operator GetDataResult(global::System.Text.Json.Nodes.JsonNode result) => Ok(result);
         }
     }
 }

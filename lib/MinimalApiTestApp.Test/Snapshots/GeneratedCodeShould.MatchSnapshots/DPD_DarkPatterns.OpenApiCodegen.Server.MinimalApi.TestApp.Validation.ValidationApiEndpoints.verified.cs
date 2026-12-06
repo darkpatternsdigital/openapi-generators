@@ -27,7 +27,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.FromQueryValue(Name = "exclusive"), global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("exclusive"), global::DarkPatterns.OpenApiCodegen.Json.Extensions.Minimum(0, Exclusive = true), global::DarkPatterns.OpenApiCodegen.Json.Extensions.Maximum(10, Exclusive = true)] global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.RequestValue<int> exclusive,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetNumbersHandler? __handler
-            ) => __handler is null ? IGetNumbersHandler.GetNumbersResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetNumbers(multipleOfFive.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(multipleOfFive.Value) : null, atLeastOne.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(atLeastOne.Value) : null, atMostTen.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(atMostTen.Value) : null, exclusive.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(exclusive.Value) : null, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetNumbersHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetNumbers(multipleOfFive.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(multipleOfFive.Value) : null, atLeastOne.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(atLeastOne.Value) : null, atMostTen.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(atMostTen.Value) : null, exclusive.HasValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(exclusive.Value) : null, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetNumbersEndpoint, 204);
             
             // Generated from operation: ../../schemas/oas-server-validation.yml#/paths/~1arrays/post
@@ -35,7 +35,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 [global::Microsoft.AspNetCore.Mvc.FromBody, global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("postArrayBody"), global::System.ComponentModel.DataAnnotations.MinLength(1), global::System.ComponentModel.DataAnnotations.MaxLength(3), global::DarkPatterns.OpenApiCodegen.Json.Extensions.UniqueItems] global::System.Collections.Generic.IEnumerable<string> postArrayBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostArrayHandler? __handler
-            ) => __handler is null ? IPostArrayHandler.PostArrayResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostArray(postArrayBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPostArrayHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostArray(postArrayBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostArrayEndpoint, typeof(global::System.Collections.Generic.IEnumerable<string>), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostArrayEndpoint, 204);
             
@@ -44,7 +44,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 [global::Microsoft.AspNetCore.Mvc.FromBody, global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiParameter("postObjectBody"), global::DarkPatterns.OpenApiCodegen.Json.Extensions.MinProperties(1), global::DarkPatterns.OpenApiCodegen.Json.Extensions.MaxProperties(2)] global::System.Collections.Generic.Dictionary<string, string> postObjectBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostObjectHandler? __handler
-            ) => __handler is null ? IPostObjectHandler.PostObjectResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostObject(postObjectBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPostObjectHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostObject(postObjectBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostObjectEndpoint, typeof(global::System.Collections.Generic.Dictionary<string, string>), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostObjectEndpoint, 204);
             
@@ -53,7 +53,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation.Measurements postPropertiesBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IPostPropertiesHandler? __handler
-            ) => __handler is null ? IPostPropertiesHandler.PostPropertiesResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostProperties(postPropertiesBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IPostPropertiesHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.PostProperties(postPropertiesBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(PostPropertiesEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Validation.Measurements), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(PostPropertiesEndpoint, 204);
             

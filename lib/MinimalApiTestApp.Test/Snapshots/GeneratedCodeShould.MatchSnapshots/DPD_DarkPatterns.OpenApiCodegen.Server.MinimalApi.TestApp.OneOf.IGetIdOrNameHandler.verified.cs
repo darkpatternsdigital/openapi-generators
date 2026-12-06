@@ -19,6 +19,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// OK
+        /// </summary>
+        public static GetIdOrNameResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.IdOrName result) =>
+            new GetIdOrNameResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.IdOrName>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetIdOrNameResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetIdOrNameResult(result, headers);
+
         public readonly struct GetIdOrNameResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -33,21 +45,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetIdOrNameResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private GetIdOrNameResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetIdOrNameResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// OK
-            /// </summary>
-            public static GetIdOrNameResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.IdOrName result) =>
-                new GetIdOrNameResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.IdOrName>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetIdOrNameResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetIdOrNameResult(result, headers);
+            public static implicit operator GetIdOrNameResult(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.IdOrName result) => Ok(result);
         }
     }
 }

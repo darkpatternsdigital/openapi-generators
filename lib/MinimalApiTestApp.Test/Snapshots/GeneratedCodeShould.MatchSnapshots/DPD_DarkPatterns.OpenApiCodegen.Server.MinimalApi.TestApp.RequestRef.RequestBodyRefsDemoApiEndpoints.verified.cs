@@ -24,7 +24,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordRequest lookupRecordBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] ILookupRecordHandler? __handler
-            ) => __handler is null ? ILookupRecordHandler.LookupRecordResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.LookupRecord(lookupRecordBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? ILookupRecordHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.LookupRecord(lookupRecordBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(LookupRecordEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordRequest), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(LookupRecordEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordResponse), "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(LookupRecordEndpoint, 409, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.RequestRef.LookupRecordConflictResponse), "application/json");

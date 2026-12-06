@@ -25,6 +25,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// The limit
+        /// </summary>
+        public static GetWithSharedParametersResult Ok(int result) =>
+            new GetWithSharedParametersResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<int>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetWithSharedParametersResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetWithSharedParametersResult(result, headers);
+
         public readonly struct GetWithSharedParametersResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -39,21 +51,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.PathTemplates
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetWithSharedParametersResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private GetWithSharedParametersResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetWithSharedParametersResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// The limit
-            /// </summary>
-            public static GetWithSharedParametersResult Ok(int result) =>
-                new GetWithSharedParametersResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<int>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetWithSharedParametersResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetWithSharedParametersResult(result, headers);
+            public static implicit operator GetWithSharedParametersResult(int result) => Ok(result);
         }
     }
 }

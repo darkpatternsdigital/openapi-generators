@@ -23,6 +23,18 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
             global::Microsoft.AspNetCore.Http.HttpContext httpContext,
             global::System.Threading.CancellationToken cancellationToken);
 
+        
+        /// <summary>
+        /// The filter
+        /// </summary>
+        public static GetDeepObjectResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter result) =>
+            new GetDeepObjectResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
+        
+
+        /// <summary>Allows for results not specified in the API</summary>
+        public static GetDeepObjectResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
+            new GetDeepObjectResult(result, headers);
+
         public readonly struct GetDeepObjectResult : global::Microsoft.AspNetCore.Http.IResult
         {
             public readonly global::Microsoft.AspNetCore.Http.IResult Result;
@@ -37,21 +49,12 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles
             global::System.Threading.Tasks.Task global::Microsoft.AspNetCore.Http.IResult.ExecuteAsync(global::Microsoft.AspNetCore.Http.HttpContext httpContext) =>
                 (Result ?? throw new global::System.InvalidOperationException("GetDeepObjectResult was not created from one of its factory methods")).ExecuteAsync(httpContext);
 
-            private GetDeepObjectResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
+            internal GetDeepObjectResult(global::Microsoft.AspNetCore.Http.IResult result, global::System.Collections.Generic.KeyValuePair<string, string>[] headers)
             {
                 Result = new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.HeadersResult(result, headers);
             }
-            
-            /// <summary>
-            /// The filter
-            /// </summary>
-            public static GetDeepObjectResult Ok(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter result) =>
-                new GetDeepObjectResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] {  });
-            
 
-            /// <summary>Allows for results not specified in the API</summary>
-            public static GetDeepObjectResult Unsafe(global::Microsoft.AspNetCore.Http.IResult result, params global::System.Collections.Generic.KeyValuePair<string, string>[] headers) =>
-                new GetDeepObjectResult(result, headers);
+            public static implicit operator GetDeepObjectResult(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ParameterStyles.Filter result) => Ok(result);
         }
     }
 }

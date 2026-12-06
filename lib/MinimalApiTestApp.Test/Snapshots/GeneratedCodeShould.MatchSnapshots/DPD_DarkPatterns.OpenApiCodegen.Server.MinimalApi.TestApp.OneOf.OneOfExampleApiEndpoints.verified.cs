@@ -21,7 +21,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
             var GetRandomPetEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/one-of/pet", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetRandomPetHandler? __handler
-            ) => __handler is null ? IGetRandomPetHandler.GetRandomPetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetRandomPet(__httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetRandomPetHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetRandomPet(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetRandomPetEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.Pet), "application/json");
             
             // Generated from operation: ../../schemas/one-of.yaml#/paths/~1pet/post
@@ -29,7 +29,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.SpecifiedPet addPetBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IAddPetHandler? __handler
-            ) => __handler is null ? IAddPetHandler.AddPetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.AddPet(addPetBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IAddPetHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.AddPet(addPetBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(AddPetEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.SpecifiedPet), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(AddPetEndpoint, 200);
             
@@ -37,7 +37,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
             var GetIdOrNameEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/one-of/id-or-name", new[] { "GET" }, static async (
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetIdOrNameHandler? __handler
-            ) => __handler is null ? IGetIdOrNameHandler.GetIdOrNameResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetIdOrName(__httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IGetIdOrNameHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetIdOrName(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetIdOrNameEndpoint, 200, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.IdOrName), "application/json");
             
             // Generated from operation: ../../schemas/one-of.yaml#/paths/~1declared-pet/post
@@ -45,7 +45,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf
                 [global::Microsoft.AspNetCore.Mvc.FromBody] global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.DeclaredPet addDeclaredPetBody,
                 global::Microsoft.AspNetCore.Http.HttpContext __httpContext,
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IAddDeclaredPetHandler? __handler
-            ) => __handler is null ? IAddDeclaredPetHandler.AddDeclaredPetResult.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.AddDeclaredPet(addDeclaredPetBody, __httpContext, __httpContext.RequestAborted));
+            ) => __handler is null ? IAddDeclaredPetHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.AddDeclaredPet(addDeclaredPetBody, __httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Accepts(AddDeclaredPetEndpoint, typeof(global::DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OneOf.DeclaredPet), false, "application/json");
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(AddDeclaredPetEndpoint, 200);
             

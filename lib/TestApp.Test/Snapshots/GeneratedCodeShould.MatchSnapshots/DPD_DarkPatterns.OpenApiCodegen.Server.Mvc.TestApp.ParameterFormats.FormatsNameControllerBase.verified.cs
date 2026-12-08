@@ -136,10 +136,10 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.ParameterFormats
         protected abstract global::System.Threading.Tasks.Task<PostFormatsActionResult> PostFormats(
             string name, 
             global::DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.ParameterFormats.Size size, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.DateTimeOffset> when, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<bool> flag, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.Collections.Generic.IEnumerable<string>> tags, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?> note);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.DateTimeOffset>? when, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<bool>? flag, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::System.Collections.Generic.IEnumerable<string>>? tags, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?>? note);
 
         public readonly struct PostFormatsActionResult
         {

@@ -1,5 +1,14 @@
 {
-	"enabledPlugins": {
-		"mattpocock-skills@claude-plugins-official": true
-	}
+  "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": true,
+    "shared-llm-skills@darkpatternsdigital-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "darkpatternsdigital-skills": {
+      "source": {
+        "source": "github",
+        "repo": "darkpatternsdigital/shared-llm-skills"
+      }
+    }
+  }
 }

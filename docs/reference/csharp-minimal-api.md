@@ -49,7 +49,7 @@ public class FindPetsHandler(PetStore store) : IFindPetsHandler
 {
 	public async Task<IFindPetsHandler.FindPetsResult> FindPets(IOptional<IEnumerable<string>>? tags, IOptional<int>? limit, HttpContext httpContext, CancellationToken cancellationToken)
 	{
-		var pets = store.Find(tags?.Value ?? [], limit is { Value: var max } ? max : int.MaxValue);
+		var pets = store.Find(tags?.Value ?? [], limit?.Value ?? int.MaxValue);
 		return IFindPetsHandler.Ok(pets);
 	}
 }
@@ -143,10 +143,10 @@ value itself is `null`. This covers optional bodies, form fields, and query,
 header and cookie parameters. An empty query, header or cookie value counts as
 omitted.
 
-Read them with patterns, as `FindPetsHandler` above does: `tags?.Value ?? []`,
-or `limit is { Value: var max }`. When `null` is a valid value, tell it apart
-from an omitted value with `TryGet` or `GetValueOrDefault`, extension methods in
-the same namespace.
+Read them as `FindPetsHandler` above does: `tags?.Value ?? []` and
+`limit?.Value ?? int.MaxValue`. That treats an omitted value and `null` the same;
+when `null` is a valid value, tell it apart from an omitted value with `TryGet` or
+`GetValueOrDefault`, extension methods in the same namespace.
 
 ## Security
 

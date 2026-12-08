@@ -23,6 +23,24 @@ public partial class TransformationDiagnostics
 								DiagnosticSeverity.Error,
 								isEnabledByDefault: true);
 
+	[TransformationDiagnostic("DarkPatterns.OpenApiCodegen.CSharp.IncludeAspNetCoreExtensionsDiagnostic")]
+	public static readonly DiagnosticDescriptor OpenApiCSharpIncludeAspNetCoreExtensionsDiagnostic =
+		new DiagnosticDescriptor(id: "DPDAPI006",
+								title: "Include a reference to DarkPatterns.OpenApiCodegen.AspNetCore.Extensions",
+								messageFormat: DarkPatterns_OpenApiCodegen_CSharp_IncludeAspNetCoreExtensionsDiagnostic,
+								category: "DarkPatterns.OpenApiCodegen.CSharp",
+								DiagnosticSeverity.Warning,
+								isEnabledByDefault: true);
+
+	[TransformationDiagnostic("DarkPatterns.OpenApiCodegen.CSharp.MinimalApiValidationRequiresNet11Diagnostic")]
+	public static readonly DiagnosticDescriptor OpenApiCSharpMinimalApiValidationRequiresNet11Diagnostic =
+		new DiagnosticDescriptor(id: "DPDAPI007",
+								title: "The Minimal API output validates requests only on .NET 11",
+								messageFormat: DarkPatterns_OpenApiCodegen_CSharp_MinimalApiValidationRequiresNet11Diagnostic,
+								category: "DarkPatterns.OpenApiCodegen.CSharp",
+								DiagnosticSeverity.Warning,
+								isEnabledByDefault: true);
+
 	[TransformationDiagnostic("DarkPatterns.OpenApiCodegen.CSharp.JsonUnionsRequireSystemTextJson11Diagnostic")]
 	public static readonly DiagnosticDescriptor OpenApiCSharpJsonUnionsRequireSystemTextJson11Diagnostic =
 		new DiagnosticDescriptor(id: "DPDAPI004",

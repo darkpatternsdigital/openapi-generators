@@ -16,6 +16,7 @@ public sealed class OpenApiCSharpGenerator() : BaseGenerator("DarkPatterns.OpenA
 	private const string includeKey = "DPDInclude";
 	private const string jsonSchemaType = "DPDJsonSchema";
 	private const string mvcServerType = "DPDGenerateMvcServer";
+	private const string minimalApiType = "DPDGenerateMinimalApi";
 	private const string clientType = "DPDGenerateClient";
 	private const string webhookClientType = "DPDGenerateWebhookClient";
 	private const string modelsType = "DPDGenerateModels";
@@ -72,6 +73,9 @@ public sealed class OpenApiCSharpGenerator() : BaseGenerator("DarkPatterns.OpenA
 			new("compilation.jsonTypeClassifier", ToMetadata(jsonTypeClassifier)),
 			new("compilation.frameworkUnionTypes", ToMetadata(frameworkUnionTypes)),
 			new("compilation.unionTypes", ToMetadata(unionTypes)),
+			new("compilation.aspNetCoreExtensions", ToMetadata(compilation.ReferencedAssemblyNames.Any(static ai => ai.Name.Equals("DarkPatterns.OpenApiCodegen.AspNetCore.Extensions", StringComparison.OrdinalIgnoreCase)))),
+			// The Minimal API output's validation is compiled only for .NET 11, whose Microsoft.Extensions.Validation APIs it uses
+			new("compilation.validationApi", ToMetadata(compilation.SyntaxTrees.Any(static tree => tree.Options.PreprocessorSymbolNames.Contains("NET11_0_OR_GREATER")))),
 		];
 
 		static string ToMetadata(bool value) => value ? "true" : "false";
@@ -88,6 +92,7 @@ public sealed class OpenApiCSharpGenerator() : BaseGenerator("DarkPatterns.OpenA
 			.. IfHasProperty(includeKey, "Other"),
 			.. IfHasProperty(jsonSchemaType, "JsonSchema"),
 			.. IfHasProperty(mvcServerType, "MvcServer"),
+			.. IfHasProperty(minimalApiType, "MinimalApi"),
 			.. IfHasProperty(webhookClientType, "WebhookClient"),
 			.. IfHasProperty(clientType, "Client"),
 			.. IfHasProperty(modelsType, "Models"),

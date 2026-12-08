@@ -221,6 +221,14 @@
     <value>The file is listed more than once as {0} with different {1} metadata ('{2}'), so its {0} output was not generated. List it once as {0}, or give every entry the same metadata.</value>
     <comment>{0} is the MSBuild item type, {1} the metadata name, and {2} the joined values</comment>
   </data>
+  <data name="DarkPatterns.OpenApiCodegen.CSharp.IncludeAspNetCoreExtensionsDiagnostic" xml:space="preserve">
+    <value>The Minimal API output uses DarkPatterns.OpenApiCodegen.AspNetCore.Extensions. Add a reference to that package.</value>
+    <comment/>
+  </data>
+  <data name="DarkPatterns.OpenApiCodegen.CSharp.MinimalApiValidationRequiresNet11Diagnostic" xml:space="preserve">
+    <value>The Minimal API output doesn't validate requests below .NET 11, because it uses the Microsoft.Extensions.Validation APIs of .NET 11. Target .NET 11 to validate requests against the document's schemas.</value>
+    <comment/>
+  </data>
   <data name="DarkPatterns.OpenApiCodegen.CSharp.JsonUnionsRequireSystemTextJson11Diagnostic" xml:space="preserve">
     <value>jsonUnions requires System.Text.Json 11.0.0 or later. Reference the System.Text.Json package, or remove jsonUnions from the options file.</value>
     <comment/>

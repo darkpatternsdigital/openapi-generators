@@ -7,7 +7,7 @@ Only OpenAPI 3.0 documents are supported.
 
 ## Getting started
 
-- [C#](./getting-started/csharp.md): MVC server base classes, `HttpClient`
+- [C#](./getting-started/csharp.md): MVC server base classes, Minimal API endpoints, `HttpClient`
   extension methods, webhook clients and models, generated during the build by a
   source generator.
 - [TypeScript](./getting-started/typescript.md): a framework-agnostic client
@@ -20,6 +20,9 @@ Only OpenAPI 3.0 documents are supported.
   items, their metadata, and how namespaces are chosen.
 - [C# options and schema extensions](./reference/csharp-options.md): the
   options YAML file and the `x-` extensions read from OpenAPI documents.
+- [C# Minimal API server](./reference/csharp-minimal-api.md): the
+  `OpenApiSchemaMinimalApi` output, its security and validation, and how it
+  differs from the MVC output.
 - [TypeScript CLI and options](./reference/typescript-cli.md): command-line
   arguments and the options YAML file.
 

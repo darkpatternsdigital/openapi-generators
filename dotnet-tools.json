@@ -1,0 +1,11 @@
+{
+	"version": 1,
+	"isRoot": true,
+	"tools": {
+		"markdownsnippets.tool": {
+			"version": "30.0.1",
+			"commands": ["mdsnippets"],
+			"rollForward": false
+		}
+	}
+}

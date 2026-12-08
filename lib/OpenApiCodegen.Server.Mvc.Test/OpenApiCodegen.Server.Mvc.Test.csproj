@@ -28,6 +28,7 @@
 		<ProjectReference Include="$(SolutionRoot)generators\csharp\OpenApiCodegen.CSharp.Base\OpenApiCodegen.CSharp.Base.csproj" />
 		<ProjectReference Include="..\OpenApiCodegen.Handlebars\OpenApiCodegen.Handlebars.csproj" />
 		<ProjectReference Include="..\OpenApiCodegen.Json.Extensions\OpenApiCodegen.Json.Extensions.csproj" />
+		<ProjectReference Include="..\OpenApiCodegen.AspNetCore.Extensions\OpenApiCodegen.AspNetCore.Extensions.csproj" />
 		<ProjectReference Include="..\OpenApiCodegen.TestUtils\OpenApiCodegen.TestUtils.csproj" />
 	</ItemGroup>
 </Project>

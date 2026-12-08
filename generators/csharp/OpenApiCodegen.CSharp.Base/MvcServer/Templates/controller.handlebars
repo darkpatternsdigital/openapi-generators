@@ -58,7 +58,7 @@ namespace {{PackageName}}
             }}{{#if Pattern}}, global::System.ComponentModel.DataAnnotations.RegularExpression(@".*{{{escapeverbatimstring Pattern}}}.*"){{/if}}{{!
             }}{{#if HasMinLength}}, global::System.ComponentModel.DataAnnotations.MinLength({{MinLength}}){{/if}}{{!
             }}{{#if HasMaxLength}}, global::System.ComponentModel.DataAnnotations.MaxLength({{MaxLength}}){{/if}}{{!
-            }}{{#if HasRange}}, global::System.ComponentModel.DataAnnotations.Range({{Minimum}}, {{Maximum}}){{/if}}{{!
+            }}{{#if HasRange}}, global::System.ComponentModel.DataAnnotations.Range({{RangeMinimumText}}, {{RangeMaximumText}}){{/if}}{{!
             }}{{#if MinimumText}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.Minimum({{MinimumText}}{{#if ExclusiveMinimum}}, Exclusive = true{{/if}}){{/if}}{{!
             }}{{#if MaximumText}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.Maximum({{MaximumText}}{{#if ExclusiveMaximum}}, Exclusive = true{{/if}}){{/if}}{{!
             }}{{#if MultipleOfText}}, global::DarkPatterns.OpenApiCodegen.Json.Extensions.MultipleOf({{MultipleOfText}}){{/if}}{{!
@@ -156,8 +156,8 @@ namespace {{PackageName}}
                 new {{../../Name}}ActionResult(statusCode / 100 == {{Range}} ? statusCode : throw new global::System.ArgumentOutOfRangeException(nameof(statusCode)){{#if DataType}}, "{{MediaType}}", typeof({{{DataType}}}), result{{/if}}{{#each ../Headers}},
                     new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", {{ParamName}}){{/each}});
             {{/each}}{{/each}}{{#if Responses.DefaultResponse}}{{#each Responses.DefaultResponse.Content}}
-            {{#if Responses.DefaultResponse.Description}}/// <summary>
-            /// {{linewrap Responses.DefaultResponse.Description "
+            {{#if ../Responses.DefaultResponse.Description}}/// <summary>
+            /// {{linewrap ../Responses.DefaultResponse.Description "
             /// "}}
             /// </summary>{{/if}}
             public static {{../Name}}ActionResult {{ResponseMethodName}}(int statusCode{{#if DataType}}, {{{DataType}}} result{{/if}}{{#each ../Responses.DefaultResponse.Headers}},

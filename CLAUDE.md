@@ -37,8 +37,9 @@ Run each CI check (`.github/workflows/`) that your change could break, and say w
   - Prettier covers every `*.{cjs,mjs,js,mts,cts,ts,tsx,yaml,json}` in the repo, including `.claude/settings.json` and `schemas/*.yaml`, and expects tab indentation. `pnpm lint:fix` repairs formatting.
 - **Version sync** (`git diff --exit-code` after the build): when you change a version property in `Directory.Build.props`, the build rewrites the matching npm `package.json` `version`. Commit the rewritten files.
 - **C# format** (`dotnet build`, then `dotnet format --verify-no-changes`; `dotnet format` fixes it): whitespace and code style in any C# change. It needs the Debug build first to see source-generated types.
+- **Doc snippets** (`dotnet tool restore`, then `dotnet mdsnippets`): code samples in `docs/` are copied from `begin-snippet` regions in `examples/`, so changing a marked region needs a rerun. Commit the rewritten Markdown.
 
-All of these except C# format run in one CI job (`dotnet-build.yml`); C# format runs in `dotnet-lint.yml` on every PR. `dotnet-build.yml` skips changes that only touch Markdown, `adr/` or `docs/`, except `AnalyzerReleases.*.md`, which is a build input.
+All of these except C# format and doc snippets run in one CI job (`dotnet-build.yml`); those two run in `dotnet-lint.yml` on every PR. `dotnet-build.yml` skips changes that only touch Markdown, `adr/` or `docs/`, except `AnalyzerReleases.*.md`, which is a build input.
 
 ## Architecture
 
@@ -54,7 +55,7 @@ Pipeline: **load documents → parse/validate into abstractions → transform to
 - `lib/OpenApiCodegen` — `IOpenApiCodeGenerator` and `OptionsLoader` (merges default + user YAML options).
 
 Generators:
-- `generators/csharp/OpenApiCodegen.CSharp.Base` — `CSharpGenerator` with three outputs: `MvcServer` (abstract controllers, `AddServices`, security policies), `Client` (extension methods), `WebhookClient`.
+- `generators/csharp/OpenApiCodegen.CSharp.Base` — `CSharpGenerator` with four outputs: `MvcServer` (abstract controllers, `AddServices`, security policies), `MinimalApi` (Minimal API endpoints, sharing the MVC output's operation visitor; in progress, planning #30), `Client` (extension methods), `WebhookClient`.
 - `generators/csharp/OpenApiCodegen.CSharp.Analyzers` — the Roslyn source generator (an `IIncrementalGenerator`), built twice: against Roslyn 4.8 (the .NET 8 SDK) and 5.12 (the .NET 11 SDK) (`Analyzer.targets`). It loads the Base assembly by name rather than referencing types directly. Analyzer diagnostics must be recorded in `AnalyzerReleases.Unshipped.md`.
 - `generators/csharp/OpenApiCodegen.CSharp` — the NuGet package; its `.props` maps the user-facing MSBuild items (`OpenApiSchemaMvcServer`, `OpenApiSchemaClient`, `OpenApiSchemaWebhookClient`, `JsonSchemaDocument`, `OpenApiSchemaOptions`) and metadata (`PathPrefix`, `SchemaId`, `Namespace`, …) onto `AdditionalFiles` with `DPD*` metadata the generator reads.
 - `generators/typescript/OpenApiCodegen.Client.TypeScript` — .NET console app (`Program.cs`) that writes TS operation files + models. Also packed as a .NET tool (`openapi-codegen-typescript`), so CLI changes ship via both NuGet and npm.
@@ -63,17 +64,25 @@ Generators:
 
 Lib-level shared assemblies (Json.*, OpenApi.*) are versioned together; bump `SharedAnalyzerLibrariesVersion` in `Directory.Build.props` whenever any internal library changes.
 
-Consumers reference `OpenApiCodegen.Json.Extensions` themselves; the C# package doesn't depend on it. When C# templates start using a newer `Json.Extensions` API, raise `MinimumJsonExtensionsVersion` in `OpenApiCSharpGenerator.cs`, so older references get warning `DPDAPI002` instead of a compile error.
+Consumers reference `OpenApiCodegen.Json.Extensions` themselves; the C# package doesn't depend on it. The same goes for `lib/OpenApiCodegen.AspNetCore.Extensions` (ASP.NET Core runtime support: OpenAPI security requirements, validation, and the Minimal API output's binding and result types), which the Minimal API output uses; a missing reference is warning `DPDAPI006`, and there is no minimum-version check for it yet. When C# templates start using a newer `Json.Extensions` API, raise `MinimumJsonExtensionsVersion` in `OpenApiCSharpGenerator.cs`, so older references get warning `DPDAPI002` instead of a compile error.
+
+## Documentation
+
+User docs (`docs/`, package READMEs, `examples/`) are written for a senior .NET developer, and stay usable by beginners and agents: spell out what's specific to these generators (generated names, signatures and behavior, exactly) and leave out general .NET and ASP.NET knowledge and dev-environment detail. Take code samples from an example project through MarkdownSnippets rather than writing them by hand, so CI catches drift.
+
+## Templates
+
+Generated code carries only what its readers use: `///` docs on public members and the `// Generated from …` source references. Explain template choices in Handlebars comments (`{{! … }}`), which stay out of the output. A comment in emitted code repeats in every generated file, and in every snapshot.
 
 ## Testing conventions
 
 - `schemas/` holds the shared OpenAPI fixtures used by every test suite. Adding a feature usually means adding a schema here and wiring it into the relevant consumers.
   - `lib/OpenApiCodegen.Client.TypeScript.Test/testing` generates and compiles TypeScript for every `schemas/*.yaml` except `bad*.yaml`. Fixtures that are expected to break TypeScript generation or compilation use `.yml` instead; every other test still loads them. Rename one to `.yaml` once its TypeScript compiles.
   - The `oas-parser-*`, `oas-server-*` and `oas-client-*` fixtures cover the OpenAPI 3.0.3 spec. Tests for features that aren't supported yet are skipped with a reason starting `OpenAPI 3.0 gap (<group>)`. When fixing one, search for its group and un-skip the tests.
-- `lib/TestApp` is a real ASP.NET app that consumes the source generator (referenced as an analyzer) on many schemas; `lib/TestApp.Test` exercises it over HTTP. Both target `net10.0` and `net11.0`, so generated code is compiled and tested on each. Generated files are emitted to `lib/TestApp/generated/` for inspection, from the `net10.0` build only. `lib/TestApp.Bad` covers schemas that should produce diagnostics. `lib/JsonUnions.Net10.Test` consumes the generator on `net10.0` with `jsonUnions: true`, System.Text.Json 11 and PolySharp, to cover `oneOf` union types below .NET 11.
+- `lib/TestApp` is a real ASP.NET app that consumes the source generator (referenced as an analyzer) on many schemas; `lib/TestApp.Test` exercises it over HTTP. Both target `net10.0` and `net11.0`, so generated code is compiled and tested on each. Generated files are emitted to `lib/TestApp/generated/` for inspection, from the `net10.0` build only. `lib/TestApp.Bad` covers schemas that should produce diagnostics. `lib/JsonUnions.Net10.Test` consumes the generator on `net10.0` with `jsonUnions: true`, System.Text.Json 11 and PolySharp, to cover `oneOf` union types below .NET 11. `lib/MinimalApiTestApp` and `lib/MinimalApiTestApp.Test` do the same for the Minimal API output, with their own snapshots; the tests register Moq implementations of the handler interfaces.
 - `lib/TestApp.Test/GeneratedCodeShould` snapshots everything in `lib/TestApp/generated/` with [Verify](https://github.com/VerifyTests/Verify), replacing the generator version with a placeholder. Any change to generated output fails it and leaves `*.received.cs` files next to the `*.verified.cs` snapshots. Review the diff, then rename the received files to `.verified.cs`. `generated/` isn't cleaned automatically, so delete it before rebuilding if outputs were removed or renamed.
 - The "Compatibility fixtures" item group in `lib/TestApp`'s csproj recreates MSBuild configuration patterns from real-world projects. Expect their snapshots to change only when a change is meant to affect existing users.
-- `lib/OpenApiCodegen.Server.Mvc.Test/ComprehensiveTransformsShould` generates and dynamically compiles each schema; add new schemas to its `InlineData` list when they're added to the TestApp.
+- `lib/OpenApiCodegen.Server.Mvc.Test/ComprehensiveTransformsShould` generates and dynamically compiles each schema; add new schemas to its `InlineData` list when they're added to the TestApp. `MinimalApiShould` does the same for the Minimal API output.
 - `lib/OpenApiCodegen.Client.TypeScript.Test` generates TS and runs it in `testing/` with `pnpm exec ts-node` (ts-node is pinned in `testing/package.json`; it type-checks, which tests like `CheckModel` rely on), so it needs pnpm but not a global Node.
 - `generators/SourceGenerators.Test` checks diagnostics reported by the Roslyn generator.
 - `examples/` are separate solutions that consume the built NuGet packages (CI runs `examples/dotnetcore-server-interfaces/tooling/build-examples.ps1` on PRs).

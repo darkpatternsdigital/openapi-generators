@@ -17,7 +17,7 @@ build, so nothing is checked in and the code always matches the document.
 ```xml
 <ItemGroup>
 	<PackageReference Include="DarkPatterns.OpenApiCodegen.Json.Extensions" Version="0.22.0" />
-	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.34.0" PrivateAssets="All" />
+	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.35.0" PrivateAssets="All" />
 </ItemGroup>
 ```
 
@@ -47,6 +47,7 @@ add `Namespace` or `Link` metadata. See
 | Item | Generates |
 | :--- | :-------- |
 | `OpenApiSchemaMvcServer` | Abstract controllers, models, an `AddOpenApi…` service registration method and security policies |
+| `OpenApiSchemaMinimalApi` | A Minimal API server: a handler interface for each operation, a `Map…Api` method for the document, and models. See [Minimal API server](../reference/csharp-minimal-api.md) |
 | `OpenApiSchemaClient` | Extension methods on `HttpMessageInvoker` (and so `HttpClient`) for each operation, and models |
 | `OpenApiSchemaWebhookClient` | Extension methods for calling the document's webhooks and callbacks, and models |
 | `OpenApiSchemaModels` | Only the models in `components/schemas`, for documents shared by other documents |
@@ -110,6 +111,7 @@ request yourself.
 ## Next steps
 
 - [MSBuild items and metadata](../reference/csharp-msbuild.md)
+- [Minimal API server](../reference/csharp-minimal-api.md), an alternative to MVC controllers
 - [Options and schema extensions](../reference/csharp-options.md)
 - To see generated code, set `EmitCompilerGeneratedFiles` to `true` in the
   project. The files are written under `obj/`.

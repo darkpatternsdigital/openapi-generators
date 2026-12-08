@@ -1,0 +1,18 @@
+{
+	"$schema": "https://raw.githubusercontent.com/SimonCropp/MarkdownSnippets/main/schema.json",
+	"Convention": "InPlaceOverwrite",
+	"WriteHeader": false,
+	"ExcludeDirectories": [
+		".claude",
+		".github",
+		".vs",
+		".vscode",
+		"adr",
+		"artifacts",
+		"assets",
+		"eng",
+		"lib",
+		"node_modules",
+		"schemas"
+	]
+}

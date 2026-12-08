@@ -41,6 +41,8 @@ public record ControllerOperation(
 {
 	// ASP.NET Core MVC has no HttpTraceAttribute
 	public string HttpMethodAttribute => HttpMethod == "Trace" ? "AcceptVerbs(\"TRACE\")" : $"Http{HttpMethod}";
+	// For Minimal API's MapMethods
+	public string HttpMethodName => HttpMethod.ToUpperInvariant();
 
 	/// <summary>The requirements the generated filter enforces: scopes only for OAuth2 and OpenID Connect schemes</summary>
 	public Dictionary<string, string[]>[] EnforcedSecurityRequirements =>
@@ -74,11 +76,22 @@ public record OperationParameter(
 	int? MinProperties,
 	int? MaxProperties,
 	bool IsTextBodyParam = false,
-	bool IsStreamBodyParam = false
+	bool IsStreamBodyParam = false,
+	// The C# enum type of a string enum parameter, or of the items of an array parameter
+	string? EnumType = null
 )
 {
 	/// <summary>Text and binary bodies are read from the request rather than bound as an action parameter</summary>
 	public bool IsReadFromRequest => IsTextBodyParam || IsStreamBodyParam;
+	// Base64 (`format: byte`) parameters outside the body, which Minimal API can't bind as byte[]
+	public bool IsBase64 => !IsBodyParam && !UsesRequestValue && DataType is "byte[]" or "byte[]?";
+	// MVC binds an empty form value as null; Minimal API binds an empty string
+	public bool IsNullableString => DataType == "string?";
+	// Minimal API passes optional query, header and cookie parameters as IOptional of the non-nullable type, and treats an empty value as omitted
+	public bool IsOptionalParameter => (IsQueryParam || IsHeaderParam || IsCookieParam) && !Required;
+	// Minimal API reads cookies and optional query and header parameters itself, since its binding rejects empty values
+	public bool UsesRequestValue => IsCookieParam || IsOptionalParameter;
+	public string NonNullableDataType => DataType.TrimEnd('?');
 
 	public bool HasMinLength => MinLength.HasValue;
 	public bool HasMaxLength => MaxLength.HasValue;
@@ -87,12 +100,19 @@ public record OperationParameter(
 	public bool HasMaximum => Maximum.HasValue;
 	// Inclusive ranges with both bounds use [Range]; others use the Json.Extensions [Minimum] and [Maximum]
 	public bool HasRange => HasMinimum && HasMaximum && !ExclusiveMinimum && !ExclusiveMaximum;
+	// [Range] bounds, invariant so a decimal point is written whatever the build machine's culture
+	public string? RangeMinimumText => HasRange ? Minimum?.ToString(CultureInfo.InvariantCulture) : null;
+	public string? RangeMaximumText => HasRange ? Maximum?.ToString(CultureInfo.InvariantCulture) : null;
 	public string? MinimumText => HasRange ? null : Minimum?.ToString(CultureInfo.InvariantCulture);
 	public string? MaximumText => HasRange ? null : Maximum?.ToString(CultureInfo.InvariantCulture);
 
 	public string? MultipleOfText => MultipleOf?.ToString(CultureInfo.InvariantCulture);
 	public bool HasMinProperties => MinProperties.HasValue;
 	public bool HasMaxProperties => MaxProperties.HasValue;
+
+	// Minimal API validation: whether the parameter has validation attributes, and the name errors are reported by
+	public bool HasValidation => Pattern != null || HasMinLength || HasMaxLength || HasMinimum || HasMaximum || MultipleOf.HasValue || UniqueItems || HasMinProperties || HasMaxProperties;
+	public string ValidationName => RawName ?? ParamName;
 }
 
 public record OperationResponses(
@@ -114,12 +134,15 @@ public record OperationResponseContentOption(
 	string? DataType
 );
 
-public record OperationRequestBody(string Name, string? RequestBodyType, IEnumerable<OperationParameter> AllParams)
+public record OperationRequestBody(string Name, string? RequestBodyType, IEnumerable<OperationParameter> AllParams, bool BodyRequired = false)
 {
 	/// <summary>The parameters MVC binds for the action</summary>
 	public IEnumerable<OperationParameter> EntryParams => AllParams.Where(p => !p.IsReadFromRequest);
 	/// <summary>A required body read from the request: a request without one is rejected, as MVC does for bound bodies</summary>
 	public bool RequiresBodyFromRequest => AllParams.Any(p => p.IsReadFromRequest && p.Required);
+	// For Minimal API's Accepts metadata: the type of the body, or object for a form, and whether a request can leave it out
+	public string AcceptsType => AllParams.FirstOrDefault(p => p.IsBodyParam || p.IsReadFromRequest)?.DataType.TrimEnd('?') ?? "object";
+	public bool BodyOptional => !BodyRequired && !AllParams.Any(p => (p.IsBodyParam || p.IsReadFromRequest || p.IsFormParam) && p.Required);
 }
 
 public record OperationSecurityRequirement(

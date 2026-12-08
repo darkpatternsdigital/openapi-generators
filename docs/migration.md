@@ -6,6 +6,16 @@ every section between your version and the new one.
 
 Releases before C# 0.25.4 and TypeScript 0.13.0 aren't covered.
 
+## C# 0.35.0
+
+**New: a Minimal API server output.** List a document as
+`OpenApiSchemaMinimalApi` to generate ASP.NET Core Minimal API endpoints
+instead of MVC controllers. It needs the new
+`DarkPatterns.OpenApiCodegen.AspNetCore.Extensions` package (warning
+`DPDAPI006` without it), and validates requests only on .NET 11 (warning
+`DPDAPI007` below it). Existing outputs are unchanged. See
+[Minimal API server](./reference/csharp-minimal-api.md).
+
 ## C# 0.34.0
 
 **`oneOf` models are System.Text.Json union types on .NET 11.** Projects that

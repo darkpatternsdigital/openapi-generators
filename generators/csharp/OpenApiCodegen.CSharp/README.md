@@ -66,6 +66,21 @@ Additional settings may be added within the `.csproj`. For example, see the belo
 - `SchemaId` - Specifies the "retrieval URI" used when resolving relative paths
   to external files. Otherwise, the absolute file-scheme URL will be used.
 
+### Minimal API Server
+
+```xml
+<OpenApiSchemaMinimalApi Include="schemas/petstore.yaml" Namespace="My.Extensions" />
+```
+
+Generates an ASP.NET Core Minimal API server: a handler interface to implement
+and a result type for each operation, and a `Map…Api` method that maps the
+document's routes. It needs a reference to
+`DarkPatterns.OpenApiCodegen.AspNetCore.Extensions`, and validates requests on
+.NET 11 with `AddOpenApiValidation()`. It takes the same metadata as the MVC
+server. See the
+[Minimal API server](https://github.com/darkpatternsdigital/openapi-generators/blob/main/docs/reference/csharp-minimal-api.md)
+reference.
+
 ### Client
 
 ```xml
@@ -209,5 +224,6 @@ are available:
 
 - [Getting started](https://github.com/darkpatternsdigital/openapi-generators/blob/main/docs/getting-started/csharp.md)
 - [MSBuild items and metadata](https://github.com/darkpatternsdigital/openapi-generators/blob/main/docs/reference/csharp-msbuild.md), including how namespaces are chosen
+- [Minimal API server](https://github.com/darkpatternsdigital/openapi-generators/blob/main/docs/reference/csharp-minimal-api.md)
 - [Options and schema extensions](https://github.com/darkpatternsdigital/openapi-generators/blob/main/docs/reference/csharp-options.md)
 - [Migration guide](https://github.com/darkpatternsdigital/openapi-generators/blob/main/docs/migration.md)

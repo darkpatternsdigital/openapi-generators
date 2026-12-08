@@ -6,6 +6,16 @@ every section between your version and the new one.
 
 Releases before C# 0.25.4 and TypeScript 0.13.0 aren't covered.
 
+## C# 0.36.0
+
+**MVC servers declare optional values as `IOptional<T>?`.** The abstract
+methods of generated controllers already received `null` for an omitted
+optional body or form field, but declared the parameter as non-nullable
+`IOptional<T>`. Overrides now see `IOptional<T>?`, as the Minimal API output
+declares them. Change each override's optional parameters to `IOptional<T>?`.
+Until then, they compile with warning CS8765, which fails builds that treat
+warnings as errors.
+
 ## C# 0.35.0
 
 **New: a Minimal API server output.** List a document as

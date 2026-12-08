@@ -17,7 +17,7 @@ build, so nothing is checked in and the code always matches the document.
 ```xml
 <ItemGroup>
 	<PackageReference Include="DarkPatterns.OpenApiCodegen.Json.Extensions" Version="0.22.0" />
-	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.35.0" PrivateAssets="All" />
+	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.36.0" PrivateAssets="All" />
 </ItemGroup>
 ```
 

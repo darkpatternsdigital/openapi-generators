@@ -25,7 +25,7 @@ public class BinaryController : BinaryControllerBase
 
 public class OptionalController : OptionalControllerBase
 {
-	protected override Task<PostOptionalActionResult> PostOptional(IOptional<Note> postOptionalBody)
+	protected override Task<PostOptionalActionResult> PostOptional(IOptional<Note>? postOptionalBody)
 	{
 		this.DelegateRequest<IOptional<Note>?>(postOptionalBody);
 		return this.DelegateResponse<PostOptionalActionResult>();

@@ -80,7 +80,7 @@ namespace {{PackageName}}
 
         protected abstract global::System.Threading.Tasks.Task<{{Operation.Name}}ActionResult> {{RequestBody.Name}}({{#each RequestBody.AllParams}}
             {{#unless Optional}}{{{DataType}}}{{else
-            }}global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<{{{DataType}}}>{{/unless}} {{ParamName}}{{#unless @last}}, {{/unless}}{{/each}});
+            }}global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<{{{DataType}}}>?{{/unless}} {{ParamName}}{{#unless @last}}, {{/unless}}{{/each}});
         {{/each}}
 
         public readonly struct {{Name}}ActionResult

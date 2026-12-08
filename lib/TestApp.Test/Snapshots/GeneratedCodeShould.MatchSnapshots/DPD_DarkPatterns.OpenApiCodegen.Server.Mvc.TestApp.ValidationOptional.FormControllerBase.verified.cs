@@ -33,10 +33,10 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.ValidationOptional
         ) => (await PostForm(name is { } nameValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(nameValue) : null,code is { } codeValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string>(codeValue) : null,count is { } countValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<int>(countValue) : null,Request.HasFormContentType && Request.Form.ContainsKey("note") ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<string?>(note) : null)).ActionResult;
 
         protected abstract global::System.Threading.Tasks.Task<PostFormActionResult> PostForm(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> name, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> code, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int> count, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?> note);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? name, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? code, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<int>? count, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?>? note);
 
         public readonly struct PostFormActionResult
         {

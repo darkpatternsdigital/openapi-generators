@@ -35,7 +35,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Form
 
         protected abstract global::System.Threading.Tasks.Task<PostBasicFormActionResult> PostBasicForm(
             string name, 
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string> tag, 
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string>? tag, 
             bool hasIdTag);
 
         public readonly struct PostBasicFormActionResult

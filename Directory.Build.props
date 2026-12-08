@@ -35,7 +35,7 @@
 		<OpenApiJsonExtensionsVersion>0.22.0</OpenApiJsonExtensionsVersion>
 		<OpenApiAspNetCoreExtensionsVersion>0.1.0</OpenApiAspNetCoreExtensionsVersion>
 		<OpenApiLoadersVersion>0.2.0</OpenApiLoadersVersion>
-		<OpenApiCSharpVersion>0.35.0</OpenApiCSharpVersion>
+		<OpenApiCSharpVersion>0.36.0</OpenApiCSharpVersion>
 		<OpenApiTypeScriptClientVersion>0.17.0</OpenApiTypeScriptClientVersion>
 		<OpenApiTypeScriptRxjsClientVersion>0.12.0</OpenApiTypeScriptRxjsClientVersion>
 		<OpenApiTypeScriptMswVersion>0.12.0</OpenApiTypeScriptMswVersion>

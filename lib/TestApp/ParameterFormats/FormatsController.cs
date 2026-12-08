@@ -10,7 +10,7 @@ public class FormatsController : FormatsNameControllerBase
 		return this.DelegateResponse<GetFormatsActionResult>();
 	}
 
-	protected override Task<PostFormatsActionResult> PostFormats(string name, Size size, IOptional<DateTimeOffset> when, IOptional<bool> flag, IOptional<IEnumerable<string>> tags, IOptional<string?> note)
+	protected override Task<PostFormatsActionResult> PostFormats(string name, Size size, IOptional<DateTimeOffset>? when, IOptional<bool>? flag, IOptional<IEnumerable<string>>? tags, IOptional<string?>? note)
 	{
 		this.DelegateRequest(new FormatsForm(size, when, flag, tags, note));
 		return this.DelegateResponse<PostFormatsActionResult>();

@@ -27,7 +27,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.RequestBodies
         ) => (await PostOptional(postOptionalBody is { } postOptionalBodyValue ? global::DarkPatterns.OpenApiCodegen.Json.Extensions.Optional.Create<global::DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.RequestBodies.Note>(postOptionalBodyValue) : null)).ActionResult;
 
         protected abstract global::System.Threading.Tasks.Task<PostOptionalActionResult> PostOptional(
-            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.RequestBodies.Note> postOptionalBody);
+            global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<global::DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.RequestBodies.Note>? postOptionalBody);
 
         public readonly struct PostOptionalActionResult
         {

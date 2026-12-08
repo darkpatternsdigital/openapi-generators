@@ -136,7 +136,7 @@ class ControllerOperationVisitor : OpenApiDocumentVisitor<ControllerOperationVis
 				RawSecurityRequirements: [.. builder.RawSecurityRequirements],
 				AllowAnonymous: allowAnonymous,
 				AuthorizePolicies: authorizePolicies,
-				UseSecurityRequirementsAttribute: securityRequirements.Length > 0 && !allowAnonymous && !useAuthorizeAttribute,
+				UseOpenApiSecurity: securityRequirements.Length > 0 && !allowAnonymous && !useAuthorizeAttribute,
 				SourceReference: toSourceReference(operation.Id)
 			));
 	}

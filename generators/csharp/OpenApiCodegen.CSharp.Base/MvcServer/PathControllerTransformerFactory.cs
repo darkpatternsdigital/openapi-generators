@@ -1,4 +1,5 @@
-﻿using DarkPatterns.OpenApi.Transformations;
+﻿using System;
+using DarkPatterns.OpenApi.Transformations;
 using DarkPatterns.OpenApi.Abstractions;
 using DarkPatterns.OpenApiCodegen.Handlebars;
 using DarkPatterns.Json.Documents;
@@ -8,7 +9,7 @@ namespace DarkPatterns.OpenApiCodegen.CSharp.MvcServer;
 
 public class PathControllerTransformerFactory(TransformSettings settings)
 {
-	public ISourceProvider Build(ParseResult<OpenApiDocument> parseResult, CSharpServerSchemaOptions options)
+	public ISourceProvider Build(ParseResult<OpenApiDocument> parseResult, CSharpServerSchemaOptions options, bool reportMissingAspNetCoreExtensions = false)
 	{
 		if (parseResult.Result is not { } document) return new DiagnosticOnlySourceProvider(parseResult.Diagnostics);
 		var handlebarsFactory = new HandlebarsFactory(ControllerHandlebarsTemplateProcess.CreateHandlebars);
@@ -28,6 +29,10 @@ public class PathControllerTransformerFactory(TransformSettings settings)
 			operationGrouping,
 			new DotNetMvcAddServicesHelperTransformer(controllerTransformer, operationGrouping),
 			new DotNetMvcSecurityPoliciesTransformer(controllerTransformer, document),
+			.. (reportMissingAspNetCoreExtensions
+				// After the controllers, which record whether they use the package
+				? (ISourceProvider[])[new MissingAspNetCoreExtensionsProvider(controllerTransformer, () => settings.SchemaRegistry.DocumentRegistry.ResolveLocation(document.Metadata))]
+				: []),
 		]);
 
 		return new SafeSourceProvider(result, (ex) =>
@@ -46,4 +51,11 @@ public class PathControllerTransformerFactory(TransformSettings settings)
 			);
 		});
 	}
+}
+
+/// <summary>Reports DPDAPI006 once for the document when its controllers use the package and the project doesn't reference it</summary>
+internal sealed class MissingAspNetCoreExtensionsProvider(CSharpControllerTransformer controllerTransformer, Func<Location> location) : ISourceProvider
+{
+	public SourcesResult GetSources() =>
+		new([], controllerTransformer.UsesAspNetCoreExtensions ? [new IncludeAspNetCoreExtensionsDiagnostic(location())] : []);
 }

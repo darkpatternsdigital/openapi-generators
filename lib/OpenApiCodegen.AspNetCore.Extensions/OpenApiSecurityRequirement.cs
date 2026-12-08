@@ -60,7 +60,7 @@ public sealed class OpenApiSecurityRequirement : AuthorizationHandler<OpenApiSec
 		var user = httpContext.User;
 		try
 		{
-			if (await requirement.IsSatisfiedAsync(httpContext, user).ConfigureAwait(false))
+			if ((await requirement.EvaluateAsync(httpContext, user).ConfigureAwait(false)).Succeeded)
 				context.Succeed(requirement);
 		}
 		finally
@@ -69,15 +69,24 @@ public sealed class OpenApiSecurityRequirement : AuthorizationHandler<OpenApiSec
 		}
 	}
 
-	private async Task<bool> IsSatisfiedAsync(HttpContext httpContext, ClaimsPrincipal user)
+	/// <summary>
+	/// Tries each alternative in turn, each starting from <paramref name="user"/>. When one succeeds,
+	/// <see cref="HttpContext.User"/> is left as that alternative authenticated it.
+	/// </summary>
+	internal async Task<SecurityEvaluation> EvaluateAsync(HttpContext httpContext, ClaimsPrincipal user)
 	{
 		var policyProvider = httpContext.RequestServices.GetRequiredService<IAuthorizationPolicyProvider>();
 		var policyEvaluator = httpContext.RequestServices.GetRequiredService<IPolicyEvaluator>();
+		var authenticationSchemes = new List<string>();
+		var forbidden = false;
 		foreach (var requirement in Requirements)
 		{
-			// An empty requirement allows anonymous requests
+			// An empty requirement allows anonymous requests, with the user from before any alternative
 			if (requirement.Count == 0)
-				return true;
+			{
+				httpContext.User = user;
+				return new(true, false, authenticationSchemes);
+			}
 
 			httpContext.User = user;
 
@@ -89,13 +98,15 @@ public sealed class OpenApiSecurityRequirement : AuthorizationHandler<OpenApiSec
 					builder.RequireAssertion(authorization => HasScopes(authorization.User, scopes));
 			}
 			var policy = builder.Build();
+			authenticationSchemes.AddRange([.. policy.AuthenticationSchemes.Except(authenticationSchemes)]);
 
 			var authenticateResult = await policyEvaluator.AuthenticateAsync(policy, httpContext).ConfigureAwait(false);
 			var authorizeResult = await policyEvaluator.AuthorizeAsync(policy, authenticateResult, httpContext, httpContext).ConfigureAwait(false);
 			if (authorizeResult.Succeeded)
-				return true;
+				return new(true, false, authenticationSchemes);
+			forbidden |= authorizeResult.Forbidden;
 		}
-		return false;
+		return new(false, forbidden, authenticationSchemes);
 	}
 
 	internal static async Task<AuthorizationPolicy> GetPolicyAsync(IAuthorizationPolicyProvider policyProvider, string scheme) =>
@@ -112,3 +123,6 @@ public sealed class OpenApiSecurityRequirement : AuthorizationHandler<OpenApiSec
 		return scopes.All(granted.Contains);
 	}
 }
+
+/// <summary>Whether a request satisfied the security requirements; otherwise, whether to forbid or challenge it, and with which schemes</summary>
+internal sealed record SecurityEvaluation(bool Succeeded, bool Forbidden, IReadOnlyList<string> AuthenticationSchemes);

@@ -6,6 +6,27 @@ every section between your version and the new one.
 
 Releases before C# 0.25.4 and TypeScript 0.13.0 aren't covered.
 
+## C# 0.37.0, AspNetCore.Extensions 0.2.0
+
+**MVC servers enforce alternatives and scopes with
+`DarkPatterns.OpenApiCodegen.AspNetCore.Extensions`.** Operations whose
+security requirements are alternatives, or have OAuth2 or OpenID Connect
+scopes, use `OpenApiSecurityAttribute` from the package instead of the
+`SecurityRequirementsAttribute` generated into each `…SecuritySchemes` class.
+It runs the same checks as the Minimal API output, so each alternative now
+starts from the request's original user rather than the one a failed
+alternative authenticated.
+
+- Projects with such operations need a reference to
+  `DarkPatterns.OpenApiCodegen.AspNetCore.Extensions` 0.2.0 or later. Without
+  it, the build reports warning `DPDAPI006` at the document and the generated
+  controllers don't compile.
+- The `…SecuritySchemes` classes keep only their policy-name constants and
+  `AllPolicies`. `ScopeClaimTypes` is gone; add claim types that list scopes to
+  `OpenApiSecurityRequirement.ScopeClaimTypes` in the package instead. Code
+  that refers to the generated `SecurityRequirementsAttribute` should use
+  `OpenApiSecurityAttribute`.
+
 ## C# 0.36.0
 
 **MVC servers declare optional values as `IOptional<T>?`.** The abstract

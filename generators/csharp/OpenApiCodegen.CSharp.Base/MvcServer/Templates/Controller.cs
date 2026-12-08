@@ -8,7 +8,6 @@ namespace DarkPatterns.OpenApiCodegen.CSharp.MvcServer.Templates;
 public record ControllerTemplate(
 	PartialHeader Header,
 	string? SecurityAttribute,
-	string SecurityRequirementsAttribute,
 
 	string PackageName,
 	string ClassName,
@@ -35,7 +34,7 @@ public record ControllerOperation(
 	Dictionary<string, string[]>[] RawSecurityRequirements,
 	bool AllowAnonymous,
 	string[] AuthorizePolicies,
-	bool UseSecurityRequirementsAttribute,
+	bool UseOpenApiSecurity,
 	string SourceReference
 )
 {

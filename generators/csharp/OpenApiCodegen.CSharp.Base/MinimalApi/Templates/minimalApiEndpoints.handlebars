@@ -59,7 +59,7 @@ namespace {{PackageName}}
             when those can't express the requirements (alternatives or OAuth2/OpenID Connect scopes)
             }}{{#if Operation.AllowAnonymous}}
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.AllowAnonymous({{RequestBody.Name}}Endpoint);{{/if}}{{#each Operation.AuthorizePolicies}}
-            global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization({{RequestBody.Name}}Endpoint, "{{this}}");{{/each}}{{#if Operation.UseSecurityRequirementsAttribute}}
+            global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization({{RequestBody.Name}}Endpoint, "{{this}}");{{/each}}{{#if Operation.UseOpenApiSecurity}}
             global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity({{RequestBody.Name}}Endpoint, endpoints.ServiceProvider, {{{jsonString Operation.EnforcedSecurityRequirements}}});{{/if}}{{#if Operation.SecurityRequirements}}{{#if @root.SecurityAttribute}}
             global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata({{RequestBody.Name}}Endpoint, new {{{@root.SecurityAttribute}}}({{{jsonString Operation.RawSecurityRequirements}}}));{{/if}}{{/if}}
             {{/each}}{{/each}}

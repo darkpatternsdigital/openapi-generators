@@ -38,6 +38,13 @@ public static class HandlebarsTemplateProcess
 				System.Text.Json.JsonSerializer.Serialize(System.Text.Json.JsonSerializer.Serialize(parameters[0]))
 		);
 
+		result.RegisterHelper(
+			"stringLiteral",
+			(Context context, Arguments parameters) =>
+				// A JSON string is also a C# and TypeScript string literal
+				System.Text.Json.JsonSerializer.Serialize(parameters[0]?.ToString())
+		);
+
 		result.AddTemplatesFromAssembly(typeof(HandlebarsTemplateProcess).Assembly);
 
 		return result;

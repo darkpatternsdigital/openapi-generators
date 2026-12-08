@@ -111,6 +111,28 @@ const server = setupServer(
 Each adapter's README covers more options, such as using `node-fetch` or
 running RxJS in Node.
 
+### Credentials
+
+For a document with `securitySchemes`, the generator also writes
+`credentials.ts`. Its `withCredentials` wraps the operations for any adapter,
+with a property for each scheme, named as in the document:
+
+```ts
+import { toFetchApi } from '@darkpatternsdigital/openapi-codegen-typescript-fetch';
+import operations from './api-generated/operations';
+import { withCredentials } from './api-generated/credentials';
+
+const api = toFetchApi(withCredentials(operations, { bearer: token }), fetch);
+```
+
+Each operation sends only the credentials its `security` (or the document's)
+names. When there are alternatives, it sends the first one whose credentials
+are all set. API keys go in their header, query parameter or cookie. `http`
+schemes are sent as `Authorization: <scheme> <credential>`, so a `basic`
+credential is the Base64 of `user:password`. `oauth2` and `openIdConnect`
+credentials are sent as bearer tokens. Set `clientSecurity: false` in the
+[options file](../reference/typescript-cli.md#options-file) to leave them out.
+
 ## Next steps
 
 - [CLI arguments and options](../reference/typescript-cli.md)

@@ -1,4 +1,6 @@
-﻿using DarkPatterns.Json.Specifications;
+﻿using System;
+using DarkPatterns.Json.Specifications;
+using DarkPatterns.OpenApi.Abstractions;
 using DarkPatterns.Json.Specifications.Keywords;
 using System.Text.Json.Nodes;
 
@@ -15,4 +17,18 @@ public static class SharedOpenApiExtensions
 
 		return useLegacyByDefault;
 	}
+
+	/// <summary>
+	/// The <c>Authorization</c> scheme a client sends this security scheme's credential with, or null for API keys
+	/// </summary>
+	public static string? ToAuthorizationScheme(this OpenApiSecurityScheme scheme) =>
+		scheme.Type switch
+		{
+			// HTTP authentication schemes are case-insensitive; use the registered capitalization for the common ones
+			SecuritySchemeType.Http when string.Equals(scheme.Scheme, "basic", StringComparison.OrdinalIgnoreCase) => "Basic",
+			SecuritySchemeType.Http when string.Equals(scheme.Scheme, "bearer", StringComparison.OrdinalIgnoreCase) => "Bearer",
+			SecuritySchemeType.Http => scheme.Scheme,
+			SecuritySchemeType.OAuth2 or SecuritySchemeType.OpenIdConnect => "Bearer",
+			_ => null,
+		};
 }

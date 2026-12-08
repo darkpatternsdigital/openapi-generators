@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using DarkPatterns.OpenApiCodegen.Handlebars.Templates;
 
 namespace DarkPatterns.OpenApiCodegen.CSharp.Client.Templates;
@@ -8,8 +9,38 @@ public record FullTemplate(
 
 	string PackageName,
 	string ClassName,
+	// Null when the document has no security schemes or the clientSecurity option is off
+	string? CredentialsClassName,
 
 	Operation[] Operations
+);
+
+public record CredentialsTemplate(
+	PartialHeader Header,
+
+	string PackageName,
+	string ClassName,
+	string ExtensionsClassName,
+	string MethodName,
+
+	CredentialScheme[] Schemes
+)
+{
+	public bool HasQuery => Schemes.Any(s => s.IsQuery);
+	public bool HasCookie => Schemes.Any(s => s.IsCookie);
+}
+
+public record CredentialScheme(
+	string SchemeName,
+	string PropertyName,
+	string? Description,
+	// The header, query parameter or cookie name of an apiKey scheme
+	string? ParameterName,
+	bool IsHeader,
+	bool IsQuery,
+	bool IsCookie,
+	// The Authorization scheme, such as Bearer, of http, oauth2 and openIdConnect schemes
+	string? AuthorizationScheme
 );
 
 public record Operation(

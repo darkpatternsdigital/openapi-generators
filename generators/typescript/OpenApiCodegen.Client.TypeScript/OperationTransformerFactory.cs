@@ -12,14 +12,15 @@ public class OperationTransformerFactory(TransformSettings settings)
 		ISourceProvider? result;
 		var handlebarsFactory = new HandlebarsFactory(OperationHandlebarsTemplateProcess.CreateHandlebars);
 		var schemaProvider = new TypeScriptSchemaSourceProvider(settings, options, handlebarsFactory);
-		var operationTransformer = new TypeScriptOperationTransformer(settings, options, handlebarsFactory);
+		var operationTransformer = new TypeScriptOperationTransformer(settings, document, options, handlebarsFactory);
 
 		var operationsSourceProvider = new OperationSourceTransformer(settings.SchemaRegistry.DocumentRegistry, document, operationTransformer);
 
 		result = new CompositeOpenApiSourceProvider([
 			operationsSourceProvider,
 			new AllOperationsBarrelTransformer(operationsSourceProvider, operationTransformer),
-			schemaProvider
+			schemaProvider,
+			new CredentialsTransformer(settings, document, options, handlebarsFactory),
 		]);
 		return result;
 	}

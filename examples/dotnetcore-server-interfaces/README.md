@@ -13,7 +13,7 @@ Sometimes, you want to build the example with a specific version, rather than wh
 dotnet build /p:UseProjectReferences=false /p:OpenApiMvcServerFullVersion=<your-version-here>
 ```
 
-The other packages take `OpenApiJsonExtensionsFullVersion` and, for `MinimalApiExample`, `OpenApiAspNetCoreExtensionsFullVersion`.
+The other packages take `OpenApiJsonExtensionsFullVersion` and `OpenApiAspNetCoreExtensionsFullVersion`.
 
 ## Building entirely locally
 

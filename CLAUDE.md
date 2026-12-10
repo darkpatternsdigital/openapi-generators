@@ -64,11 +64,15 @@ Generators:
 
 Lib-level shared assemblies (Json.*, OpenApi.*) are versioned together; bump `SharedAnalyzerLibrariesVersion` in `Directory.Build.props` whenever any internal library changes.
 
-Consumers reference `OpenApiCodegen.Json.Extensions` themselves; the C# package doesn't depend on it. The same goes for `lib/OpenApiCodegen.AspNetCore.Extensions` (ASP.NET Core runtime support: OpenAPI security requirements, validation, and the Minimal API output's binding and result types), which the Minimal API output uses; a missing reference is warning `DPDAPI006`, and there is no minimum-version check for it yet. When C# templates start using a newer `Json.Extensions` API, raise `MinimumJsonExtensionsVersion` in `OpenApiCSharpGenerator.cs`, so older references get warning `DPDAPI002` instead of a compile error.
+Consumers reference `OpenApiCodegen.Json.Extensions` themselves; the C# package doesn't depend on it. The same goes for `lib/OpenApiCodegen.AspNetCore.Extensions` (ASP.NET Core runtime support: OpenAPI security requirements, validation, and the Minimal API output's binding and result types), which the Minimal API output and MVC security alternatives and scopes use; a missing reference is warning `DPDAPI006`, and there is no minimum-version check for it yet. When C# templates start using a newer `Json.Extensions` API, raise `MinimumJsonExtensionsVersion` in `OpenApiCSharpGenerator.cs`, so older references get warning `DPDAPI002` instead of a compile error.
 
 ## Documentation
 
 User docs (`docs/`, package READMEs, `examples/`) are written for a senior .NET developer, and stay usable by beginners and agents: spell out what's specific to these generators (generated names, signatures and behavior, exactly) and leave out general .NET and ASP.NET knowledge and dev-environment detail. Take code samples from an example project through MarkdownSnippets rather than writing them by hand, so CI catches drift.
+
+## Comments
+
+Comment only what the code can't say: why a choice was made, or a constraint a reader would otherwise miss. Don't add comments that restate the next few lines, such as a `<summary>` on a small internal class or a note that a line runs after another. Don't describe past architecture ("as before X moved"); history belongs in commit messages and `docs/migration.md`. Public members still get `///` docs.
 
 ## Templates
 

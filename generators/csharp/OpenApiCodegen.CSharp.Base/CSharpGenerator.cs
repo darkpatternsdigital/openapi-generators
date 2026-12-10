@@ -99,7 +99,7 @@ public class CSharpGenerator : IOpenApiCodeGenerator
 			 let options = LoadOutputOptions(typeMvcServer, e.document, additionalTextInfos, metadataDiagnostics)
 			 where options != null
 			 let parseResult = CommonParsers.DefaultParsers.Parse(e.loaded, schemaRegistry)
-			 select new PathControllerTransformerFactory(settings).Build(parseResult, options)).ToArray();
+			 select new PathControllerTransformerFactory(settings).Build(parseResult, options, reportMissingAspNetCoreExtensions: GetCompilationFact(additionalTextInfos, propCompilationAspNetCoreExtensions) == false)).ToArray();
 		var minimalApiTransforms =
 			(from e in docs
 			 where e.document.Types.Contains(typeMinimalApi)

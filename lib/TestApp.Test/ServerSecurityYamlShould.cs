@@ -246,6 +246,6 @@ public class ServerSecurityYamlShould
 			.Select(a => a.Policy)
 			.Order();
 		Assert.Equal(policies, authorizePolicies);
-		Assert.Equal(usesFilter, action.GetCustomAttributes(typeof(ServerSecuritySecuritySchemes.SecurityRequirementsAttribute), false).Length > 0);
+		Assert.Equal(usesFilter, action.GetCustomAttributes(typeof(DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityAttribute), false).Length > 0);
 	}
 }

@@ -17,7 +17,7 @@ build, so nothing is checked in and the code always matches the document.
 ```xml
 <ItemGroup>
 	<PackageReference Include="DarkPatterns.OpenApiCodegen.Json.Extensions" Version="0.22.0" />
-	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.36.0" PrivateAssets="All" />
+	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.37.0" PrivateAssets="All" />
 </ItemGroup>
 ```
 
@@ -25,6 +25,11 @@ build, so nothing is checked in and the code always matches the document.
 package. The generator checks the `Json.Extensions` version: warning `DPDAPI001`
 means the reference is missing, and `DPDAPI002` means it's older than the
 generated code needs.
+
+A Minimal API server, or an MVC server with security requirements that are
+alternatives or have OAuth2 or OpenID Connect scopes, also needs
+`DarkPatterns.OpenApiCodegen.AspNetCore.Extensions`; warning `DPDAPI006` means
+the reference is missing.
 
 ## 2. Add an OpenAPI document
 

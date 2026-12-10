@@ -7,15 +7,6 @@
 
 	<Import Project="$(SolutionRoot)examples\dotnetcore-server-interfaces\tooling\server-generator-references.props" />
 
-	<ItemGroup Condition=" '$(UseProjectReferences)' != 'true' ">
-		<PackageReference Include="DarkPatterns.OpenApiCodegen.AspNetCore.Extensions" Condition=" '$(OpenApiAspNetCoreExtensionsFullVersion)' != '' " Version="$(OpenApiAspNetCoreExtensionsFullVersion)" />
-		<PackageReference Include="DarkPatterns.OpenApiCodegen.AspNetCore.Extensions" Condition=" '$(OpenApiAspNetCoreExtensionsFullVersion)' == '' and '$(VersionSuffix)' == '' " Version="$(OpenApiAspNetCoreExtensionsVersion)" />
-		<PackageReference Include="DarkPatterns.OpenApiCodegen.AspNetCore.Extensions" Condition=" '$(OpenApiAspNetCoreExtensionsFullVersion)' == '' and '$(VersionSuffix)' != '' " Version="$(OpenApiAspNetCoreExtensionsVersion)-$(VersionSuffix)" />
-	</ItemGroup>
-	<ItemGroup Condition=" '$(UseProjectReferences)' == 'true' ">
-		<ProjectReference Include="$(SolutionRoot)lib\OpenApiCodegen.AspNetCore.Extensions\OpenApiCodegen.AspNetCore.Extensions.csproj" />
-	</ItemGroup>
-
 	<ItemGroup>
 		<OpenApiSchemaMinimalApi Include="$(SolutionRoot)schemas\petstore.yaml" Link="Api\petstore.yaml" />
 	</ItemGroup>

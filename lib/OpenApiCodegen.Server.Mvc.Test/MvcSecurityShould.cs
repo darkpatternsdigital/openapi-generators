@@ -66,14 +66,15 @@ public class MvcSecurityShould
 	}
 
 	[Fact]
-	public void Use_the_package_filter_for_requirements_Authorize_cannot_express()
+	public void Derive_a_document_attribute_from_the_package_filter_for_requirements_Authorize_cannot_express()
 	{
 		var result = new CSharpGenerator().Generate([
 			new AdditionalTextInfo(Path.Combine(Path.GetTempPath(), "mvc-security.yaml"), WithScopes, ["MvcServer"], new Dictionary<string, string?> { ["Namespace"] = "DPD.Controller" }),
 		]);
 
 		var controller = result.Sources.Single(s => s.Key.EndsWith("ControllerBase.cs", System.StringComparison.Ordinal)).SourceText;
-		Assert.Contains("[global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityAttribute(", controller, System.StringComparison.Ordinal);
-		Assert.DoesNotContain(result.Sources, s => s.SourceText.Contains("class SecurityRequirementsAttribute", System.StringComparison.Ordinal));
+		Assert.Contains("SecuritySchemes.SecurityRequirementsAttribute(", controller, System.StringComparison.Ordinal);
+		var securitySchemes = result.Sources.Single(s => s.Key.EndsWith("SecuritySchemes.cs", System.StringComparison.Ordinal)).SourceText;
+		Assert.Contains("class SecurityRequirementsAttribute : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityAttribute", securitySchemes, System.StringComparison.Ordinal);
 	}
 }

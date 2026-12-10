@@ -8,6 +8,7 @@ namespace DarkPatterns.OpenApiCodegen.CSharp.MvcServer.Templates;
 public record ControllerTemplate(
 	PartialHeader Header,
 	string? SecurityAttribute,
+	string SecurityRequirementsAttribute,
 
 	string PackageName,
 	string ClassName,

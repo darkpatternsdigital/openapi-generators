@@ -24,8 +24,11 @@ namespace DarkPatterns.OpenApiCodegen.AspNetCore.Extensions;
 public sealed class OpenApiSecurityRequirement : AuthorizationHandler<OpenApiSecurityRequirement>, IAuthorizationRequirement
 {
 	/// <param name="securityRequirements">The OpenAPI security requirements, as JSON: an array of objects that map each scheme name to its scopes</param>
-	public OpenApiSecurityRequirement(string securityRequirements)
+	/// <param name="scopeClaimTypes">Claim types that list the user's OAuth2 scopes, separated by spaces. Generated code passes the document's <c>ScopeClaimTypes</c>, so claim types added to it later still apply.</param>
+	public OpenApiSecurityRequirement(string securityRequirements, ISet<string> scopeClaimTypes)
 	{
+		ArgumentNullException.ThrowIfNull(scopeClaimTypes);
+		ScopeClaimTypes = scopeClaimTypes;
 		using var document = JsonDocument.Parse(securityRequirements);
 		Requirements = [
 			.. from requirement in document.RootElement.EnumerateArray()
@@ -40,12 +43,7 @@ public sealed class OpenApiSecurityRequirement : AuthorizationHandler<OpenApiSec
 	public IReadOnlyList<IReadOnlyList<KeyValuePair<string, IReadOnlyList<string>>>> Requirements { get; }
 
 	/// <summary>Claim types that list the user's OAuth2 scopes, separated by spaces</summary>
-	public static ISet<string> ScopeClaimTypes { get; } = new HashSet<string>
-	{
-		"scope",
-		"scp",
-		"http://schemas.microsoft.com/identity/claims/scope",
-	};
+	public ISet<string> ScopeClaimTypes { get; }
 
 	/// <inheritdoc />
 	protected override async Task HandleRequirementAsync(AuthorizationHandlerContext context, OpenApiSecurityRequirement requirement)
@@ -113,7 +111,7 @@ public sealed class OpenApiSecurityRequirement : AuthorizationHandler<OpenApiSec
 		await policyProvider.GetPolicyAsync(scheme).ConfigureAwait(false)
 			?? throw new InvalidOperationException($"The AuthorizationPolicy named: '{scheme}' was not found.");
 
-	private static bool HasScopes(ClaimsPrincipal user, IReadOnlyList<string> scopes)
+	private bool HasScopes(ClaimsPrincipal user, IReadOnlyList<string> scopes)
 	{
 		var granted = new HashSet<string>(
 			from claim in user.Claims

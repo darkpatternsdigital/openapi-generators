@@ -13,6 +13,16 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OAuth
 { 
     public static class OAuthScopesSampleApiEndpoints
     {
+        /// <summary>
+        /// Claim types that list the user's OAuth2 scopes, separated by spaces, for this document's security requirements
+        /// </summary>
+        public static global::System.Collections.Generic.ISet<string> ScopeClaimTypes { get; } = new global::System.Collections.Generic.HashSet<string>
+        {
+            "scope",
+            "scp",
+            "http://schemas.microsoft.com/identity/claims/scope",
+        };
+
         /// <summary>Maps the routes of the document. Each operation's handler interface is resolved from the request's services.</summary>
         /// <returns>The group of these routes, to add conventions such as authorization to all of them</returns>
         public static global::Microsoft.AspNetCore.Routing.RouteGroupBuilder MapOAuthScopesSampleApi(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
@@ -34,7 +44,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.OAuth
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetAddressHandler? __handler
             ) => __handler is null ? IGetAddressHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAddress(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetAddressEndpoint, 200, typeof(string), "application/json");
-            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetAddressEndpoint, endpoints.ServiceProvider, "[{\u0022ApiKeyAuth\u0022:[]},{\u0022OAuth2\u0022:[\u0022read:user\u0022,\u0022user:email\u0022]}]");
+            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetAddressEndpoint, endpoints.ServiceProvider, "[{\u0022ApiKeyAuth\u0022:[]},{\u0022OAuth2\u0022:[\u0022read:user\u0022,\u0022user:email\u0022]}]", ScopeClaimTypes);
             
             return group;
         }

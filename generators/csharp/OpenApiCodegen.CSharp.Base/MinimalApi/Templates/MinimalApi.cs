@@ -59,4 +59,7 @@ public record MinimalApiEndpointsTemplate(
 
 	// The same operations as the MVC output
 	ControllerOperation[] Operations
-);
+)
+{
+	public bool UsesOpenApiSecurity => Operations.Any(operation => operation.UseOpenApiSecurity);
+}

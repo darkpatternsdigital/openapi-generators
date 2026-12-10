@@ -5,7 +5,7 @@ namespace DarkPatterns.OpenApiCodegen.CSharp;
 
 /// <summary>
 /// The project doesn't reference DarkPatterns.OpenApiCodegen.AspNetCore.Extensions, but a document's generated code uses
-/// it: a Minimal API document, or an MVC document whose security requirements need <c>OpenApiSecurityAttribute</c>.
+/// it: a Minimal API document, or an MVC document whose security requirements need its <c>SecurityRequirementsAttribute</c>.
 /// </summary>
 public record IncludeAspNetCoreExtensionsDiagnostic(Location Location) : DiagnosticBase(Location)
 {

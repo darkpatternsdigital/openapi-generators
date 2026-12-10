@@ -25,23 +25,24 @@ Existing calls are unchanged.
 ## C# 0.37.0, AspNetCore.Extensions 0.2.0
 
 **MVC servers enforce alternatives and scopes with
-`DarkPatterns.OpenApiCodegen.AspNetCore.Extensions`.** Operations whose
-security requirements are alternatives, or have OAuth2 or OpenID Connect
-scopes, use `OpenApiSecurityAttribute` from the package instead of the
-`SecurityRequirementsAttribute` generated into each `…SecuritySchemes` class.
-It runs the same checks as the Minimal API output, so each alternative now
-starts from the request's original user rather than the one a failed
-alternative authenticated.
+`DarkPatterns.OpenApiCodegen.AspNetCore.Extensions`.** The
+`SecurityRequirementsAttribute` generated into each `…SecuritySchemes` class
+now derives from `OpenApiSecurityAttribute` in the package, which runs the same
+checks as the Minimal API output. Each alternative now starts from the
+request's original user rather than the one a failed alternative authenticated.
+Each document keeps its own attribute type and `ScopeClaimTypes`.
 
-- Projects with such operations need a reference to
+- Projects with operations whose security requirements are alternatives, or
+  have OAuth2 or OpenID Connect scopes, need a reference to
   `DarkPatterns.OpenApiCodegen.AspNetCore.Extensions` 0.2.0 or later. Without
   it, the build reports warning `DPDAPI006` at the document and the generated
-  controllers don't compile.
-- The `…SecuritySchemes` classes keep only their policy-name constants and
-  `AllPolicies`. `ScopeClaimTypes` is gone; add claim types that list scopes to
-  `OpenApiSecurityRequirement.ScopeClaimTypes` in the package instead. Code
-  that refers to the generated `SecurityRequirementsAttribute` should use
-  `OpenApiSecurityAttribute`.
+  code doesn't compile.
+- `SecurityRequirementsAttribute` is generated only for documents with such
+  operations. Code that refers to it in other documents no longer compiles.
+- Minimal API documents with such operations get a `ScopeClaimTypes` set on
+  their `…Endpoints` class. `RequireOpenApiSecurity` and the
+  `OpenApiSecurityRequirement` constructor take the scope claim types as a
+  parameter, replacing the static `OpenApiSecurityRequirement.ScopeClaimTypes`.
 
 ## C# 0.36.0
 

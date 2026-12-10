@@ -41,6 +41,7 @@ public class CSharpControllerTransformer(TransformSettings settings, OpenApiDocu
 		var template = new Templates.ControllerTemplate(
 			Header: settings.Header(document.Id),
 			SecurityAttribute: options.SecurityAttribute,
+			SecurityRequirementsAttribute: $"global::{baseNamespace}.{SecuritySchemesClassName}.SecurityRequirementsAttribute",
 
 			PackageName: baseNamespace,
 			ClassName: className,
@@ -100,9 +101,10 @@ public class CSharpControllerTransformer(TransformSettings settings, OpenApiDocu
 				PackageName: baseNamespace,
 				Schemes: [
 					.. from scheme in schemes.Distinct()
-					   let propertyName = CSharpNaming.ToPropertyName(scheme, [.. options.ReservedIdentifiers(), "AllPolicies"])
+					   let propertyName = CSharpNaming.ToPropertyName(scheme, [.. options.ReservedIdentifiers(), "AllPolicies", "ScopeClaimTypes", "SecurityRequirementsAttribute"])
 					   select new Templates.SecuritySchemeReference(propertyName, scheme)
-				]
+				],
+				IncludeSecurityRequirementsAttribute: UsesAspNetCoreExtensions
 			))
 		)];
 	}

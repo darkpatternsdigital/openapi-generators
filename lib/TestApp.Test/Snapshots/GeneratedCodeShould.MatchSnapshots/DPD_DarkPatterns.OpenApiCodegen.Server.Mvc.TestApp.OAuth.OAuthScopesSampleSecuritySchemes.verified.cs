@@ -17,5 +17,29 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.OAuth
             ApiKeyAuth,
             OAuth2,
         };
+
+        /// <summary>
+        /// Claim types that list the user's OAuth2 scopes, separated by spaces
+        /// </summary>
+        public static global::System.Collections.Generic.ISet<string> ScopeClaimTypes { get; } = new global::System.Collections.Generic.HashSet<string>
+        {
+            "scope",
+            "scp",
+            "http://schemas.microsoft.com/identity/claims/scope",
+        };
+
+        /// <summary>
+        /// Allows a request that satisfies any one of the OpenAPI security requirements. A requirement is satisfied
+        /// when the policy named for each of its schemes succeeds and the user has each of its scopes, from
+        /// <see cref="ScopeClaimTypes"/>.
+        /// </summary>
+        public sealed class SecurityRequirementsAttribute : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityAttribute
+        {
+            /// <param name="securityRequirements">The OpenAPI security requirements, as JSON</param>
+            public SecurityRequirementsAttribute(string securityRequirements)
+                : base(securityRequirements, ScopeClaimTypes)
+            {
+            }
+        }
     }
 }

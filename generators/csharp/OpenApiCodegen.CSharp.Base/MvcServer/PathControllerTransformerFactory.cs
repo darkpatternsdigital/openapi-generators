@@ -28,6 +28,7 @@ public class PathControllerTransformerFactory(TransformSettings settings)
 			new DiagnosticOnlySourceProvider(parseResult.Diagnostics),
 			operationGrouping,
 			new DotNetMvcAddServicesHelperTransformer(controllerTransformer, operationGrouping),
+			// After the controllers, which record whether to generate SecurityRequirementsAttribute
 			new DotNetMvcSecurityPoliciesTransformer(controllerTransformer, document),
 			.. (reportMissingAspNetCoreExtensions
 				// After the controllers, which record whether they use the package

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
@@ -18,12 +19,13 @@ public static class OpenApiSecurityEndpointConventionBuilderExtensions
 	/// </summary>
 	/// <param name="services">The application's services, which provide the authorization policies</param>
 	/// <param name="securityRequirements">The OpenAPI security requirements, as JSON: an array of objects that map each scheme name to its scopes</param>
-	public static TBuilder RequireOpenApiSecurity<TBuilder>(this TBuilder builder, IServiceProvider services, string securityRequirements)
+	/// <param name="scopeClaimTypes">Claim types that list the user's OAuth2 scopes, separated by spaces</param>
+	public static TBuilder RequireOpenApiSecurity<TBuilder>(this TBuilder builder, IServiceProvider services, string securityRequirements, ISet<string> scopeClaimTypes)
 		where TBuilder : IEndpointConventionBuilder
 	{
 		ArgumentNullException.ThrowIfNull(builder);
 		ArgumentNullException.ThrowIfNull(services);
-		var requirement = new OpenApiSecurityRequirement(securityRequirements);
+		var requirement = new OpenApiSecurityRequirement(securityRequirements, scopeClaimTypes);
 
 		// Policy providers may be scoped
 		using var scope = services.CreateScope();

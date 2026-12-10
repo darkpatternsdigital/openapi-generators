@@ -42,7 +42,7 @@ namespace {{PackageName}}
         }}{{#if Operation.AllowAnonymous}}
         [global::Microsoft.AspNetCore.Authorization.AllowAnonymous]{{/if}}{{#each Operation.AuthorizePolicies}}
         [global::Microsoft.AspNetCore.Authorization.Authorize(Policy = "{{this}}")]{{/each}}{{#if Operation.UseOpenApiSecurity}}
-        [global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityAttribute({{{jsonString Operation.EnforcedSecurityRequirements}}})]{{/if}}
+        [{{{@root.SecurityRequirementsAttribute}}}({{{jsonString Operation.EnforcedSecurityRequirements}}})]{{/if}}
         {{#if Operation.SecurityRequirements}}{{#if @root.SecurityAttribute~}}
         [{{{@root.SecurityAttribute}}}({{{jsonString Operation.RawSecurityRequirements}}})]
         {{~/if}}{{/if}}

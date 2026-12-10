@@ -1,6 +1,7 @@
 using DarkPatterns.OpenApiCodegen.Client.TypeScript.Utils;
 using static DarkPatterns.OpenApiCodegen.Client.TypeScript.Utils.GenerationUtilities;
 using System;
+using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
@@ -274,28 +275,52 @@ public class OasClientRequestsShould
 		CompareJson(JsonNode.Parse(result.Output), new { contentType = "application/xml", body = "<item><name>n</name></item>" });
 	}
 
-	// The credential parameters are illustrative: the generated client has no way to supply credentials yet
-	[Theory(Skip = "OpenAPI 3.0 gap (Client security): security requirements are ignored; there is no way to supply credentials")]
+	[Theory]
 	[InlineData("getWithHeaderKey", "headerKey", "secret", "X-API-Key", "secret")]
 	[InlineData("getWithCookieKey", "cookieKey", "secret", "Cookie", "session=secret")]
 	[InlineData("getWithBasic", "basic", "dXNlcjpwYXNz", "Authorization", "Basic dXNlcjpwYXNz")]
 	[InlineData("getWithBearer", "bearer", "token", "Authorization", "Bearer token")]
 	[InlineData("getWithOAuth2", "oauth2", "token", "Authorization", "Bearer token")]
 	[InlineData("getWithOpenIdConnect", "openId", "token", "Authorization", "Bearer token")]
+	// Operations without security use the document's requirements
+	[InlineData("getWithDocumentDefault", "bearer", "token", "Authorization", "Bearer token")]
+	[InlineData("getWithEither", "bearer", "token", "Authorization", "Bearer token")]
 	public async Task Apply_credentials_in_headers(string operation, string credentialName, string credential, string headerName, string expected)
 	{
-		var result = await commonDirectory.ConvertRequest("oas-client-security.yaml", operation, new JsonObject { [credentialName] = credential });
+		var result = await commonDirectory.ConvertRequestWithCredentials("oas-client-security.yaml", operation, new JsonObject { [credentialName] = credential });
 
 		Assert.Equal(0, result.ExitCode);
 		Assert.Equal(expected, JsonNode.Parse(result.Output)?["headers"]?[headerName]?.GetValue<string>());
 	}
 
-	[Fact(Skip = "OpenAPI 3.0 gap (Client security): security requirements are ignored; there is no way to supply credentials")]
+	[Fact]
+	public async Task Apply_the_first_alternative_with_every_credential_set()
+	{
+		var result = await commonDirectory.ConvertRequestWithCredentials("oas-client-security.yaml", "getWithEither", new { headerKey = "secret", bearer = "token" });
+
+		Assert.Equal(0, result.ExitCode);
+		CompareJson(JsonNode.Parse(result.Output)?["headers"], new Dictionary<string, string> { ["X-API-Key"] = "secret" });
+	}
+
+	[Fact]
 	public async Task Apply_api_keys_in_query()
 	{
-		var result = await commonDirectory.ConvertRequest("oas-client-security.yaml", "getWithQueryKey", new { queryKey = "secret" });
+		var result = await commonDirectory.ConvertRequestWithCredentials("oas-client-security.yaml", "getWithQueryKey", new { queryKey = "secret" });
 
 		AssertRequestSuccess(result, "GET", "/query-key?api_key=secret");
+	}
+
+	[Theory]
+	// Credentials for a scheme the operation doesn't use
+	[InlineData("getWithBearer", "headerKey")]
+	// security: [] means the operation is public
+	[InlineData("getPublic", "bearer")]
+	public async Task Send_only_credentials_the_operation_requires(string operation, string credentialName)
+	{
+		var result = await commonDirectory.ConvertRequestWithCredentials("oas-client-security.yaml", operation, new JsonObject { [credentialName] = "secret" });
+
+		Assert.Equal(0, result.ExitCode);
+		CompareJson(JsonNode.Parse(result.Output)?["headers"], new Dictionary<string, string>());
 	}
 
 	[Fact(Skip = "OpenAPI 3.0 gap (Servers): servers are ignored; requests use the path alone")]

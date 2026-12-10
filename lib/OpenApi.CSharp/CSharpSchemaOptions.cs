@@ -21,6 +21,8 @@ namespace DarkPatterns.OpenApi.CSharp
 		public Dictionary<string, OpenApiTypeFormats> Types { get; } = new();
 		// oneOf models as System.Text.Json union types; null uses them when the framework supports them (.NET 11+)
 		public bool? JsonUnions { get; set; }
+		// Clients generate a credentials type and send the credentials each operation's security requirements name
+		public bool ClientSecurity { get; set; } = true;
 
 		internal string Find(string type, string? format)
 		{

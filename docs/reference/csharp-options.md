@@ -46,6 +46,7 @@ servers,
 | `overrideNames` | none | Maps a schema's URI to a namespace-qualified C# type name. Experimental, and may change or be removed. |
 | `jsonUnions` | on for .NET 11+ | Whether `oneOf` models are System.Text.Json union types. Project-wide options only. See [`oneOf` and System.Text.Json unions](#oneof-and-systemtextjson-unions). |
 | `securityAttribute` | none | An attribute added to each controller action whose operation has `security`, or inherits the document's. Its one argument is a string with those security requirements as JSON. Servers only. |
+| `clientSecurity` | `true` | Whether clients generate a credentials type and record each operation's security requirements on its requests. See [Credentials](../getting-started/csharp.md#credentials). Clients only. |
 | `extensions.controllerName` | `dotnet-mvc-server-controller` | The extension name (without `x-`) that sets an operation's controller. |
 | `extensions.typeNameOverride` | `dotnet-type-name` | The extension name (without `x-`) that sets a schema's type name. |
 | `extensions.namespaceOverride` | `dotnet-type-namespace` | The extension name (without `x-`) that sets a schema's namespace. |

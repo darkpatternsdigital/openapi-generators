@@ -37,4 +37,14 @@ public static class OperationHandlebarsTemplateProcess
 		return sr.ToString();
 	}
 
+	public static string ProcessCredentials(this IHandlebars handlebars, Templates.CredentialsTemplate credentialsTemplate)
+	{
+		var template = handlebars.Configuration.RegisteredTemplates["credentials"];
+
+		using var sr = new StringWriter();
+		var dict = BaseProcess.ToDictionary(credentialsTemplate);
+		template(sr, dict);
+		return sr.ToString();
+	}
+
 }

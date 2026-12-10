@@ -13,7 +13,7 @@ The generated code uses two runtime packages besides the generator:
 <ItemGroup>
 	<PackageReference Include="DarkPatterns.OpenApiCodegen.Json.Extensions" Version="0.22.0" />
 	<PackageReference Include="DarkPatterns.OpenApiCodegen.AspNetCore.Extensions" Version="0.2.0" />
-	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.37.0" PrivateAssets="All" />
+	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.38.0" PrivateAssets="All" />
 
 	<OpenApiSchemaMinimalApi Include="Api/petstore.yaml" PathPrefix="/api" />
 </ItemGroup>

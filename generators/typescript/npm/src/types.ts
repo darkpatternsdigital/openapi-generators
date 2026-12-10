@@ -96,6 +96,8 @@ export type RequestConversion<
 		AdapterRequestArgs
 	>;
 	response: TransformResponse<TResponses>;
+	/** Alternative security requirements, each a list of security scheme names; see `withSecurityCredentials` */
+	security?: ReadonlyArray<readonly string[]>;
 } & (TCallType extends 'no-body'
 	? {}
 	: {

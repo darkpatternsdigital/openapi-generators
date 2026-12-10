@@ -30,6 +30,8 @@ public record Operation(
 {
 	public bool HasQueryInPath => Path.Contains('?');
 	public bool HasCookieParams => SharedParams.Any(p => p.IsCookieParam);
+	// False when the document has no security schemes or the clientSecurity option is off
+	public bool IncludeSecurity { get; init; }
 };
 
 public record OperationParameter(

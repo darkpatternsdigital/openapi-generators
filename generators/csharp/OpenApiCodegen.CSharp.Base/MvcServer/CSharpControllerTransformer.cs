@@ -12,7 +12,6 @@ namespace DarkPatterns.OpenApiCodegen.CSharp.MvcServer;
 
 public class CSharpControllerTransformer(TransformSettings settings, OpenApiDocument document, CSharpServerSchemaOptions options, HandlebarsFactory handlebarsFactory) : IOpenApiOperationControllerTransformer
 {
-	// Whether any operation needs DarkPatterns.OpenApiCodegen.AspNetCore.Extensions, so far
 	public bool UsesAspNetCoreExtensions { get; private set; }
 
 	public SourceEntry TransformController(string groupName, OperationGroupData groupData, OpenApiTransformDiagnostic diagnostic)

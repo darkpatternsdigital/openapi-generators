@@ -81,7 +81,7 @@ public sealed class OpenApiSecurityRequirement : AuthorizationHandler<OpenApiSec
 		var forbidden = false;
 		foreach (var requirement in Requirements)
 		{
-			// An empty requirement allows anonymous requests, with the user from before any alternative
+			// An empty requirement allows anonymous requests
 			if (requirement.Count == 0)
 			{
 				httpContext.User = user;
@@ -124,5 +124,4 @@ public sealed class OpenApiSecurityRequirement : AuthorizationHandler<OpenApiSec
 	}
 }
 
-/// <summary>Whether a request satisfied the security requirements; otherwise, whether to forbid or challenge it, and with which schemes</summary>
 internal sealed record SecurityEvaluation(bool Succeeded, bool Forbidden, IReadOnlyList<string> AuthenticationSchemes);

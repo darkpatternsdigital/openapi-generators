@@ -28,10 +28,8 @@ public class PathControllerTransformerFactory(TransformSettings settings)
 			new DiagnosticOnlySourceProvider(parseResult.Diagnostics),
 			operationGrouping,
 			new DotNetMvcAddServicesHelperTransformer(controllerTransformer, operationGrouping),
-			// After the controllers, which record whether to generate SecurityRequirementsAttribute
 			new DotNetMvcSecurityPoliciesTransformer(controllerTransformer, document),
 			.. (reportMissingAspNetCoreExtensions
-				// After the controllers, which record whether they use the package
 				? (ISourceProvider[])[new MissingAspNetCoreExtensionsProvider(controllerTransformer, () => settings.SchemaRegistry.DocumentRegistry.ResolveLocation(document.Metadata))]
 				: []),
 		]);
@@ -54,7 +52,6 @@ public class PathControllerTransformerFactory(TransformSettings settings)
 	}
 }
 
-/// <summary>Reports DPDAPI006 once for the document when its controllers use the package and the project doesn't reference it</summary>
 internal sealed class MissingAspNetCoreExtensionsProvider(CSharpControllerTransformer controllerTransformer, Func<Location> location) : ISourceProvider
 {
 	public SourcesResult GetSources() =>

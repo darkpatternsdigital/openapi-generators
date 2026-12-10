@@ -1,7 +1,7 @@
 Adds ASP.NET Core support leveraged by servers that the DarkPatterns.OpenApiCodegen.CSharp nuget package generates.
 
 - `OpenApiSecurityRequirement`, `RequireOpenApiSecurity` and `OpenApiSecurityAttribute`
-    - Requires a request to satisfy any one of an operation's OpenAPI security requirements, with OAuth2 and OpenID Connect scopes. Generated Minimal API endpoints (`RequireOpenApiSecurity`) and MVC actions (a `SecurityRequirementsAttribute` derived from `OpenApiSecurityAttribute` for each document) use it when ASP.NET Core's `RequireAuthorization` or `[Authorize]` can't express the requirements. Each document passes its own `ScopeClaimTypes`, the claim types that list scopes.
+    - Requires a request to satisfy any one of an operation's OpenAPI security requirements, with OAuth2 and OpenID Connect scopes. Generated Minimal API endpoints (`RequireOpenApiSecurity`) and MVC actions (each document's `SecurityRequirementsAttribute`, derived from `OpenApiSecurityAttribute`) use it when ASP.NET Core's `RequireAuthorization` or `[Authorize]` can't express the requirements. Add claim types that list scopes to `OpenApiSecurityRequirement.ScopeClaimTypes`.
 - Minimal API binding and results (`DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi`)
     - `RequestValue<T>` with `[FromQueryValue]`, `[FromHeaderValue]` and `[FromCookieValue]` binds cookies, and optional query and header values, as MVC does. `Base64Value` and `EnumValue<T>` parse base64 and generated enum values. `HeadersResult` and `BodyResult<T>` write the responses of generated result types.
 - `AddOpenApiValidation` (.NET 11 and later)

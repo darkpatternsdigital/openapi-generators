@@ -7,22 +7,6 @@ namespace {{PackageName}}
 { 
     public static class {{EndpointsClassName}}
     {
-{{!
-    Only when RequireOpenApiSecurity uses it. Each document has its own, as the MVC output's …SecuritySchemes class
-    does, so documents can read scopes from different claims.
-}}
-{{#if UsesOpenApiSecurity}}
-        /// <summary>
-        /// Claim types that list the user's OAuth2 scopes, separated by spaces, for this document's security requirements
-        /// </summary>
-        public static global::System.Collections.Generic.ISet<string> ScopeClaimTypes { get; } = new global::System.Collections.Generic.HashSet<string>
-        {
-            "scope",
-            "scp",
-            "http://schemas.microsoft.com/identity/claims/scope",
-        };
-
-{{/if}}
         /// <summary>Maps the routes of the document. Each operation's handler interface is resolved from the request's services.</summary>
         /// <returns>The group of these routes, to add conventions such as authorization to all of them</returns>
         public static global::Microsoft.AspNetCore.Routing.RouteGroupBuilder {{MapMethodName}}(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
@@ -75,8 +59,8 @@ namespace {{PackageName}}
             when those can't express the requirements (alternatives or OAuth2/OpenID Connect scopes)
             }}{{#if Operation.AllowAnonymous}}
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.AllowAnonymous({{RequestBody.Name}}Endpoint);{{/if}}{{#each Operation.AuthorizePolicies}}
-            global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization({{RequestBody.Name}}Endpoint, "{{this}}");{{/each}}{{#if Operation.UseOpenApiSecurity}}
-            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity({{RequestBody.Name}}Endpoint, endpoints.ServiceProvider, {{{jsonString Operation.EnforcedSecurityRequirements}}}, ScopeClaimTypes);{{/if}}{{#if Operation.SecurityRequirements}}{{#if @root.SecurityAttribute}}
+            global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization({{RequestBody.Name}}Endpoint, "{{this}}");{{/each}}{{#if Operation.UseSecurityRequirementsAttribute}}
+            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity({{RequestBody.Name}}Endpoint, endpoints.ServiceProvider, {{{jsonString Operation.EnforcedSecurityRequirements}}});{{/if}}{{#if Operation.SecurityRequirements}}{{#if @root.SecurityAttribute}}
             global::Microsoft.AspNetCore.Builder.RoutingEndpointConventionBuilderExtensions.WithMetadata({{RequestBody.Name}}Endpoint, new {{{@root.SecurityAttribute}}}({{{jsonString Operation.RawSecurityRequirements}}}));{{/if}}{{/if}}
             {{/each}}{{/each}}
             return group;

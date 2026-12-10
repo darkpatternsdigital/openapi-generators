@@ -26,21 +26,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp;
 /// </summary>
 public class OpenApiSecurityRequirementShould
 {
-	private static readonly HashSet<string> ScopeClaimTypes = ["scope"];
-
-	[Theory]
-	[InlineData("x-scopes", 200)]
-	[InlineData("scope", 403)]
-	public async Task Read_scopes_from_the_claim_types_it_was_given(string scopeClaimType, int expected)
-	{
-		// The X-A header's value is also an x-scopes claim
-		await using var app = await StartAsync("""[{"A":["read"]}]""", new HashSet<string> { scopeClaimType });
-
-		using var response = await app.GetTestClient().SendAsync(Request(("X-A", "read")));
-
-		Assert.Equal(expected, (int)response.StatusCode);
-	}
-
 	[Theory]
 	[InlineData("X-A")]
 	[InlineData("X-B")]
@@ -78,7 +63,7 @@ public class OpenApiSecurityRequirementShould
 	[Fact]
 	public async Task Explain_that_it_needs_the_HttpContext_as_the_authorization_resource()
 	{
-		var requirement = new OpenApiSecurityRequirement("""[{"A":[]}]""", ScopeClaimTypes);
+		var requirement = new OpenApiSecurityRequirement("""[{"A":[]}]""");
 		var context = new AuthorizationHandlerContext([requirement], new ClaimsPrincipal(), resource: new object());
 
 		var ex = await Assert.ThrowsAsync<InvalidOperationException>(() => requirement.HandleAsync(context));
@@ -97,7 +82,7 @@ public class OpenApiSecurityRequirementShould
 		builder.Services.AddScoped<IAuthorizationPolicyProvider, DefaultAuthorizationPolicyProvider>();
 		await using var app = builder.Build();
 
-		app.MapGet("/", () => "ok").RequireOpenApiSecurity(app.Services, """[{"A":[]}]""", ScopeClaimTypes);
+		app.MapGet("/", () => "ok").RequireOpenApiSecurity(app.Services, """[{"A":[]}]""");
 	}
 
 	[Fact]
@@ -109,7 +94,7 @@ public class OpenApiSecurityRequirementShould
 		builder.Services.AddAuthorizationCore(options => options.AddPolicy("A", policy => policy.RequireAuthenticatedUser()));
 		await using var app = builder.Build();
 
-		var ex = Assert.Throws<InvalidOperationException>(() => app.MapGet("/", () => "ok").RequireOpenApiSecurity(app.Services, """[{"A":[]}]""", ScopeClaimTypes));
+		var ex = Assert.Throws<InvalidOperationException>(() => app.MapGet("/", () => "ok").RequireOpenApiSecurity(app.Services, """[{"A":[]}]"""));
 		Assert.Contains("AddAuthorization", ex.Message);
 	}
 
@@ -121,7 +106,7 @@ public class OpenApiSecurityRequirementShould
 		return request;
 	}
 
-	private static async Task<WebApplication> StartAsync(string securityRequirements, ISet<string>? scopeClaimTypes = null)
+	private static async Task<WebApplication> StartAsync(string securityRequirements)
 	{
 		var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = Environments.Development });
 		builder.WebHost.UseTestServer();
@@ -136,7 +121,7 @@ public class OpenApiSecurityRequirementShould
 			.AddPolicy("Default", policy => policy.RequireAuthenticatedUser());
 		var app = builder.Build();
 		app.MapGet("/", (HttpContext context) => string.Join(",", context.User.Identities.Where(i => i.IsAuthenticated).Select(i => i.AuthenticationType).Order()))
-			.RequireOpenApiSecurity(app.Services, securityRequirements, scopeClaimTypes ?? ScopeClaimTypes);
+			.RequireOpenApiSecurity(app.Services, securityRequirements);
 		await app.StartAsync();
 		return app;
 	}
@@ -146,7 +131,7 @@ public class OpenApiSecurityRequirementShould
 	{
 		protected override Task<AuthenticateResult> HandleAuthenticateAsync() =>
 			Task.FromResult(Request.Headers.TryGetValue("X-" + Scheme.Name, out var value)
-				? AuthenticateResult.Success(new AuthenticationTicket(new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Name, value!), new Claim("x-scopes", value!)], Scheme.Name)), Scheme.Name))
+				? AuthenticateResult.Success(new AuthenticationTicket(new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Name, value!)], Scheme.Name)), Scheme.Name))
 				: AuthenticateResult.NoResult());
 	}
 }

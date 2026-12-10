@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
@@ -24,10 +23,9 @@ public abstract class OpenApiSecurityAttribute : Attribute, IAsyncAuthorizationF
 	private readonly OpenApiSecurityRequirement requirement;
 
 	/// <param name="securityRequirements">The OpenAPI security requirements, as JSON: an array of objects that map each scheme name to its scopes</param>
-	/// <param name="scopeClaimTypes">Claim types that list the user's OAuth2 scopes, separated by spaces</param>
-	protected OpenApiSecurityAttribute(string securityRequirements, ISet<string> scopeClaimTypes)
+	protected OpenApiSecurityAttribute(string securityRequirements)
 	{
-		requirement = new(securityRequirements, scopeClaimTypes);
+		requirement = new(securityRequirements);
 	}
 
 	/// <inheritdoc />

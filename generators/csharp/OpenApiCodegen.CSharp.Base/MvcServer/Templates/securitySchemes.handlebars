@@ -17,31 +17,20 @@ namespace {{PackageName}}
             {{/each}}
         };
 {{!
-    Only when an operation uses the attribute, because it needs DarkPatterns.OpenApiCodegen.AspNetCore.Extensions. Each
-    document has its own attribute type and scope claim types, so filters can tell documents apart.
+    Only when an operation uses it, because it needs DarkPatterns.OpenApiCodegen.AspNetCore.Extensions. Each document
+    has its own attribute type, so filters can tell documents apart.
 }}
 {{#if IncludeSecurityRequirementsAttribute}}
 
         /// <summary>
-        /// Claim types that list the user's OAuth2 scopes, separated by spaces
-        /// </summary>
-        public static global::System.Collections.Generic.ISet<string> ScopeClaimTypes { get; } = new global::System.Collections.Generic.HashSet<string>
-        {
-            "scope",
-            "scp",
-            "http://schemas.microsoft.com/identity/claims/scope",
-        };
-
-        /// <summary>
         /// Allows a request that satisfies any one of the OpenAPI security requirements. A requirement is satisfied
-        /// when the policy named for each of its schemes succeeds and the user has each of its scopes, from
-        /// <see cref="ScopeClaimTypes"/>.
+        /// when the policy named for each of its schemes succeeds and the user has each of its scopes.
         /// </summary>
         public sealed class SecurityRequirementsAttribute : global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityAttribute
         {
             /// <param name="securityRequirements">The OpenAPI security requirements, as JSON</param>
             public SecurityRequirementsAttribute(string securityRequirements)
-                : base(securityRequirements, ScopeClaimTypes)
+                : base(securityRequirements)
             {
             }
         }

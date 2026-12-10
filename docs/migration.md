@@ -14,20 +14,17 @@ Releases before C# 0.25.4 and TypeScript 0.13.0 aren't covered.
 now derives from `OpenApiSecurityAttribute` in the package, which runs the same
 checks as the Minimal API output. Each alternative now starts from the
 request's original user rather than the one a failed alternative authenticated.
-Each document keeps its own attribute type and `ScopeClaimTypes`.
 
 - Projects with operations whose security requirements are alternatives, or
   have OAuth2 or OpenID Connect scopes, need a reference to
   `DarkPatterns.OpenApiCodegen.AspNetCore.Extensions` 0.2.0 or later. Without
   it, the build reports warning `DPDAPI006` at the document and the generated
   code doesn't compile.
-- `SecurityRequirementsAttribute` and `ScopeClaimTypes` are generated only for
-  documents with such operations. Code that refers to them in other documents
-  no longer compiles.
-- Minimal API documents with such operations get a `ScopeClaimTypes` set on
-  their `…Endpoints` class. `RequireOpenApiSecurity` and the
-  `OpenApiSecurityRequirement` constructor take the scope claim types as a
-  parameter, replacing the static `OpenApiSecurityRequirement.ScopeClaimTypes`.
+- `SecurityRequirementsAttribute` is generated only for documents with such
+  operations. Code that refers to it in other documents no longer compiles.
+- `ScopeClaimTypes` is gone from the `…SecuritySchemes` classes; add claim
+  types that list scopes to `OpenApiSecurityRequirement.ScopeClaimTypes` in the
+  package instead, which the Minimal API output already uses.
 
 ## C# 0.36.0
 

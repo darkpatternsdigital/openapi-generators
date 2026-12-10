@@ -21,8 +21,9 @@ Each document keeps its own attribute type and `ScopeClaimTypes`.
   `DarkPatterns.OpenApiCodegen.AspNetCore.Extensions` 0.2.0 or later. Without
   it, the build reports warning `DPDAPI006` at the document and the generated
   code doesn't compile.
-- `SecurityRequirementsAttribute` is generated only for documents with such
-  operations. Code that refers to it in other documents no longer compiles.
+- `SecurityRequirementsAttribute` and `ScopeClaimTypes` are generated only for
+  documents with such operations. Code that refers to them in other documents
+  no longer compiles.
 - Minimal API documents with such operations get a `ScopeClaimTypes` set on
   their `…Endpoints` class. `RequireOpenApiSecurity` and the
   `OpenApiSecurityRequirement` constructor take the scope claim types as a

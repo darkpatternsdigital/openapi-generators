@@ -17,9 +17,10 @@ namespace {{PackageName}}
             {{/each}}
         };
 {{!
-    Always, as before SecurityRequirementsAttribute moved to the package, so startup code that adds claim types keeps
-    compiling when a document's requirements change.
+    Only when an operation uses the attribute, because it needs DarkPatterns.OpenApiCodegen.AspNetCore.Extensions. Each
+    document has its own attribute type and scope claim types, so filters can tell documents apart.
 }}
+{{#if IncludeSecurityRequirementsAttribute}}
 
         /// <summary>
         /// Claim types that list the user's OAuth2 scopes, separated by spaces
@@ -30,11 +31,6 @@ namespace {{PackageName}}
             "scp",
             "http://schemas.microsoft.com/identity/claims/scope",
         };
-{{!
-    Only when an operation uses it, because it needs DarkPatterns.OpenApiCodegen.AspNetCore.Extensions. Each document
-    has its own type and scope claim types, so filters can tell documents apart.
-}}
-{{#if IncludeSecurityRequirementsAttribute}}
 
         /// <summary>
         /// Allows a request that satisfies any one of the OpenAPI security requirements. A requirement is satisfied

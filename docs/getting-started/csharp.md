@@ -17,7 +17,7 @@ build, so nothing is checked in and the code always matches the document.
 ```xml
 <ItemGroup>
 	<PackageReference Include="DarkPatterns.OpenApiCodegen.Json.Extensions" Version="0.22.0" />
-	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.38.0" PrivateAssets="All" />
+	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.39.0" PrivateAssets="All" />
 </ItemGroup>
 ```
 
@@ -137,6 +137,21 @@ target frameworks they're left out.
 To leave the credentials type out, for example because its name collides with
 a model, set `clientSecurity: false` in the
 [options](../reference/csharp-options.md).
+
+### Security requirements
+
+The `Operations` class has a nested `SecurityRequirements` class, with a
+property for each operation that has security requirements, named after the
+operation (`Operations.SecurityRequirements.DeleteItem`). Each is an
+`IReadOnlyList<IReadOnlyDictionary<string, IReadOnlyList<string>>>`: the
+alternatives as in the document, each mapping the scheme names it needs to their
+scopes. An empty alternative allows anonymous requests. Use it to check ahead of
+a request whether the user may make it.
+
+Operations without their own `security` get the document's; operations with no
+requirements have no property. The class is generated even when the document
+doesn't declare the schemes it names, for example when another document declares
+them, and is left out when `clientSecurity` is `false`.
 
 ## Next steps
 

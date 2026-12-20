@@ -92,12 +92,7 @@ namespace {{PackageName}}
 {{#if @root.CredentialsClassName}}
 {{#if Operation.SecurityRequirements}}
 #if NET5_0_OR_GREATER
-            requestMessage.Options.Set({{@root.CredentialsClassName}}.SecurityRequirementsKey, new string[][]
-            {
-{{#each Operation.SecurityRequirements}}
-                new string[] { {{#each Schemes}}{{{stringLiteral SchemeName}}}{{#unless @last}}, {{/unless}}{{/each}} },
-{{/each}}
-            });
+            requestMessage.Options.Set({{@root.CredentialsClassName}}.SecurityRequirementsKey, SecurityRequirements.{{Operation.Name}});
 #endif
 {{/if}}
 {{/if}}
@@ -196,6 +191,30 @@ namespace {{PackageName}}
             {{/each}}{{/if}}
         }
         {{/each}}
+{{#if IncludeSecurityRequirements}}
+
+        /// <summary>
+        /// Each operation's alternative OpenAPI security requirements. A request needs every scheme of any one
+        /// alternative, with that scheme's scopes; an empty alternative allows anonymous requests.
+        /// </summary>
+        public static class SecurityRequirements
+        {
+{{#each Operations as |Operation|}}{{#if Operation.SecurityRequirements}}
+            /// <summary>The security requirements of the {{Operation.Name}} operation</summary>
+            public static global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>> {{Operation.Name}} { get; } = new global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>[]
+            {
+{{#each Operation.SecurityRequirements}}
+                new global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>
+                {
+{{#each Schemes}}
+                    [{{{stringLiteral SchemeName}}}] = {{#if ScopeNames.length}}new string[] { {{#each ScopeNames}}{{{stringLiteral this}}}{{#unless @last}}, {{/unless}}{{/each}} }{{else}}global::System.Array.Empty<string>(){{/if}},
+{{/each}}
+                },
+{{/each}}
+            };
+{{/if}}{{/each}}
+        }
+{{/if}}
     }
 {{/if}}
 }

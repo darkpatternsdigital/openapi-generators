@@ -213,7 +213,7 @@ export const conversion: RequestConversion<typeof method, UrlParams, RequestPara
     response: constructResponse,
     {{#if IncludeSecurity}}
     {{#if SecurityRequirements.length}}
-    security: [{{#each SecurityRequirements}}[{{#each Schemes}}{{{stringLiteral SchemeName}}}{{#unless @last}}, {{/unless}}{{/each}}]{{#unless @last}}, {{/unless}}{{/each}}],
+    security: [{{#each SecurityRequirements}}{{#if Schemes.length}}{ {{#each Schemes}}{{{stringLiteral SchemeName}}}: [{{#each ScopeNames}}{{{stringLiteral this}}}{{#unless @last}}, {{/unless}}{{/each}}]{{#unless @last}}, {{/unless}}{{/each}} }{{else}}{}{{/if}}{{#unless @last}}, {{/unless}}{{/each}}],
     {{/if}}
     {{/if}}
 };

@@ -1,0 +1,42 @@
+openapi: '3.0.3'
+info:
+  version: 1.0.0
+  title: Client security requirements
+  description: Security requirements with scopes, naming schemes that another document declares
+security:
+  - user:
+      - items:read
+paths:
+  /items:
+    get:
+      operationId: listItems
+      responses:
+        '204':
+          description: No content
+  /items/{id}:
+    delete:
+      operationId: deleteItem
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      security:
+        - user:
+            - items:{id}:delete
+        - user:
+            - admin
+          apiKey: []
+      responses:
+        '204':
+          description: No content
+  /optional-user:
+    get:
+      operationId: getWithOptionalUser
+      security:
+        - {}
+        - user: []
+      responses:
+        '204':
+          description: No content

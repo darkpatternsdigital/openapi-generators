@@ -1,5 +1,5 @@
 import type { AdapterRequestArgs } from './inputs-outputs';
-import type { RequestConversions } from './types';
+import type { RequestConversions, SecurityRequirement } from './types';
 
 /** Where a security scheme's credential is sent */
 export type SecuritySchemeLocation =
@@ -47,20 +47,22 @@ export function withSecurityCredentials<
 
 function applyCredentials<TSchemes extends SecuritySchemes>(
 	request: AdapterRequestArgs,
-	alternatives: ReadonlyArray<readonly string[]>,
+	alternatives: readonly SecurityRequirement[],
 	schemes: TSchemes,
 	credentials: SecurityCredentials<TSchemes>,
 ): AdapterRequestArgs {
 	const credentialFor = (scheme: string) =>
 		(credentials as Record<string, string | null | undefined>)[scheme];
 	// An empty alternative means the operation can be called without credentials; it never prevents sending credentials for a later one
-	const alternative = alternatives.find(
-		(schemeNames) =>
-			schemeNames.length > 0 &&
-			schemeNames.every(
-				(scheme) => scheme in schemes && credentialFor(scheme) != null,
-			),
-	);
+	const alternative = alternatives
+		.map((requirement) => Object.keys(requirement))
+		.find(
+			(schemeNames) =>
+				schemeNames.length > 0 &&
+				schemeNames.every(
+					(scheme) => scheme in schemes && credentialFor(scheme) != null,
+				),
+		);
 	if (!alternative) return request;
 
 	let path = request.path;

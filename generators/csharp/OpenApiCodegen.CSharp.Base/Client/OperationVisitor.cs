@@ -80,7 +80,7 @@ class OperationVisitor(ISchemaRegistry schemaRegistry, CSharpSchemaOptions optio
 				 HttpMethod: CSharpNaming.ToTitleCaseIdentifier(httpMethod, []),
 				 Summary: operation.Summary,
 				 Description: operation.Description,
-				 Name: CSharpNaming.ToTitleCaseIdentifier(operationId, options.ReservedIdentifiers("ControllerBase", controllerClassName)),
+				 Name: CSharpNaming.ToTitleCaseIdentifier(operationId, options.ReservedIdentifiers("ControllerBase", options.ClientSecurity ? [controllerClassName, "SecurityRequirements"] : [controllerClassName])),
 				 Path: path,
 				 RequestBodies: requestBodies,
 				 HasQueryStringEmbedded: path.Contains("?"),

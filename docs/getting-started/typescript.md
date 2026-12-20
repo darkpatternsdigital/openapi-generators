@@ -133,6 +133,21 @@ credential is the Base64 of `user:password`. `oauth2` and `openIdConnect`
 credentials are sent as bearer tokens. Set `clientSecurity: false` in the
 [options file](../reference/typescript-cli.md#options-file) to leave them out.
 
+### Security requirements
+
+Each operation's `security` (for example, `operations.deleteItem.security`)
+lists its security requirements as in the document: alternatives, each mapping
+the scheme names it needs to their scopes, such as
+`[{ user: ['items:delete'] }, { user: ['admin'], apiKey: [] }]`. An empty
+alternative (`{}`) allows anonymous requests. Use it to check ahead of a request
+whether the user may make it, for example to hide an action.
+
+Operations without their own `security` get the document's. `security` is left
+out when an operation has no requirements, or when `clientSecurity` is `false`.
+It's generated even when the document doesn't declare the schemes it names, for
+example when another document declares them; `credentials.ts` still needs
+declared schemes.
+
 ## Next steps
 
 - [CLI arguments and options](../reference/typescript-cli.md)

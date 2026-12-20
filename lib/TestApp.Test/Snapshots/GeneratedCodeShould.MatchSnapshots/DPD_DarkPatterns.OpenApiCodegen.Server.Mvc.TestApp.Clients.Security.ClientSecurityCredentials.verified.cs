@@ -52,7 +52,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
         /// </summary>
         public string? OpenId { get; init; }
 
-        internal static readonly global::System.Net.Http.HttpRequestOptionsKey<string[][]> SecurityRequirementsKey = new(typeof(ClientSecurityCredentials).FullName!);
+        internal static readonly global::System.Net.Http.HttpRequestOptionsKey<global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>>> SecurityRequirementsKey = new(typeof(ClientSecurityCredentials).FullName!);
     }
 
     /// <summary>
@@ -86,9 +86,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
                 {
                     foreach (var alternative in alternatives)
                     {
-                        if (alternative.Length == 0 || !global::System.Array.TrueForAll(alternative, scheme => GetCredential(scheme) != null))
+                        if (alternative.Count == 0 || !global::System.Linq.Enumerable.All(alternative.Keys, scheme => GetCredential(scheme) != null))
                             continue;
-                        foreach (var scheme in alternative)
+                        foreach (var scheme in alternative.Keys)
                             Apply(request, scheme, GetCredential(scheme)!);
                         break;
                     }

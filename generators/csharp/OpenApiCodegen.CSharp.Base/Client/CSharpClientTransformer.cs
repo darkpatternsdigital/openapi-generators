@@ -39,6 +39,7 @@ public class CSharpClientTransformer(TransformSettings settings, OpenApiDocument
 			PackageName: baseNamespace,
 			ClassName: className,
 			CredentialsClassName: CredentialsClassName,
+			IncludeSecurityRequirements: options.ClientSecurity && resultOperations.Any(operation => operation.SecurityRequirements.Length > 0),
 
 			Operations: resultOperations.ToArray()
 		);

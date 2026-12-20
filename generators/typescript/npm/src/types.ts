@@ -77,6 +77,9 @@ export type TransformResponse<TResponses extends StandardResponse> = (
 	args: AdapterResponseArgs,
 ) => TResponses;
 
+/** Maps each security scheme name a requirement needs to the scopes it needs; empty allows anonymous requests */
+export type SecurityRequirement = Readonly<Record<string, readonly string[]>>;
+
 export type RequestConversion<
 	TMethod extends HttpMethod,
 	TUrlParams extends {},
@@ -96,8 +99,8 @@ export type RequestConversion<
 		AdapterRequestArgs
 	>;
 	response: TransformResponse<TResponses>;
-	/** Alternative security requirements, each a list of security scheme names; see `withSecurityCredentials` */
-	security?: ReadonlyArray<readonly string[]>;
+	/** Alternative security requirements, as in the OpenAPI document; see `withSecurityCredentials` */
+	security?: readonly SecurityRequirement[];
 } & (TCallType extends 'no-body'
 	? {}
 	: {

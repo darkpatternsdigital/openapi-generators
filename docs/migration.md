@@ -30,7 +30,6 @@ Existing calls are unchanged.
 now derives from `OpenApiSecurityAttribute` in the package, which runs the same
 checks as the Minimal API output. Each alternative now starts from the
 request's original user rather than the one a failed alternative authenticated.
-Each document keeps its own attribute type and `ScopeClaimTypes`.
 
 - Projects with operations whose security requirements are alternatives, or
   have OAuth2 or OpenID Connect scopes, need a reference to
@@ -39,10 +38,9 @@ Each document keeps its own attribute type and `ScopeClaimTypes`.
   code doesn't compile.
 - `SecurityRequirementsAttribute` is generated only for documents with such
   operations. Code that refers to it in other documents no longer compiles.
-- Minimal API documents with such operations get a `ScopeClaimTypes` set on
-  their `…Endpoints` class. `RequireOpenApiSecurity` and the
-  `OpenApiSecurityRequirement` constructor take the scope claim types as a
-  parameter, replacing the static `OpenApiSecurityRequirement.ScopeClaimTypes`.
+- `ScopeClaimTypes` is gone from the `…SecuritySchemes` classes; add claim
+  types that list scopes to `OpenApiSecurityRequirement.ScopeClaimTypes` in the
+  package instead, which the Minimal API output already uses.
 
 ## C# 0.36.0
 

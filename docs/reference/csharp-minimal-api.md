@@ -159,9 +159,7 @@ as the MVC output does:
   authenticate the user when they can.
 - Alternatives, and OAuth2 and OpenID Connect scopes, use
   `RequireOpenApiSecurity` from `DarkPatterns.OpenApiCodegen.AspNetCore.Extensions`.
-  The authorization middleware checks it before the request is bound. It reads
-  scopes from the claim types in the endpoints class's `ScopeClaimTypes`, which
-  you can add to at startup.
+  The authorization middleware checks it before the request is bound.
 
 Register an authorization policy named after each security scheme, as for the
 MVC output. Policies must be registered before the routes are mapped.

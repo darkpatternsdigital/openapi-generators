@@ -35,7 +35,7 @@ public record ControllerOperation(
 	Dictionary<string, string[]>[] RawSecurityRequirements,
 	bool AllowAnonymous,
 	string[] AuthorizePolicies,
-	bool UseOpenApiSecurity,
+	bool UseSecurityRequirementsAttribute,
 	string SourceReference
 )
 {

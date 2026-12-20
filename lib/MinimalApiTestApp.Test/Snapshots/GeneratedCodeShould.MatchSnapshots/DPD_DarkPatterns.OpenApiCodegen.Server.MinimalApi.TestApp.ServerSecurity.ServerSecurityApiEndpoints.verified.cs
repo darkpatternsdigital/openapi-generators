@@ -13,16 +13,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
 { 
     public static class ServerSecurityApiEndpoints
     {
-        /// <summary>
-        /// Claim types that list the user's OAuth2 scopes, separated by spaces, for this document's security requirements
-        /// </summary>
-        public static global::System.Collections.Generic.ISet<string> ScopeClaimTypes { get; } = new global::System.Collections.Generic.HashSet<string>
-        {
-            "scope",
-            "scp",
-            "http://schemas.microsoft.com/identity/claims/scope",
-        };
-
         /// <summary>Maps the routes of the document. Each operation's handler interface is resolved from the request's services.</summary>
         /// <returns>The group of these routes, to add conventions such as authorization to all of them</returns>
         public static global::Microsoft.AspNetCore.Routing.RouteGroupBuilder MapServerSecurityApi(this global::Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints)
@@ -91,7 +81,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
             ) => __handler is null ? IGetOpenIdConnectHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOpenIdConnect(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetOpenIdConnectEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetOpenIdConnectEndpoint, "Oidc");
-            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetOpenIdConnectEndpoint, endpoints.ServiceProvider, "[{\u0022Oidc\u0022:[\u0022read\u0022]}]", ScopeClaimTypes);
+            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetOpenIdConnectEndpoint, endpoints.ServiceProvider, "[{\u0022Oidc\u0022:[\u0022read\u0022]}]");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1oauth-scopes/get
             var GetOAuthScopesEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/oauth-scopes", new[] { "GET" }, static async (
@@ -100,7 +90,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
             ) => __handler is null ? IGetOAuthScopesHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOAuthScopes(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetOAuthScopesEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetOAuthScopesEndpoint, "OAuth");
-            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetOAuthScopesEndpoint, endpoints.ServiceProvider, "[{\u0022OAuth\u0022:[\u0022write\u0022]}]", ScopeClaimTypes);
+            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetOAuthScopesEndpoint, endpoints.ServiceProvider, "[{\u0022OAuth\u0022:[\u0022write\u0022]}]");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1all-of/get
             var GetAllOfEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/all-of", new[] { "GET" }, static async (
@@ -117,7 +107,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
                 [global::Microsoft.AspNetCore.Mvc.FromServices] IGetAnyOfHandler? __handler
             ) => __handler is null ? IGetAnyOfHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetAnyOf(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetAnyOfEndpoint, 204);
-            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetAnyOfEndpoint, endpoints.ServiceProvider, "[{\u0022HeaderKey\u0022:[]},{\u0022QueryKey\u0022:[]}]", ScopeClaimTypes);
+            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetAnyOfEndpoint, endpoints.ServiceProvider, "[{\u0022HeaderKey\u0022:[]},{\u0022QueryKey\u0022:[]}]");
             
             // Generated from operation: ../../schemas/oas-server-security.yml#/paths/~1duplicate-requirements/get
             var GetDuplicateRequirementsEndpoint = global::Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapMethods(group, "/security/duplicate-requirements", new[] { "GET" }, static async (
@@ -134,7 +124,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.ServerSecurity
             ) => __handler is null ? IGetOAuthAlternativesHandler.Unsafe(global::Microsoft.AspNetCore.Http.Results.StatusCode(501)) : await __handler.GetOAuthAlternatives(__httpContext, __httpContext.RequestAborted));
             global::Microsoft.AspNetCore.Http.OpenApiRouteHandlerBuilderExtensions.Produces(GetOAuthAlternativesEndpoint, 204);
             global::Microsoft.AspNetCore.Builder.AuthorizationEndpointConventionBuilderExtensions.RequireAuthorization(GetOAuthAlternativesEndpoint, "OAuth");
-            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetOAuthAlternativesEndpoint, endpoints.ServiceProvider, "[{\u0022OAuth\u0022:[\u0022read\u0022]},{\u0022OAuth\u0022:[\u0022write\u0022]}]", ScopeClaimTypes);
+            global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.OpenApiSecurityEndpointConventionBuilderExtensions.RequireOpenApiSecurity(GetOAuthAlternativesEndpoint, endpoints.ServiceProvider, "[{\u0022OAuth\u0022:[\u0022read\u0022]},{\u0022OAuth\u0022:[\u0022write\u0022]}]");
             
             return group;
         }

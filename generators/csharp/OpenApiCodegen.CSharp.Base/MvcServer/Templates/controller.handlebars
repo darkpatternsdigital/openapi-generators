@@ -41,7 +41,7 @@ namespace {{PackageName}}
         [global::Microsoft.AspNetCore.Mvc.ProducesResponseType({{StatusCode}}{{#if DataType}}, Type = typeof({{{DataType}}}){{/if}})] // {{MediaType}}{{/each}}{{/each}}{{!
         }}{{#if Operation.AllowAnonymous}}
         [global::Microsoft.AspNetCore.Authorization.AllowAnonymous]{{/if}}{{#each Operation.AuthorizePolicies}}
-        [global::Microsoft.AspNetCore.Authorization.Authorize(Policy = "{{this}}")]{{/each}}{{#if Operation.UseOpenApiSecurity}}
+        [global::Microsoft.AspNetCore.Authorization.Authorize(Policy = "{{this}}")]{{/each}}{{#if Operation.UseSecurityRequirementsAttribute}}
         [{{{@root.SecurityRequirementsAttribute}}}({{{jsonString Operation.EnforcedSecurityRequirements}}})]{{/if}}
         {{#if Operation.SecurityRequirements}}{{#if @root.SecurityAttribute~}}
         [{{{@root.SecurityAttribute}}}({{{jsonString Operation.RawSecurityRequirements}}})]

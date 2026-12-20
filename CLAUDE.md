@@ -70,6 +70,10 @@ Consumers reference `OpenApiCodegen.Json.Extensions` themselves; the C# package 
 
 User docs (`docs/`, package READMEs, `examples/`) are written for a senior .NET developer, and stay usable by beginners and agents: spell out what's specific to these generators (generated names, signatures and behavior, exactly) and leave out general .NET and ASP.NET knowledge and dev-environment detail. Take code samples from an example project through MarkdownSnippets rather than writing them by hand, so CI catches drift.
 
+## Comments
+
+Comment only what the code can't say: why a choice was made, or a constraint a reader would otherwise miss. Don't add comments that restate the next few lines, such as a `<summary>` on a small internal class or a note that a line runs after another. Don't describe past architecture ("as before X moved"); history belongs in commit messages and `docs/migration.md`. Public members still get `///` docs.
+
 ## Templates
 
 Generated code carries only what its readers use: `///` docs on public members and the `// Generated from …` source references. Explain template choices in Handlebars comments (`{{! … }}`), which stay out of the output. A comment in emitted code repeats in every generated file, and in every snapshot.

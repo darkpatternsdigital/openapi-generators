@@ -17,7 +17,7 @@ build, so nothing is checked in and the code always matches the document.
 ```xml
 <ItemGroup>
 	<PackageReference Include="DarkPatterns.OpenApiCodegen.Json.Extensions" Version="0.22.0" />
-	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.37.0" PrivateAssets="All" />
+	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.38.0" PrivateAssets="All" />
 </ItemGroup>
 ```
 
@@ -112,6 +112,31 @@ switch (result)
 Each operation also has an overload that builds the `HttpRequestMessage` and a
 `Parse…` method for the `HttpResponseMessage`, for when you need to send the
 request yourself.
+
+### Credentials
+
+For a document with `securitySchemes`, the generator adds a credentials record
+named after the document's title, with a `string?` property for each scheme,
+and a `With…Credentials` extension method. Wrap the client with it to send
+credentials:
+
+```csharp
+var result = await httpClient
+	.WithSwaggerPetstoreCredentials(new() { Bearer = token })
+	.FindPets(tags: ["dog"], limit: 10);
+```
+
+Each operation sends only the credentials its `security` (or the document's)
+names. When there are alternatives, it sends the first one whose credentials
+are all set. API keys go in their header, query parameter or cookie. `http`
+schemes are sent as `Authorization: <scheme> <credential>`, so a `basic`
+credential is the Base64 of `user:password`. `oauth2` and `openIdConnect`
+credentials are sent as bearer tokens. Credentials need .NET 5 or later; for older
+target frameworks they're left out.
+
+To leave the credentials type out, for example because its name collides with
+a model, set `clientSecurity: false` in the
+[options](../reference/csharp-options.md).
 
 ## Next steps
 

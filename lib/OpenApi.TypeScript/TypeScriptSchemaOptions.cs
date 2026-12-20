@@ -14,6 +14,8 @@ namespace DarkPatterns.OpenApi.TypeScript
 		public string ArrayType { get; set; } = "Array<{}>";
 		public string FallbackType { get; set; } = "any";
 		public Dictionary<string, OpenApiTypeFormats> Types { get; } = new();
+		// Generates credentials.ts, and security requirements on each operation
+		public bool ClientSecurity { get; set; } = true;
 
 		internal string Find(string type, string? format)
 		{

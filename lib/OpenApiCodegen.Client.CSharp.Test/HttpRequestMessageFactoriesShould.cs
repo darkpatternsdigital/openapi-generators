@@ -570,28 +570,72 @@ public class HttpRequestMessageFactoriesShould : IClassFixture<TempDirectory>
 		CompareJson(await actualMessage.Content!.ReadAsStringAsync(), new { password = "p", name = "n" });
 	}
 
-	// The credential arguments are illustrative: the generated client has no way to supply credentials yet
-	[Theory(Skip = "OpenAPI 3.0 gap (Client security): security requirements are ignored; there is no way to supply credentials")]
-	[InlineData(@"GetWithHeaderKey(headerKey: ""secret"")", "X-API-Key", "secret")]
-	[InlineData(@"GetWithCookieKey(cookieKey: ""secret"")", "Cookie", "session=secret")]
-	[InlineData(@"GetWithBasic(basic: ""dXNlcjpwYXNz"")", "Authorization", "Basic dXNlcjpwYXNz")]
-	[InlineData(@"GetWithBearer(bearer: ""token"")", "Authorization", "Bearer token")]
-	[InlineData(@"GetWithOAuth2(oauth2: ""token"")", "Authorization", "Bearer token")]
-	[InlineData(@"GetWithOpenIdConnect(openId: ""token"")", "Authorization", "Bearer token")]
-	public async Task ApplyCredentialsInHeaders(string operation, string headerName, string expected)
+	[Theory]
+	[InlineData(@"HeaderKey = ""secret""", "GetWithHeaderKey", "X-API-Key", "secret")]
+	[InlineData(@"CookieKey = ""secret""", "GetWithCookieKey", "Cookie", "session=secret")]
+	[InlineData(@"Basic = ""dXNlcjpwYXNz""", "GetWithBasic", "Authorization", "Basic dXNlcjpwYXNz")]
+	[InlineData(@"Bearer = ""token""", "GetWithBearer", "Authorization", "Bearer token")]
+	[InlineData(@"Oauth2 = ""token""", "GetWithOAuth2", "Authorization", "Bearer token")]
+	[InlineData(@"OpenId = ""token""", "GetWithOpenIdConnect", "Authorization", "Bearer token")]
+	// Operations without security use the document's requirements
+	[InlineData(@"Bearer = ""token""", "GetWithDocumentDefault", "Authorization", "Bearer token")]
+	// The first alternative with every credential set is sent
+	[InlineData(@"HeaderKey = ""secret"", Bearer = ""token""", "GetWithEither", "X-API-Key", "secret")]
+	[InlineData(@"Bearer = ""token""", "GetWithEither", "Authorization", "Bearer token")]
+	public async Task ApplyCredentialsInHeaders(string credentials, string operation, string headerName, string expected)
 	{
-		var actualMessage = await GetRequestMessage("oas-client-security.yaml", operation);
+		var actualMessage = await GetRequestMessage("oas-client-security.yaml", SendWithCredentials("ClientSecurity", credentials, operation));
 
 		Assert.Equal([expected], actualMessage.Headers.GetValues(headerName));
 	}
 
-	[Fact(Skip = "OpenAPI 3.0 gap (Client security): security requirements are ignored; there is no way to supply credentials")]
+	[Fact]
 	public async Task ApplyApiKeysInQuery()
 	{
-		var actualMessage = await GetRequestMessage("oas-client-security.yaml", @"GetWithQueryKey(queryKey: ""secret"")");
+		var actualMessage = await GetRequestMessage("oas-client-security.yaml", SendWithCredentials("ClientSecurity", @"QueryKey = ""secret""", "GetWithQueryKey"));
 
 		Assert.Equal("query-key?api_key=secret", actualMessage.RequestUri?.OriginalString);
 	}
+
+	[Theory]
+	// Credentials for a scheme the operation doesn't use
+	[InlineData(@"HeaderKey = ""secret""", "GetWithBearer")]
+	// security: [] means the operation is public
+	[InlineData(@"Bearer = ""token""", "GetPublic")]
+	public async Task SendOnlyCredentialsTheOperationRequires(string credentials, string operation)
+	{
+		var actualMessage = await GetRequestMessage("oas-client-security.yaml", SendWithCredentials("ClientSecurity", credentials, operation));
+
+		Assert.Empty(actualMessage.Headers);
+		Assert.DoesNotContain("?", actualMessage.RequestUri?.OriginalString, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public async Task OmitCredentialsWhenClientSecurityIsOff()
+	{
+		var libBytes = DynamicCompilation.GetGeneratedLibrary("oas-client-security.yaml", options => options.ClientSecurity = false);
+		var assembly = System.Reflection.Assembly.Load(libBytes);
+
+		Assert.Null(assembly.GetType("DPD.Controller.ClientSecurityCredentials"));
+
+		var actualMessage = await GetRequestMessage("oas-client-security.yaml", "GetWithBearer()", options => options.ClientSecurity = false);
+		Assert.Empty(actualMessage.Options);
+	}
+
+	private static string SendWithCredentials(string documentName, string credentials, string operation) => $$"""
+		class CaptureHandler : System.Net.Http.HttpMessageHandler
+		{
+			public System.Net.Http.HttpRequestMessage Request;
+			protected override System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> SendAsync(System.Net.Http.HttpRequestMessage request, System.Threading.CancellationToken cancellationToken)
+			{
+				Request = request;
+				return System.Threading.Tasks.Task.FromResult(new System.Net.Http.HttpResponseMessage(System.Net.HttpStatusCode.NoContent));
+			}
+		}
+		var capture = new CaptureHandler();
+		await new System.Net.Http.HttpMessageInvoker(capture).With{{documentName}}Credentials(new() { {{credentials}} }).{{operation}}();
+		capture.Request
+		""";
 
 	[Fact(Skip = "OpenAPI 3.0 gap (Servers): servers are ignored; requests use the path alone")]
 	public async Task PrefixPathsWithTheDefaultServer()

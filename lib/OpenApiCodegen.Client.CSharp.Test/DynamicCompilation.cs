@@ -66,7 +66,8 @@ internal class DynamicCompilation
 	{
 		var sources = GetGeneratedSources(documentName, configureOptions, webhooks);
 
-		var parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.CSharp11);
+		// The tests run on .NET 5+, so compile the generated code that needs it, such as credentials
+		var parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.CSharp11).WithPreprocessorSymbols("NET5_0_OR_GREATER");
 		var syntaxTrees = sources.Select(e => CSharpSyntaxTree.ParseText(e.Value, options: parseOptions, path: e.Key)).ToArray();
 
 		string assemblyName = Path.GetRandomFileName();

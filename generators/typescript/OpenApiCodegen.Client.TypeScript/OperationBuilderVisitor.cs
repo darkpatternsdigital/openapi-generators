@@ -294,10 +294,14 @@ namespace DarkPatterns.OpenApiCodegen.Client.TypeScript
 
 		public override void Visit(OpenApiSecurityRequirement securityRequirement, Argument argument)
 		{
-			argument.Builder?.SecurityRequirements.Add(new OperationSecurityRequirement(
-								 (from scheme in securityRequirement.SchemeRequirements
-								  select new Templates.OperationSecuritySchemeRequirement(scheme.SchemeName, scheme.ScopeNames.ToArray())).ToArray())
-							 );
+			argument.Builder?.SecurityRequirements.Add(ToSecurityRequirement(securityRequirement));
+		}
+
+		internal static OperationSecurityRequirement ToSecurityRequirement(OpenApiSecurityRequirement securityRequirement)
+		{
+			return new OperationSecurityRequirement(
+				(from scheme in securityRequirement.SchemeRequirements
+				 select new Templates.OperationSecuritySchemeRequirement(scheme.SchemeName, scheme.ScopeNames.ToArray())).ToArray());
 		}
 	}
 }

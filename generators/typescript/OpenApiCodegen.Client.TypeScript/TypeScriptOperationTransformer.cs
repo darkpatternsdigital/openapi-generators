@@ -11,6 +11,7 @@ namespace DarkPatterns.OpenApiCodegen.Client.TypeScript;
 
 public class TypeScriptOperationTransformer(
 	TransformSettings settings,
+	OpenApiDocument document,
 	TypeScriptSchemaOptions options,
 	HandlebarsFactory handlebarsFactory
 ) : IOpenApiOperationTransformer
@@ -52,7 +53,14 @@ public class TypeScriptOperationTransformer(
 		var visitor = new OperationBuilderVisitor(settings.SchemaRegistry.DocumentRegistry, options, settings.ToSourceReference);
 		visitor.Visit(operation, httpMethod, new OperationBuilderVisitor.Argument(diagnostic, builder, path));
 
-		return visitor.ToOperationTemplate(operation, httpMethod.ToUpper(), path.GetLastContextPart(), builder);
+		var result = visitor.ToOperationTemplate(operation, httpMethod.ToUpper(), path.GetLastContextPart(), builder);
+		return result with
+		{
+			SecurityRequirements = operation.SecurityRequirements == null
+				? [.. document.SecurityRequirements.Select(OperationBuilderVisitor.ToSecurityRequirement)]
+				: result.SecurityRequirements,
+			IncludeSecurity = CredentialsTransformer.IncludesSecurity(document, options),
+		};
 	}
 
 	internal SourceEntry TransformBarrelFileHelper(IEnumerable<OperationDetail> operations, OpenApiTransformDiagnostic diagnostic)

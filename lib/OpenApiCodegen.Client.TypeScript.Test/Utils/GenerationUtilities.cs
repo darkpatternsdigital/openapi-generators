@@ -23,6 +23,20 @@ internal static class GenerationUtilities
 		return result;
 	}
 
+	public static async Task<NodeUtility.ProcessResult> ConvertRequestWithCredentials(this CommonDirectoryFixture commonDirectory, string documentName, string operationName, object credentials)
+	{
+		await commonDirectory.PrepareOpenApiDirectory(documentName);
+
+		var result = await commonDirectory.TsNode($@"
+            import {{ AdapterRequestArgs }} from '@darkpatternsdigital/openapi-codegen-typescript';
+            import operations from './{documentName}/operations';
+            import {{ withCredentials }} from './{documentName}/credentials';
+            const request: AdapterRequestArgs = withCredentials(operations, {JsonSerializer.Serialize(credentials)}).{operationName}.request({{}});
+            console.log(JSON.stringify(request));
+        ");
+		return result;
+	}
+
 	public static async Task<NodeUtility.ProcessResult> ConvertRequest(this CommonDirectoryFixture commonDirectory, string documentName, string operationName, object parameters, object body, string contentType = "application/json")
 	{
 		await commonDirectory.PrepareOpenApiDirectory(documentName);

@@ -13,7 +13,7 @@ using DarkPatterns.Json.Documents;
 
 namespace DarkPatterns.OpenApiCodegen.CSharp.Client;
 
-class OperationVisitor(ISchemaRegistry schemaRegistry, CSharpSchemaOptions options, string controllerClassName, Func<Uri, string> toSourceReference) : OpenApiDocumentVisitor<OperationVisitor.Argument>
+class OperationVisitor(ISchemaRegistry schemaRegistry, CSharpSchemaOptions options, string controllerClassName, Func<Uri, string> toSourceReference, IReadOnlyList<OpenApiSecurityRequirement>? documentSecurityRequirements = null) : OpenApiDocumentVisitor<OperationVisitor.Argument>
 {
 	private readonly CSharpInlineSchemas inlineSchemas = new(options, schemaRegistry.DocumentRegistry);
 
@@ -89,7 +89,9 @@ class OperationVisitor(ISchemaRegistry schemaRegistry, CSharpSchemaOptions optio
 					 StatusResponse: new(builder.StatusResponses),
 					 RangeResponse: new(builder.RangeResponses)
 				 ),
-				 SecurityRequirements: builder.SecurityRequirements.ToArray(),
+				 SecurityRequirements: operation.SecurityRequirements == null
+					? [.. (documentSecurityRequirements ?? []).Select(ToSecurityRequirement)]
+					: builder.SecurityRequirements.ToArray(),
 				 SourceReference: toSourceReference(operation.Id)
 			 ));
 		}
@@ -264,9 +266,13 @@ class OperationVisitor(ISchemaRegistry schemaRegistry, CSharpSchemaOptions optio
 
 	public override void Visit(OpenApiSecurityRequirement securityRequirement, Argument argument)
 	{
-		argument.Builder?.SecurityRequirements.Add(new OperationSecurityRequirement(
-							 (from scheme in securityRequirement.SchemeRequirements
-							  select new OperationSecuritySchemeRequirement(scheme.SchemeName, scheme.ScopeNames.ToArray())).ToArray())
-						 );
+		argument.Builder?.SecurityRequirements.Add(ToSecurityRequirement(securityRequirement));
+	}
+
+	private static OperationSecurityRequirement ToSecurityRequirement(OpenApiSecurityRequirement securityRequirement)
+	{
+		return new OperationSecurityRequirement(
+			(from scheme in securityRequirement.SchemeRequirements
+			 select new OperationSecuritySchemeRequirement(scheme.SchemeName, scheme.ScopeNames.ToArray())).ToArray());
 	}
 }

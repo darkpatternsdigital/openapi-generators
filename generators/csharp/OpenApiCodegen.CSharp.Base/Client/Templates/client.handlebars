@@ -89,6 +89,18 @@ namespace {{PackageName}}
             if (cookies.Count > 0)
                 requestMessage.Headers.Add("Cookie", string.Join("; ", cookies));
 {{/if}}
+{{#if @root.CredentialsClassName}}
+{{#if Operation.SecurityRequirements}}
+#if NET5_0_OR_GREATER
+            requestMessage.Options.Set({{@root.CredentialsClassName}}.SecurityRequirementsKey, new string[][]
+            {
+{{#each Operation.SecurityRequirements}}
+                new string[] { {{#each Schemes}}{{{stringLiteral SchemeName}}}{{#unless @last}}, {{/unless}}{{/each}} },
+{{/each}}
+            });
+#endif
+{{/if}}
+{{/if}}
             return requestMessage;
         }
 

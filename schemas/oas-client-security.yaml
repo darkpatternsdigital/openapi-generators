@@ -3,6 +3,8 @@ info:
   version: 1.0.0
   title: Client security
   description: Operations secured by each kind of security scheme
+security:
+  - bearer: []
 paths:
   /header-key:
     get:
@@ -58,6 +60,28 @@ paths:
       operationId: getWithOpenIdConnect
       security:
         - openId: []
+      responses:
+        '204':
+          description: No content
+  /either:
+    get:
+      operationId: getWithEither
+      security:
+        - headerKey: []
+        - bearer: []
+      responses:
+        '204':
+          description: No content
+  /document-default:
+    get:
+      operationId: getWithDocumentDefault
+      responses:
+        '204':
+          description: No content
+  /public:
+    get:
+      operationId: getPublic
+      security: []
       responses:
         '204':
           description: No content

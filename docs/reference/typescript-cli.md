@@ -56,6 +56,7 @@ The defaults are in
 | `fallbackType` | `any` | The type for a schema whose `type` isn't listed under `types`. `unknown` and `never` are stricter choices. |
 | `types` | see below | The TypeScript type for each JSON Schema `type` and `format`. These change only the generated types, not how values are serialized. |
 | `allowedMimeTypes` | `application/json`, `application/x-www-form-urlencoded`, `application/octet-stream`, `text/plain` | Request body media types to generate. Request bodies of other media types are left out. `text/*` bodies are sent as a `string` and other non-JSON bodies as a `Blob`. Responses of every media type are generated. |
+| `clientSecurity` | `true` | Whether to generate `credentials.ts` and record each operation's security requirements. See [Credentials](../getting-started/typescript.md#credentials). |
 | `globalReservedIdentifiers` | JavaScript and TypeScript keywords, and names the generated code uses | Names that get a `_` prefix when used as identifiers. |
 
 `types` defaults:

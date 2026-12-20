@@ -6,6 +6,22 @@ every section between your version and the new one.
 
 Releases before C# 0.25.4 and TypeScript 0.13.0 aren't covered.
 
+## C# 0.38.0, TypeScript 0.18.0
+
+**Clients can send credentials for `securitySchemes`.** For a document with
+security schemes, C# clients gain a `…Credentials` record and a
+`…CredentialsExtensions` class named after the document's title, and TypeScript
+clients gain `credentials.ts`. See Credentials in the
+[C#](getting-started/csharp.md#credentials) and
+[TypeScript](getting-started/typescript.md#credentials) getting-started guides.
+Existing calls are unchanged.
+
+- If one of the new C# names collides with a model in the same namespace, set
+  `clientSecurity: false` in the document's options.
+- The TypeScript adapters (fetch 0.14.0, RxJS 0.13.0, MSW 0.13.0) require
+  `@darkpatternsdigital/openapi-codegen-typescript` 0.18.0, so upgrade them
+  together.
+
 ## C# 0.37.0, AspNetCore.Extensions 0.2.0
 
 **MVC servers enforce alternatives and scopes with

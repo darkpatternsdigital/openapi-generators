@@ -31,7 +31,7 @@ public class AspNetCoreExtensionsReferenceShould
 	[Theory]
 	[InlineData("DPDGenerateMinimalApi", false, true)]
 	[InlineData("DPDGenerateMinimalApi", true, false)]
-	// Only the Minimal API output uses it
+	// An MVC document uses it only for security requirements [Authorize] can't express; MvcSecurityShould covers those
 	[InlineData("DPDGenerateMvcServer", false, false)]
 	public void Report_a_missing_reference_at_Minimal_API_documents(string output, bool referenced, bool expected)
 	{

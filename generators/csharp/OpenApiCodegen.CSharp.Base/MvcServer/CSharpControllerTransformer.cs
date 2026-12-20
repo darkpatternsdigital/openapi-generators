@@ -12,6 +12,8 @@ namespace DarkPatterns.OpenApiCodegen.CSharp.MvcServer;
 
 public class CSharpControllerTransformer(TransformSettings settings, OpenApiDocument document, CSharpServerSchemaOptions options, HandlebarsFactory handlebarsFactory) : IOpenApiOperationControllerTransformer
 {
+	public bool UsesAspNetCoreExtensions { get; private set; }
+
 	public SourceEntry TransformController(string groupName, OperationGroupData groupData, OpenApiTransformDiagnostic diagnostic)
 	{
 		var (summary, description, operations) = groupData;
@@ -32,6 +34,8 @@ public class CSharpControllerTransformer(TransformSettings settings, OpenApiDocu
 				diagnostic.Diagnostics.AddRange(ex.ToDiagnostics(settings.SchemaRegistry.DocumentRegistry, operation.Metadata));
 			}
 		}
+
+		UsesAspNetCoreExtensions |= resultOperations.Any(operation => operation.UseSecurityRequirementsAttribute);
 
 		var template = new Templates.ControllerTemplate(
 			Header: settings.Header(document.Id),
@@ -96,9 +100,10 @@ public class CSharpControllerTransformer(TransformSettings settings, OpenApiDocu
 				PackageName: baseNamespace,
 				Schemes: [
 					.. from scheme in schemes.Distinct()
-					   let propertyName = CSharpNaming.ToPropertyName(scheme, [.. options.ReservedIdentifiers(), "AllPolicies", "ScopeClaimTypes", "SecurityRequirementsAttribute"])
+					   let propertyName = CSharpNaming.ToPropertyName(scheme, [.. options.ReservedIdentifiers(), "AllPolicies", "SecurityRequirementsAttribute"])
 					   select new Templates.SecuritySchemeReference(propertyName, scheme)
-				]
+				],
+				IncludeSecurityRequirementsAttribute: UsesAspNetCoreExtensions
 			))
 		)];
 	}

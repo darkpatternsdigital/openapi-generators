@@ -106,6 +106,7 @@
 		OutputItemType="Analyzer"
 		ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\OpenApiCodegen.Json.Extensions\OpenApiCodegen.Json.Extensions.csproj" />
+    <ProjectReference Include="..\OpenApiCodegen.AspNetCore.Extensions\OpenApiCodegen.AspNetCore.Extensions.csproj" />
   </ItemGroup>
 
   <!-- The project reference won't include this due to the multi-version targeting trick -->

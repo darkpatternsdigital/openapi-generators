@@ -11,9 +11,15 @@
 		<PackageReference Include="DarkPatterns.OpenApiCodegen.Json.Extensions" Condition=" '$(OpenApiJsonExtensionsFullVersion)' != '' " Version="$(OpenApiJsonExtensionsFullVersion)" />
 		<PackageReference Include="DarkPatterns.OpenApiCodegen.Json.Extensions" Condition=" '$(OpenApiJsonExtensionsFullVersion)' == '' and '$(VersionSuffix)' == '' " Version="$(OpenApiJsonExtensionsVersion)" />
 		<PackageReference Include="DarkPatterns.OpenApiCodegen.Json.Extensions" Condition=" '$(OpenApiJsonExtensionsFullVersion)' == '' and '$(VersionSuffix)' != '' " Version="$(OpenApiJsonExtensionsVersion)-$(VersionSuffix)" />
+
+		<!-- Used by Minimal API servers, and by MVC servers whose security requirements are alternatives or have scopes -->
+		<PackageReference Include="DarkPatterns.OpenApiCodegen.AspNetCore.Extensions" Condition=" '$(OpenApiAspNetCoreExtensionsFullVersion)' != '' " Version="$(OpenApiAspNetCoreExtensionsFullVersion)" />
+		<PackageReference Include="DarkPatterns.OpenApiCodegen.AspNetCore.Extensions" Condition=" '$(OpenApiAspNetCoreExtensionsFullVersion)' == '' and '$(VersionSuffix)' == '' " Version="$(OpenApiAspNetCoreExtensionsVersion)" />
+		<PackageReference Include="DarkPatterns.OpenApiCodegen.AspNetCore.Extensions" Condition=" '$(OpenApiAspNetCoreExtensionsFullVersion)' == '' and '$(VersionSuffix)' != '' " Version="$(OpenApiAspNetCoreExtensionsVersion)-$(VersionSuffix)" />
 	</ItemGroup>
 	<ItemGroup Condition=" '$(UseProjectReferences)' == 'true' ">
 		<ProjectReference Include="$(SolutionRoot)lib\OpenApiCodegen.Json.Extensions\OpenApiCodegen.Json.Extensions.csproj" />
+		<ProjectReference Include="$(SolutionRoot)lib\OpenApiCodegen.AspNetCore.Extensions\OpenApiCodegen.AspNetCore.Extensions.csproj" />
 
 		<ProjectReference
 			Include="$(SolutionRoot)generators\csharp\OpenApiCodegen.CSharp.Analyzers\OpenApiCodegen.CSharp.Roslyn4.8.csproj"

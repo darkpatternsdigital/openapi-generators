@@ -123,6 +123,9 @@ namespace DarkPatterns.OpenApiCodegen.Client.TypeScript
 						from resp in GetResponses()
 						from body in resp.Content?.Values ?? Enumerable.Empty<OpenApiMediaTypeObject>()
 						select body.Schema,
+						from resp in GetResponses()
+						from header in resp.Headers
+						select header.Schema,
 						from p in operation.Parameters
 						select p.Schema,
 						from mediaType in operation.RequestBody?.Content?.Values ?? Enumerable.Empty<OpenApiMediaTypeObject>()
@@ -167,8 +170,8 @@ namespace DarkPatterns.OpenApiCodegen.Client.TypeScript
 				Description: response.Description,
 				Content: (from entry in (from c in content ?? Enumerable.Empty<KeyValuePair<string, OpenApiMediaTypeObject>>()
 										 select (c.Key, c.Value.Schema)).DefaultIfEmpty((Key: "", Schema: null))
-							  // Every response media type is handled (JSON, text, or the raw body), so responses
-							  // aren't filtered by allowedMimeTypes; that option now only limits request bodies.
+						  // Every response media type is handled (JSON, text, or the raw body), so responses
+						  // aren't filtered by allowedMimeTypes; that option now only limits request bodies.
 						  let dataType = inlineSchemas.ToInlineDataType(entry.Schema)
 						  let kind = MediaTypes.Classify(entry.Key)
 						  select new OperationResponseContentOption(
@@ -187,11 +190,14 @@ namespace DarkPatterns.OpenApiCodegen.Client.TypeScript
 						  let required = entry.Required
 						  let dataType = inlineSchemas.ToInlineDataType(entry.Schema) ?? TypeScriptInlineSchemas.AnyObject
 						  let info = entry.Schema?.ResolveSchemaInfo()
+						  let arrayItems = entry.Schema == null ? null : TypeScriptTypeInfo.From(entry.Schema) is { TypeAnnotation.AllowsArray: true, Items: JsonSchema items } ? items : null
 						  select new Templates.OperationResponseHeader(
 							  RawName: entry.Name,
 							  ParamName: TypeScriptNaming.ToParameterName("header " + entry.Name, options.ReservedIdentifiers()),
 							  Description: entry.Description,
 							  DataType: dataType.Text,
+							  ValueType: HeaderValueType(arrayItems ?? entry.Schema),
+							  IsArray: arrayItems != null,
 							  DataTypeNullable: dataType.Nullable,
 							  Required: entry.Required,
 							  Pattern: info?.TryGetAnnotation<PatternKeyword>()?.Pattern,
@@ -209,6 +215,14 @@ namespace DarkPatterns.OpenApiCodegen.Client.TypeScript
 			else
 				argument.Builder.DefaultResponse = result;
 		}
+
+		private static string HeaderValueType(JsonSchema? schema) =>
+			schema == null ? "string" : TypeScriptTypeInfo.From(schema) switch
+			{
+				{ TypeAnnotation.AllowsNumber: true } or { TypeAnnotation.AllowsInteger: true } => "number",
+				{ TypeAnnotation.AllowsBoolean: true } => "boolean",
+				_ => "string",
+			};
 
 		public override void Visit(OpenApiMediaTypeObject mediaType, Argument argument)
 		{

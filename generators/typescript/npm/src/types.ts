@@ -21,11 +21,14 @@ export type StandardResponse<
 	TStatusCode extends number | 'other' = number | 'other',
 	TMimeType extends string = string,
 	TBody = unknown,
+	THeaders extends {} = {},
 > = {
 	statusCode: TStatusCode;
 	mimeType: TMimeType;
 	data: TBody;
 	response: AdapterResponseArgs;
+	/** The headers the response declares, read as their schema types */
+	headers: THeaders;
 };
 
 type Digit = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;

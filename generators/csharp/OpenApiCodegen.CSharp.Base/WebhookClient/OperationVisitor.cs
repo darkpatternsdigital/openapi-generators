@@ -160,6 +160,7 @@ class OperationVisitor(ISchemaRegistry schemaRegistry, CSharpSchemaOptions optio
 					  select new OperationResponseHeader(
 						  RawName: entry.Name,
 						  ParamName: CSharpNaming.ToParameterName("header " + entry.Name, options.ReservedIdentifiers()),
+						  PropertyName: CSharpNaming.ToPropertyName(entry.Name, options.ReservedIdentifiers("object", "ResponseHeaders")),
 						  Description: entry.Description,
 						  DataType: dataType.Text,
 						  DataTypeNullable: dataType.Nullable,

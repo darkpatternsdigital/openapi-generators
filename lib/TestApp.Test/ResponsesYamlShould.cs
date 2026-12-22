@@ -84,7 +84,7 @@ public class ResponsesYamlShould
 	[Fact]
 	public Task Respond_with_response_headers() =>
 		TestSingleRequest<HeadersControllerBase.GetHeadersActionResult>(new(
-			HeadersControllerBase.GetHeadersActionResult.Ok("ok", "10", "req-1"),
+			HeadersControllerBase.GetHeadersActionResult.Ok("ok", 10, "req-1"),
 			client => client.GetAsync("/responses/headers")
 		)
 		{
@@ -99,7 +99,7 @@ public class ResponsesYamlShould
 	[Fact]
 	public Task Omit_optional_response_headers_without_a_value() =>
 		TestSingleRequest<HeadersControllerBase.GetHeadersActionResult>(new(
-			HeadersControllerBase.GetHeadersActionResult.Ok("ok", "10", null!),
+			HeadersControllerBase.GetHeadersActionResult.Ok("ok", 10, null),
 			client => client.GetAsync("/responses/headers")
 		)
 		{
@@ -110,7 +110,7 @@ public class ResponsesYamlShould
 			},
 		});
 
-	[Fact(Skip = "OpenAPI 3.0 gap (Response headers): response header values are always string, even for an integer schema")]
+	[Fact]
 	public void Type_response_headers_by_their_schema()
 	{
 		var ok = typeof(HeadersControllerBase.GetHeadersActionResult).GetMethod(nameof(HeadersControllerBase.GetHeadersActionResult.Ok))!;

@@ -104,7 +104,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Compat.ClientAndServer
             public class OtherStatusCode : LookupRecordReturnType
             {
                 public global::DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Compat.ClientAndServer.LookupRecordOtherResponse Body { get; set; }
-                
             }
             
         }
@@ -182,7 +181,6 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Compat.ClientAndServer
             public class OtherStatusCode : GetPhotoReturnType
             {
                 public global::DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Compat.ClientAndServer.GetPhotoOtherResponse Body { get; set; }
-                
             }
             
         }

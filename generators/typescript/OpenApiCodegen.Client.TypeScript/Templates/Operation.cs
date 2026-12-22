@@ -63,7 +63,13 @@ public record OperationResponses(
 	Dictionary<int, OperationResponse> StatusResponse,
 	// Keyed by the first digit of the status code range, such as 4 for `4XX`
 	Dictionary<int, OperationResponse> RangeResponse
-);
+)
+{
+	public bool HasHeaders =>
+		DefaultResponse?.Headers.Length > 0
+		|| StatusResponse.Values.Any(response => response.Headers.Length > 0)
+		|| RangeResponse.Values.Any(response => response.Headers.Length > 0);
+}
 
 public record OperationResponse(
 	string Description,
@@ -92,6 +98,9 @@ public record OperationResponseHeader(
 	string ParamName,
 	string? Description,
 	string DataType,
+	// How fromHeaderString reads the value: "string", "number" or "boolean"
+	string ValueType,
+	bool IsArray,
 	bool DataTypeNullable,
 	bool Required,
 	string? Pattern,

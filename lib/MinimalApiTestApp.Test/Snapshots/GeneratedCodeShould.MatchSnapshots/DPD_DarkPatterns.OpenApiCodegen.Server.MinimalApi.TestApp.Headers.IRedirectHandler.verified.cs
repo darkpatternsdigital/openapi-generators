@@ -25,9 +25,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
         /// <summary>
         /// Redirection Response
         /// </summary>
-        public static RedirectResult Redirect(string headerLocation) =>
+        public static RedirectResult Redirect(string? headerLocation) =>
             new RedirectResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(302), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                new global::System.Collections.Generic.KeyValuePair<string, string>("Location", headerLocation), });
+                new global::System.Collections.Generic.KeyValuePair<string, string>("Location", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerLocation)!), });
         
 
         /// <summary>Allows for results not specified in the API</summary>

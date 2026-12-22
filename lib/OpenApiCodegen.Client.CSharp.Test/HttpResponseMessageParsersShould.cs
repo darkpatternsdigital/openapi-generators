@@ -318,8 +318,7 @@ public class HttpResponseMessageParsersShould : IClassFixture<TempDirectory>
 		Assert.Equal(500, (int)result.Response.StatusCode);
 	}
 
-	// The property name is illustrative: response headers have no typed accessors yet
-	[Fact(Skip = "OpenAPI 3.0 gap (Response headers): declared response headers are not parsed into typed properties")]
+	[Fact]
 	public async Task ParseTypedResponseHeaders()
 	{
 		var result = await DeserializeResponseMessage("oas-client-responses.yaml", "ParseGetWithHeaders", 200, "GetWithHeadersReturnType.Ok", new { id = "i-1" }, msg =>
@@ -329,8 +328,32 @@ public class HttpResponseMessageParsersShould : IClassFixture<TempDirectory>
 		});
 
 		Assert.NotNull(result);
-		Assert.Equal(10, (int)result.XRateLimit);
-		Assert.Equal("r-1", (string)result.XRequestId.Value);
+		Assert.Equal(10, (int)result.Headers.XRateLimit);
+		Assert.Equal("r-1", (string)result.Headers.XRequestId);
+	}
+
+	[Fact]
+	public async Task ParseTypedWebhookResponseHeaders()
+	{
+		var result = await DeserializeResponseMessage("oas-client-callbacks.yaml", "ParseNotifyEvent", 204, "NotifyEventReturnType.NoContent", msg =>
+		{
+			msg.Headers.Add("X-Delivery-Attempt", "2");
+		}, webhooks: true);
+
+		Assert.NotNull(result);
+		Assert.Equal(2, (int)result.Headers.XDeliveryAttempt);
+	}
+
+	[Fact]
+	public async Task ParseMissingOptionalResponseHeadersAsNull()
+	{
+		var result = await DeserializeResponseMessage("oas-client-responses.yaml", "ParseGetWithHeaders", 200, "GetWithHeadersReturnType.Ok", new { id = "i-1" }, msg =>
+		{
+			msg.Headers.Add("X-Rate-Limit", "10");
+		});
+
+		Assert.NotNull(result);
+		Assert.Null((string?)result.Headers.XRequestId);
 	}
 
 	[Fact]
@@ -482,13 +505,13 @@ public class HttpResponseMessageParsersShould : IClassFixture<TempDirectory>
 		Assert.NotNull(result);
 	}
 
-	private async Task<dynamic> DeserializeResponseMessage(string documentName, string operation, int statusCode, string parsedType, Action<HttpResponseMessage>? additionalMessageSetup = null)
+	private async Task<dynamic> DeserializeResponseMessage(string documentName, string operation, int statusCode, string parsedType, Action<HttpResponseMessage>? additionalMessageSetup = null, bool webhooks = false)
 	{
 		// Not disposed here: results such as HttpContent bodies are read after this returns
 		var responseMessage = new HttpResponseMessage((System.Net.HttpStatusCode)statusCode);
 		additionalMessageSetup?.Invoke(responseMessage);
 
-		var libBytes = DynamicCompilation.GetGeneratedLibrary(documentName);
+		var libBytes = DynamicCompilation.GetGeneratedLibrary(documentName, webhooks: webhooks);
 
 		var fullPath = Path.Combine(workingDirectory, Path.GetRandomFileName());
 		File.WriteAllBytes(fullPath, libBytes);
@@ -498,12 +521,12 @@ public class HttpResponseMessageParsersShould : IClassFixture<TempDirectory>
 			.AddReferences(Microsoft.CodeAnalysis.MetadataReference.CreateFromFile(fullPath))
 			.WithImports(
 				"DPD.Controller",
-				"DPD.Controller.Operations",
+				webhooks ? "DPD.Controller.WebhookOperations" : "DPD.Controller.Operations",
 				"DarkPatterns.OpenApiCodegen.Json.Extensions"
 			);
 
 		return await CSharpScript.EvaluateAsync($@"
-            var parsed = await DPD.Controller.Operations.{operation}(Message);
+            var parsed = await DPD.Controller.{(webhooks ? "WebhookOperations" : "Operations")}.{operation}(Message);
 
             parsed is {parsedType} ? parsed : null
         ", scriptOptions, globals: new ResponseMessageGlobals(responseMessage));

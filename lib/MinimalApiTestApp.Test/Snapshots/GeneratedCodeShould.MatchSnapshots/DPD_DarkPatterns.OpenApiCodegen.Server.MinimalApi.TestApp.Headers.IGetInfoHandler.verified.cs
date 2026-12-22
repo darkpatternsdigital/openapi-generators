@@ -28,26 +28,26 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Headers
         /// Sample Response
         /// </summary>
         public static GetInfoResult Ok(global::System.Collections.Generic.Dictionary<string, string> result,
-            string headerXData) =>
+            string? headerXData) =>
             new GetInfoResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<global::System.Collections.Generic.Dictionary<string, string>>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", headerXData), });
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerXData)!), });
         
         /// <summary>
         /// Sample Response
         /// </summary>
-        public static GetInfoResult NoContent(string headerXData) =>
+        public static GetInfoResult NoContent(string? headerXData) =>
             new GetInfoResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(204), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", headerXData), });
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerXData)!), });
         
         /// <summary>
         /// Another Response
         /// </summary>
         public static GetInfoResult OtherStatusCode(int statusCode,
-            string headerXData,
-            string headerXDiag) =>
+            string? headerXData,
+            string? headerXDiag) =>
             new GetInfoResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(statusCode), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", headerXData),
-                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Diag", headerXDiag), });
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Data", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerXData)!),
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Diag", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerXDiag)!), });
         
 
         /// <summary>Allows for results not specified in the API</summary>

@@ -491,9 +491,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.HttpMethods
             /// <summary>
             /// The item exists
             /// </summary>
-            public static HeadItemActionResult Ok(string headerXItemSize) =>
+            public static HeadItemActionResult Ok(string? headerXItemSize) =>
                 new HeadItemActionResult(200,
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Item-Size", headerXItemSize));
+                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Item-Size", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerXItemSize)!));
             
 
             /// <summary>Allows for action results not specified in the API</summary>
@@ -571,9 +571,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.HttpMethods
             /// <summary>
             /// The allowed methods
             /// </summary>
-            public static OptionsItemActionResult NoContent(string headerAllow) =>
+            public static OptionsItemActionResult NoContent(string? headerAllow) =>
                 new OptionsItemActionResult(204,
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("Allow", headerAllow));
+                    new global::System.Collections.Generic.KeyValuePair<string, string>("Allow", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerAllow)!));
             
 
             /// <summary>Allows for action results not specified in the API</summary>

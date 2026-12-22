@@ -16,8 +16,8 @@ build, so nothing is checked in and the code always matches the document.
 
 ```xml
 <ItemGroup>
-	<PackageReference Include="DarkPatterns.OpenApiCodegen.Json.Extensions" Version="0.22.0" />
-	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.39.0" PrivateAssets="All" />
+	<PackageReference Include="DarkPatterns.OpenApiCodegen.Json.Extensions" Version="0.23.0" />
+	<PackageReference Include="DarkPatterns.OpenApiCodegen.CSharp" Version="0.40.0" PrivateAssets="All" />
 </ItemGroup>
 ```
 
@@ -81,6 +81,10 @@ response, so only documented status codes and bodies can be returned. Use
 validation attributes come from the document, and ASP.NET Core model validation
 applies them.
 
+Response headers the document declares are arguments after the body, typed by
+their schema: `GetItemActionResult.Ok(item, headerXRateLimit: 10, headerXRequestId: null)`.
+Pass null to leave out an optional header.
+
 Register the controllers with the generated method, named after the document's
 title (`Swagger Petstore` here). It takes one type parameter per generated
 controller, so when the document gains a controller, the build fails until you
@@ -112,6 +116,10 @@ switch (result)
 Each operation also has an overload that builds the `HttpRequestMessage` and a
 `Parse…` method for the `HttpResponseMessage`, for when you need to send the
 request yourself.
+
+A response that declares headers has a `Headers` property with one property per
+header, typed by its schema, such as `ok.Headers.XRateLimit`. An optional header
+that the response doesn't include is null.
 
 ### Credentials
 

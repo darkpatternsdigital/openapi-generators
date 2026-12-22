@@ -27,9 +27,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
         /// <summary>
         /// The item exists
         /// </summary>
-        public static HeadItemResult Ok(string headerXItemSize) =>
+        public static HeadItemResult Ok(string? headerXItemSize) =>
             new HeadItemResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(200), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Item-Size", headerXItemSize), });
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Item-Size", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerXItemSize)!), });
         
 
         /// <summary>Allows for results not specified in the API</summary>

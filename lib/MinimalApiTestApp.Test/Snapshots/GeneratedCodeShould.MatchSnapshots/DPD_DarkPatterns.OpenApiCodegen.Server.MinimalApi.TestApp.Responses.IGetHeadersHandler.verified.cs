@@ -26,11 +26,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.Responses
         /// OK
         /// </summary>
         public static GetHeadersResult Ok(string result,
-            string headerXRateLimit,
-            string headerXRequestId) =>
+            int headerXRateLimit,
+            string? headerXRequestId) =>
             new GetHeadersResult(new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<string>(200, "application/json", result), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Rate-Limit", headerXRateLimit),
-                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Request-Id", headerXRequestId), });
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Rate-Limit", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerXRateLimit)!),
+                new global::System.Collections.Generic.KeyValuePair<string, string>("X-Request-Id", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerXRequestId)!), });
         
 
         /// <summary>Allows for results not specified in the API</summary>

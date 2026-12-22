@@ -58,7 +58,7 @@ describe('typescript-fetch OpenAPI 3.0 responses', () => {
 		expect(result.data).toEqual({ message: 'unavailable' });
 	});
 
-	it.skip('parses declared response headers — OpenAPI 3.0 gap (Response headers): declared response headers are not parsed into the response', async () => {
+	it('parses declared response headers', async () => {
 		respondWith('/with-headers', () =>
 			HttpResponse.json(
 				{ id: 'i-1' },
@@ -68,10 +68,21 @@ describe('typescript-fetch OpenAPI 3.0 responses', () => {
 
 		const result = await wrapped.getWithHeaders();
 
-		// The headers property is illustrative: response headers are not parsed yet
-		expect((result as unknown as { headers: unknown }).headers).toEqual({
+		if (result.statusCode !== 200) throw new Error('Unexpected status');
+		expect(result.headers).toEqual({
 			'X-Rate-Limit': 10,
 			'X-Request-Id': 'r-1',
 		});
+	});
+
+	it('leaves out missing optional response headers', async () => {
+		respondWith('/with-headers', () =>
+			HttpResponse.json({ id: 'i-1' }, { headers: { 'X-Rate-Limit': '10' } }),
+		);
+
+		const result = await wrapped.getWithHeaders();
+
+		if (result.statusCode !== 200) throw new Error('Unexpected status');
+		expect(result.headers['X-Request-Id']).toBeUndefined();
 	});
 });

@@ -165,4 +165,8 @@ public record OperationResponseHeader(
 	int? MaxLength,
 	decimal? Minimum,
 	decimal? Maximum
-);
+)
+{
+	// Nullable when optional, so a null value leaves the header out
+	public string ParamDataType => Required || DataTypeNullable ? DataType : DataType + "?";
+}

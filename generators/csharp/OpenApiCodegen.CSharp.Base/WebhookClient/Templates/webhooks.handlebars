@@ -100,7 +100,9 @@ namespace {{PackageName}}
                             Response = response,{{#if IsJson}}{{#if DataType}}
                             Body = await global::System.Text.Json.JsonSerializer.DeserializeAsync<{{{DataType}}}>(await response.Content.ReadAsStreamAsync()), {{/if}}{{/if}}{{#if IsText}}
                             Body = await response.Content.ReadAsStringAsync(), {{/if}}{{#if IsRaw}}
-                            Body = response.Content, {{/if}}
+                            Body = response.Content, {{/if}}{{#if Response.Headers.Length}}
+                            Headers = new {{Operation.Name}}ReturnType.{{ResponseMethodName}}.ResponseHeaders({{#each Response.Headers}}{{#unless @first}},{{/unless}}
+                                global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.FromResponseHeader<{{{PropertyDataType}}}>(response, "{{RawName}}"){{/each}}),{{/if}}
                         };
                     {{/each}}
                     break;
@@ -113,7 +115,9 @@ namespace {{PackageName}}
                             Response = response,{{#if IsJson}}{{#if DataType}}
                             Body = await global::System.Text.Json.JsonSerializer.DeserializeAsync<{{{DataType}}}>(await response.Content.ReadAsStreamAsync()), {{/if}}{{/if}}{{#if IsText}}
                             Body = await response.Content.ReadAsStringAsync(), {{/if}}{{#if IsRaw}}
-                            Body = response.Content, {{/if}}
+                            Body = response.Content, {{/if}}{{#if Response.Headers.Length}}
+                            Headers = new {{Operation.Name}}ReturnType.{{ResponseMethodName}}.ResponseHeaders({{#each Response.Headers}}{{#unless @first}},{{/unless}}
+                                global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.FromResponseHeader<{{{PropertyDataType}}}>(response, "{{RawName}}"){{/each}}),{{/if}}
                         };
                     {{/each}}
                     break;
@@ -125,7 +129,9 @@ namespace {{PackageName}}
                             Response = response,{{#if IsJson}}{{#if DataType}}
                             Body = await global::System.Text.Json.JsonSerializer.DeserializeAsync<{{{DataType}}}>(await response.Content.ReadAsStreamAsync()), {{/if}}{{/if}}{{#if IsText}}
                             Body = await response.Content.ReadAsStringAsync(), {{/if}}{{#if IsRaw}}
-                            Body = response.Content, {{/if}}
+                            Body = response.Content, {{/if}}{{#if ../Responses.DefaultResponse.Headers.Length}}
+                            Headers = new {{Operation.Name}}ReturnType.{{ResponseMethodName}}.ResponseHeaders({{#each ../Responses.DefaultResponse.Headers}}{{#unless @first}},{{/unless}}
+                                global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.FromResponseHeader<{{{PropertyDataType}}}>(response, "{{RawName}}"){{/each}}),{{/if}}
                         }; {{/each}}
                     break;{{/if}}
             }
@@ -153,6 +159,15 @@ namespace {{PackageName}}
             {
                 {{#if DataType}}public {{{DataType}}} Body { get; set; }
                 {{/if}}
+                {{#if Response.Headers.Length}}
+                /// <summary>The headers this response declares</summary>
+                public ResponseHeaders Headers { get; set; }
+
+                /// <summary>The headers this response declares; null when an optional header is missing</summary>{{#each Response.Headers}}{{#if Description}}
+                /// <param name="{{PropertyName}}">{{linewrap Description "
+                /// "}}</param>{{/if}}{{/each}}
+                public record ResponseHeaders({{#each Response.Headers}}{{#unless @first}}, {{/unless}}{{{PropertyDataType}}} {{PropertyName}}{{/each}});
+                {{/if}}
             }
             {{/each}}{{/each}}{{#each Responses.RangeResponse as |Response Range|}}{{#each Content}}
             {{#if Response.Description}}/// <summary>
@@ -163,6 +178,15 @@ namespace {{PackageName}}
             {
                 {{#if DataType}}public {{{DataType}}} Body { get; set; }
                 {{/if}}
+                {{#if Response.Headers.Length}}
+                /// <summary>The headers this response declares</summary>
+                public ResponseHeaders Headers { get; set; }
+
+                /// <summary>The headers this response declares; null when an optional header is missing</summary>{{#each Response.Headers}}{{#if Description}}
+                /// <param name="{{PropertyName}}">{{linewrap Description "
+                /// "}}</param>{{/if}}{{/each}}
+                public record ResponseHeaders({{#each Response.Headers}}{{#unless @first}}, {{/unless}}{{{PropertyDataType}}} {{PropertyName}}{{/each}});
+                {{/if}}
             }
             {{/each}}{{/each}}{{#if Responses.DefaultResponse}}{{#each Responses.DefaultResponse.Content}}
             {{#if Responses.DefaultResponse.Description}}/// <summary>
@@ -172,8 +196,16 @@ namespace {{PackageName}}
             public class {{ResponseMethodName}} : {{../Name}}ReturnType
             {
                 {{#if DataType}}public {{{DataType}}} Body { get; set; }
-                {{/if}}{{!-- {{#each ../Responses.DefaultResponse.Headers}}
-                public string {{ParamName}} { get; }{{/each}} --}}
+                {{/if}}
+                {{#if ../Responses.DefaultResponse.Headers.Length}}
+                /// <summary>The headers this response declares</summary>
+                public ResponseHeaders Headers { get; set; }
+
+                /// <summary>The headers this response declares; null when an optional header is missing</summary>{{#each ../Responses.DefaultResponse.Headers}}{{#if Description}}
+                /// <param name="{{PropertyName}}">{{linewrap Description "
+                /// "}}</param>{{/if}}{{/each}}
+                public record ResponseHeaders({{#each ../Responses.DefaultResponse.Headers}}{{#unless @first}}, {{/unless}}{{{PropertyDataType}}} {{PropertyName}}{{/each}});
+                {{/if}}
             }
             {{/each}}{{/if}}
         }

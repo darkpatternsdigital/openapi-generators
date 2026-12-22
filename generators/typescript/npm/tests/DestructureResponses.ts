@@ -22,4 +22,5 @@ type Destructured = Destructure<StructuredResponses>;
 	mimeType: 'application/json',
 	data: { multiple: {} as any },
 	response: {} as any,
+	headers: {},
 }) satisfies Destructured;

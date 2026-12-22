@@ -59,7 +59,7 @@ public class TypeScriptOperationTransformer(
 			SecurityRequirements = operation.SecurityRequirements == null
 				? [.. document.SecurityRequirements.Select(OperationBuilderVisitor.ToSecurityRequirement)]
 				: result.SecurityRequirements,
-			IncludeSecurity = CredentialsTransformer.IncludesSecurity(document, options),
+			IncludeSecurity = options.ClientSecurity,
 		};
 	}
 

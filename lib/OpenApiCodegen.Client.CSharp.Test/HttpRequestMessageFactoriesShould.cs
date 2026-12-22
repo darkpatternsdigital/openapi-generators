@@ -610,6 +610,25 @@ public class HttpRequestMessageFactoriesShould : IClassFixture<TempDirectory>
 		Assert.DoesNotContain("?", actualMessage.RequestUri?.OriginalString, StringComparison.Ordinal);
 	}
 
+	[Theory]
+	[InlineData("oas-client-security.yaml", "GetWithOAuth2", """[{"oauth2":["read"]}]""")]
+	[InlineData("oas-client-security.yaml", "GetWithEither", """[{"headerKey":[]},{"bearer":[]}]""")]
+	// Operations without security use the document's requirements
+	[InlineData("oas-client-security.yaml", "GetWithDocumentDefault", """[{"bearer":[]}]""")]
+	// security: [] means the operation is public
+	[InlineData("oas-client-security.yaml", "GetPublic", null)]
+	// The document doesn't declare these schemes
+	[InlineData("oas-client-security-requirements.yaml", "ListItems", """[{"user":["items:read"]}]""")]
+	[InlineData("oas-client-security-requirements.yaml", "DeleteItem", """[{"user":["items:{id}:delete"]},{"user":["admin"],"apiKey":[]}]""")]
+	[InlineData("oas-client-security-requirements.yaml", "GetWithOptionalUser", """[{},{"user":[]}]""")]
+	public void DescribeEachOperationsSecurityRequirements(string documentName, string operation, string? expected)
+	{
+		var assembly = System.Reflection.Assembly.Load(DynamicCompilation.GetGeneratedLibrary(documentName));
+		var requirements = assembly.GetType("DPD.Controller.Operations+SecurityRequirements")?.GetProperty(operation)?.GetValue(null);
+
+		Assert.Equal(expected, requirements == null ? null : System.Text.Json.JsonSerializer.Serialize(requirements));
+	}
+
 	[Fact]
 	public async Task OmitCredentialsWhenClientSecurityIsOff()
 	{
@@ -617,6 +636,7 @@ public class HttpRequestMessageFactoriesShould : IClassFixture<TempDirectory>
 		var assembly = System.Reflection.Assembly.Load(libBytes);
 
 		Assert.Null(assembly.GetType("DPD.Controller.ClientSecurityCredentials"));
+		Assert.Null(assembly.GetType("DPD.Controller.Operations+SecurityRequirements"));
 
 		var actualMessage = await GetRequestMessage("oas-client-security.yaml", "GetWithBearer()", options => options.ClientSecurity = false);
 		Assert.Empty(actualMessage.Options);

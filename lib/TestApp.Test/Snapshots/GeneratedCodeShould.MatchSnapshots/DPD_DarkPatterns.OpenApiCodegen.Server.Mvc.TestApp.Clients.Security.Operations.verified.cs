@@ -30,10 +30,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
 
 
 #if NET5_0_OR_GREATER
-            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, new string[][]
-            {
-                new string[] { "headerKey" },
-            });
+            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, SecurityRequirements.GetWithHeaderKey);
 #endif
             return requestMessage;
         }
@@ -93,10 +90,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
 
 
 #if NET5_0_OR_GREATER
-            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, new string[][]
-            {
-                new string[] { "queryKey" },
-            });
+            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, SecurityRequirements.GetWithQueryKey);
 #endif
             return requestMessage;
         }
@@ -156,10 +150,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
 
 
 #if NET5_0_OR_GREATER
-            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, new string[][]
-            {
-                new string[] { "cookieKey" },
-            });
+            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, SecurityRequirements.GetWithCookieKey);
 #endif
             return requestMessage;
         }
@@ -219,10 +210,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
 
 
 #if NET5_0_OR_GREATER
-            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, new string[][]
-            {
-                new string[] { "basic" },
-            });
+            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, SecurityRequirements.GetWithBasic);
 #endif
             return requestMessage;
         }
@@ -282,10 +270,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
 
 
 #if NET5_0_OR_GREATER
-            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, new string[][]
-            {
-                new string[] { "bearer" },
-            });
+            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, SecurityRequirements.GetWithBearer);
 #endif
             return requestMessage;
         }
@@ -345,10 +330,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
 
 
 #if NET5_0_OR_GREATER
-            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, new string[][]
-            {
-                new string[] { "oauth2" },
-            });
+            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, SecurityRequirements.GetWithOAuth2);
 #endif
             return requestMessage;
         }
@@ -408,10 +390,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
 
 
 #if NET5_0_OR_GREATER
-            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, new string[][]
-            {
-                new string[] { "openId" },
-            });
+            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, SecurityRequirements.GetWithOpenIdConnect);
 #endif
             return requestMessage;
         }
@@ -471,11 +450,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
 
 
 #if NET5_0_OR_GREATER
-            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, new string[][]
-            {
-                new string[] { "headerKey" },
-                new string[] { "bearer" },
-            });
+            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, SecurityRequirements.GetWithEither);
 #endif
             return requestMessage;
         }
@@ -535,10 +510,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
 
 
 #if NET5_0_OR_GREATER
-            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, new string[][]
-            {
-                new string[] { "bearer" },
-            });
+            requestMessage.Options.Set(ClientSecurityCredentials.SecurityRequirementsKey, SecurityRequirements.GetWithDocumentDefault);
 #endif
             return requestMessage;
         }
@@ -637,6 +609,100 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
             {
                             }
             
+        }
+
+        /// <summary>
+        /// Each operation's alternative OpenAPI security requirements. A request needs every scheme of any one
+        /// alternative, with that scheme's scopes; an empty alternative allows anonymous requests.
+        /// </summary>
+        public static class SecurityRequirements
+        {
+
+            /// <summary>The security requirements of the GetWithHeaderKey operation</summary>
+            public static global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>> GetWithHeaderKey { get; } = new global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>[]
+            {
+                new global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>
+                {
+                    ["headerKey"] = global::System.Array.Empty<string>(),
+                },
+            };
+
+            /// <summary>The security requirements of the GetWithQueryKey operation</summary>
+            public static global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>> GetWithQueryKey { get; } = new global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>[]
+            {
+                new global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>
+                {
+                    ["queryKey"] = global::System.Array.Empty<string>(),
+                },
+            };
+
+            /// <summary>The security requirements of the GetWithCookieKey operation</summary>
+            public static global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>> GetWithCookieKey { get; } = new global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>[]
+            {
+                new global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>
+                {
+                    ["cookieKey"] = global::System.Array.Empty<string>(),
+                },
+            };
+
+            /// <summary>The security requirements of the GetWithBasic operation</summary>
+            public static global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>> GetWithBasic { get; } = new global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>[]
+            {
+                new global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>
+                {
+                    ["basic"] = global::System.Array.Empty<string>(),
+                },
+            };
+
+            /// <summary>The security requirements of the GetWithBearer operation</summary>
+            public static global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>> GetWithBearer { get; } = new global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>[]
+            {
+                new global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>
+                {
+                    ["bearer"] = global::System.Array.Empty<string>(),
+                },
+            };
+
+            /// <summary>The security requirements of the GetWithOAuth2 operation</summary>
+            public static global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>> GetWithOAuth2 { get; } = new global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>[]
+            {
+                new global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>
+                {
+                    ["oauth2"] = new string[] { "read" },
+                },
+            };
+
+            /// <summary>The security requirements of the GetWithOpenIdConnect operation</summary>
+            public static global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>> GetWithOpenIdConnect { get; } = new global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>[]
+            {
+                new global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>
+                {
+                    ["openId"] = global::System.Array.Empty<string>(),
+                },
+            };
+
+            /// <summary>The security requirements of the GetWithEither operation</summary>
+            public static global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>> GetWithEither { get; } = new global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>[]
+            {
+                new global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>
+                {
+                    ["headerKey"] = global::System.Array.Empty<string>(),
+                },
+                new global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>
+                {
+                    ["bearer"] = global::System.Array.Empty<string>(),
+                },
+            };
+
+            /// <summary>The security requirements of the GetWithDocumentDefault operation</summary>
+            public static global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>> GetWithDocumentDefault { get; } = new global::System.Collections.Generic.IReadOnlyDictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>[]
+            {
+                new global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IReadOnlyList<string>>
+                {
+                    ["bearer"] = global::System.Array.Empty<string>(),
+                },
+            };
+
         }
     }
 }

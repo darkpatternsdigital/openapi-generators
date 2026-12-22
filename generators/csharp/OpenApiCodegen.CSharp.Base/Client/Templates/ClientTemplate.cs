@@ -11,6 +11,7 @@ public record FullTemplate(
 	string ClassName,
 	// Null when the document has no security schemes or the clientSecurity option is off
 	string? CredentialsClassName,
+	bool IncludeSecurityRequirements,
 
 	Operation[] Operations
 );

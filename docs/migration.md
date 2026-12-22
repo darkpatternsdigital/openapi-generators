@@ -6,6 +6,25 @@ every section between your version and the new one.
 
 Releases before C# 0.25.4 and TypeScript 0.13.0 aren't covered.
 
+## C# 0.39.0, TypeScript 0.19.0
+
+**Clients describe each operation's security requirements, with scopes.** See
+Security requirements in the [C#](getting-started/csharp.md#security-requirements)
+and [TypeScript](getting-started/typescript.md#security-requirements)
+getting-started guides. Requirements are now generated even when the document
+doesn't declare the schemes they name.
+
+- TypeScript: each operation's `security` changes from lists of scheme names
+  (`[['user']]`) to the document's shape (`[{ user: ['items:read'] }]`). Code
+  that read it takes the scheme names with `Object.keys`. `withCredentials` and
+  `withSecurityCredentials` work as before.
+- C#: the operations class gains a nested `SecurityRequirements` class. Unless
+  `clientSecurity` is `false`, an operation named `SecurityRequirements` is
+  renamed to avoid it.
+- The TypeScript adapters (fetch 0.15.0, RxJS 0.14.0, MSW 0.14.0) require
+  `@darkpatternsdigital/openapi-codegen-typescript` 0.19.0, so upgrade them
+  together.
+
 ## C# 0.38.0, TypeScript 0.18.0
 
 **Clients can send credentials for `securitySchemes`.** For a document with

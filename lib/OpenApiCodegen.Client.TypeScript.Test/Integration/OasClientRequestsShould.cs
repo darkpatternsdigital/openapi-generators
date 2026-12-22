@@ -311,6 +311,28 @@ public class OasClientRequestsShould
 	}
 
 	[Theory]
+	[InlineData("oas-client-security.yaml", "getWithOAuth2", """[{"oauth2":["read"]}]""")]
+	[InlineData("oas-client-security.yaml", "getWithEither", """[{"headerKey":[]},{"bearer":[]}]""")]
+	// Operations without security use the document's requirements
+	[InlineData("oas-client-security.yaml", "getWithDocumentDefault", """[{"bearer":[]}]""")]
+	// security: [] means the operation is public
+	[InlineData("oas-client-security.yaml", "getPublic", "null")]
+	// The document doesn't declare these schemes
+	[InlineData("oas-client-security-requirements.yaml", "listItems", """[{"user":["items:read"]}]""")]
+	[InlineData("oas-client-security-requirements.yaml", "deleteItem", """[{"user":["items:{id}:delete"]},{"user":["admin"],"apiKey":[]}]""")]
+	[InlineData("oas-client-security-requirements.yaml", "getWithOptionalUser", """[{},{"user":[]}]""")]
+	public async Task Describe_each_operations_security_requirements(string documentName, string operation, string expected)
+	{
+		var result = await commonDirectory.TsNode($@"
+			import {{ conversion }} from './{documentName}/operations/{operation}';
+			console.log(JSON.stringify(conversion.security ?? null));
+		");
+
+		Assert.Equal(0, result.ExitCode);
+		CompareJson(JsonNode.Parse(result.Output), JsonNode.Parse(expected));
+	}
+
+	[Theory]
 	// Credentials for a scheme the operation doesn't use
 	[InlineData("getWithBearer", "headerKey")]
 	// security: [] means the operation is public

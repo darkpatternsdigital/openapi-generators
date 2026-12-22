@@ -22,7 +22,7 @@ Releases before C# 0.25.4 and TypeScript 0.13.0 aren't covered.
 - TypeScript: `StandardResponse` gains a `headers` property and a fourth type
   parameter for its type. Code that builds a response object itself, such as a
   hand-written mock typed with an operation's `Responses`, needs to add
-  `headers`.
+  `headers` for responses that declare headers.
 - The TypeScript adapters (fetch 0.16.0, RxJS 0.15.0, MSW 0.15.0) require
   `@darkpatternsdigital/openapi-codegen-typescript` 0.20.0, so upgrade them
   together.

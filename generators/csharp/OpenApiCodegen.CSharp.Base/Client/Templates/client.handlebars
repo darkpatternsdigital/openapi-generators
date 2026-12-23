@@ -170,7 +170,8 @@ namespace {{PackageName}}
             /// </summary>{{/if}}
             public class {{ResponseMethodName}} : {{../../Name}}ReturnType
             {
-                {{#if DataType}}public {{{DataType}}} Body { get; set; }
+                {{#if DataType}}
+                public {{{DataType}}} Body { get; set; }
                 {{/if}}
                 {{#if Response.Headers.Length}}
                 /// <summary>The headers this response declares</summary>
@@ -189,7 +190,8 @@ namespace {{PackageName}}
             /// </summary>{{/if}}
             public class {{ResponseMethodName}} : {{../../Name}}ReturnType
             {
-                {{#if DataType}}public {{{DataType}}} Body { get; set; }
+                {{#if DataType}}
+                public {{{DataType}}} Body { get; set; }
                 {{/if}}
                 {{#if Response.Headers.Length}}
                 /// <summary>The headers this response declares</summary>
@@ -208,7 +210,8 @@ namespace {{PackageName}}
             /// </summary>{{/if}}
             public class {{ResponseMethodName}} : {{../Name}}ReturnType
             {
-                {{#if DataType}}public {{{DataType}}} Body { get; set; }
+                {{#if DataType}}
+                public {{{DataType}}} Body { get; set; }
                 {{/if}}
                 {{#if ../Responses.DefaultResponse.Headers.Length}}
                 /// <summary>The headers this response declares</summary>

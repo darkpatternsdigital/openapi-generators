@@ -104,7 +104,7 @@ global::DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.ParameterFormats.Size xSi
             /// </summary>
             public class NoContent : GetFormatsReturnType
             {
-                            }
+            }
             
         }
 
@@ -198,7 +198,7 @@ global::DarkPatterns.OpenApiCodegen.Json.Extensions.IOptional<string?>? note,
             /// </summary>
             public class NoContent : PostFormatsReturnType
             {
-                            }
+            }
             
         }
     }

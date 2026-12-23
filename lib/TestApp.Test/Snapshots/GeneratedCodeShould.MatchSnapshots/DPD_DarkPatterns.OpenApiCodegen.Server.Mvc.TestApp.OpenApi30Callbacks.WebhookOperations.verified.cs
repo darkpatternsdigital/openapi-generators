@@ -106,7 +106,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.OpenApi30Callbacks
             /// </summary>
             public class Accepted : PostOnDataReturnType
             {
-                            }
+            }
             
             /// <summary>
             /// Your server should return this HTTP status code if no longer interested
@@ -115,7 +115,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.OpenApi30Callbacks
             /// </summary>
             public class NoContent : PostOnDataReturnType
             {
-                            }
+            }
             
         }
     }

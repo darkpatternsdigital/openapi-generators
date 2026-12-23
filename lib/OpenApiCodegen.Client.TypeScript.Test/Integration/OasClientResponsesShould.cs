@@ -49,8 +49,7 @@ public class OasClientResponsesShould
 		AssertResponseOtherStatusCode(result, body);
 	}
 
-	// The headers property is illustrative: response headers are not parsed yet
-	[Fact(Skip = "OpenAPI 3.0 gap (Response headers): declared response headers are not parsed into the response")]
+	[Fact]
 	public async Task Parse_typed_response_headers()
 	{
 		var result = await commonDirectory.TsNode(@"

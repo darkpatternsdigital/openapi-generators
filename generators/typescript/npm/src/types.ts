@@ -21,12 +21,19 @@ export type StandardResponse<
 	TStatusCode extends number | 'other' = number | 'other',
 	TMimeType extends string = string,
 	TBody = unknown,
+	THeaders extends {} = {},
 > = {
 	statusCode: TStatusCode;
 	mimeType: TMimeType;
 	data: TBody;
 	response: AdapterResponseArgs;
-};
+} & (keyof THeaders extends never
+	? // Optional, so response objects built by hand for responses without headers don't need it
+		{ headers?: THeaders }
+	: {
+			/** The headers the response declares, read as their schema types */
+			headers: THeaders;
+		});
 
 type Digit = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 /** Every status code in a range, such as 400 through 499 for `StatusCodeRange<4>` (the `4XX` range) */

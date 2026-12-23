@@ -82,9 +82,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Headers
             /// <summary>
             /// Redirection Response
             /// </summary>
-            public static _RedirectActionResult Redirect(string headerLocation) =>
+            public static _RedirectActionResult Redirect(string? headerLocation) =>
                 new _RedirectActionResult(302,
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("Location", headerLocation));
+                    new global::System.Collections.Generic.KeyValuePair<string, string>("Location", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerLocation)!));
             
 
             /// <summary>Allows for action results not specified in the API</summary>

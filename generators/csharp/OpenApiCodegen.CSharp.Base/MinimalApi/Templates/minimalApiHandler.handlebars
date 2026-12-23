@@ -35,9 +35,9 @@ namespace {{PackageName}}
         /// </summary>{{/if}}
         public static {{../../Name}}Result {{ResponseMethodName}}({{#if DataType}}{{{DataType}}} result{{#if ../Headers.Length}},
             {{/if}}{{/if}}{{#each ../Headers}}{{#unless @first}},
-            {{/unless}}string {{ParamName}}{{/each}}) =>
+            {{/unless}}{{{ParamDataType}}} {{ParamName}}{{/each}}) =>
             new {{../../Name}}Result({{#if DataType}}new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<{{{DataType}}}>({{Code}}, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode({{Code}}){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Headers}}
-                new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", {{ParamName}}),{{/each}} });
+                new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString({{ParamName}})!),{{/each}} });
         {{/each}}{{/each}}{{#each Responses.RangeResponse as |Response Range|}}{{#each Content}}
         {{#if Response.Description}}/// <summary>
         /// {{linewrap Response.Description "
@@ -45,12 +45,12 @@ namespace {{PackageName}}
         /// </summary>{{/if}}
         /// <param name="statusCode">A status code from {{Range}}00 to {{Range}}99</param>
         public static {{../../Name}}Result {{ResponseMethodName}}(int statusCode{{#if DataType}}, {{{DataType}}} result{{/if}}{{#each ../Headers}},
-            string {{ParamName}}{{/each}})
+            {{{ParamDataType}}} {{ParamName}}{{/each}})
         {
             if (statusCode / 100 != {{Range}})
                 throw new global::System.ArgumentOutOfRangeException(nameof(statusCode));
             return new {{../../Name}}Result({{#if DataType}}new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<{{{DataType}}}>(statusCode, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode(statusCode){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Headers}}
-                new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", {{ParamName}}),{{/each}} });
+                new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString({{ParamName}})!),{{/each}} });
         }
         {{/each}}{{/each}}{{#if Responses.DefaultResponse}}{{#each Responses.DefaultResponse.Content}}
         {{#if ../Responses.DefaultResponse.Description}}/// <summary>
@@ -58,9 +58,9 @@ namespace {{PackageName}}
         /// "}}
         /// </summary>{{/if}}
         public static {{../Name}}Result {{ResponseMethodName}}(int statusCode{{#if DataType}}, {{{DataType}}} result{{/if}}{{#each ../Responses.DefaultResponse.Headers}},
-            string {{ParamName}}{{/each}}) =>
+            {{{ParamDataType}}} {{ParamName}}{{/each}}) =>
             new {{../Name}}Result({{#if DataType}}new global::DarkPatterns.OpenApiCodegen.AspNetCore.Extensions.MinimalApi.BodyResult<{{{DataType}}}>(statusCode, "{{MediaType}}", result){{else}}global::Microsoft.AspNetCore.Http.Results.StatusCode(statusCode){{/if}}, new global::System.Collections.Generic.KeyValuePair<string, string>[] { {{#each ../Responses.DefaultResponse.Headers}}
-                new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", {{ParamName}}),{{/each}} });
+                new global::System.Collections.Generic.KeyValuePair<string, string>("{{RawName}}", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString({{ParamName}})!),{{/each}} });
         {{/each}}{{/if}}
 
         /// <summary>Allows for results not specified in the API</summary>

@@ -76,7 +76,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Compat.DuplicateItem
             /// </summary>
             public class NoContent : TestPathReturnType
             {
-                            }
+            }
             
         }
     }

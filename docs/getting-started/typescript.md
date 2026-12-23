@@ -75,6 +75,10 @@ if (response.statusCode === 200) {
 }
 ```
 
+Each response also has `headers`, with the headers that response declares typed
+by their schema, such as `response.headers['X-Rate-Limit']`. An optional header
+that the response doesn't include is `undefined`.
+
 ### RxJS
 
 ```sh

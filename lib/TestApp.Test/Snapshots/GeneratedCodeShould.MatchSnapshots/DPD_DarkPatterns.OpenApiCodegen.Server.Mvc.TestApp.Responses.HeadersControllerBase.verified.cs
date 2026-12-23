@@ -83,11 +83,11 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Responses
             /// OK
             /// </summary>
             public static GetHeadersActionResult Ok(string result,
-                string headerXRateLimit,
-                string headerXRequestId) =>
+                int headerXRateLimit,
+                string? headerXRequestId) =>
                 new GetHeadersActionResult(200, "application/json", typeof(string), result,
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Rate-Limit", headerXRateLimit),
-                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Request-Id", headerXRequestId));
+                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Rate-Limit", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerXRateLimit)!),
+                    new global::System.Collections.Generic.KeyValuePair<string, string>("X-Request-Id", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerXRequestId)!));
             
 
             /// <summary>Allows for action results not specified in the API</summary>

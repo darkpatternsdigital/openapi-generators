@@ -70,7 +70,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
             /// </summary>
             public class NoContent : GetWithHeaderKeyReturnType
             {
-                            }
+            }
             
         }
 
@@ -130,7 +130,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
             /// </summary>
             public class NoContent : GetWithQueryKeyReturnType
             {
-                            }
+            }
             
         }
 
@@ -190,7 +190,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
             /// </summary>
             public class NoContent : GetWithCookieKeyReturnType
             {
-                            }
+            }
             
         }
 
@@ -250,7 +250,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
             /// </summary>
             public class NoContent : GetWithBasicReturnType
             {
-                            }
+            }
             
         }
 
@@ -310,7 +310,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
             /// </summary>
             public class NoContent : GetWithBearerReturnType
             {
-                            }
+            }
             
         }
 
@@ -370,7 +370,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
             /// </summary>
             public class NoContent : GetWithOAuth2ReturnType
             {
-                            }
+            }
             
         }
 
@@ -430,7 +430,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
             /// </summary>
             public class NoContent : GetWithOpenIdConnectReturnType
             {
-                            }
+            }
             
         }
 
@@ -490,7 +490,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
             /// </summary>
             public class NoContent : GetWithEitherReturnType
             {
-                            }
+            }
             
         }
 
@@ -550,7 +550,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
             /// </summary>
             public class NoContent : GetWithDocumentDefaultReturnType
             {
-                            }
+            }
             
         }
 
@@ -607,7 +607,7 @@ namespace DarkPatterns.OpenApiCodegen.Server.Mvc.TestApp.Clients.Security
             /// </summary>
             public class NoContent : GetPublicReturnType
             {
-                            }
+            }
             
         }
 

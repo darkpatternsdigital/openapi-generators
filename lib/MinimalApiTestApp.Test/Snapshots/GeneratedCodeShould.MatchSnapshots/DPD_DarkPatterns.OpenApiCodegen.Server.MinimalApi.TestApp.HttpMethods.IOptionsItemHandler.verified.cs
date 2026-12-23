@@ -27,9 +27,9 @@ namespace DarkPatterns.OpenApiCodegen.Server.MinimalApi.TestApp.HttpMethods
         /// <summary>
         /// The allowed methods
         /// </summary>
-        public static OptionsItemResult NoContent(string headerAllow) =>
+        public static OptionsItemResult NoContent(string? headerAllow) =>
             new OptionsItemResult(global::Microsoft.AspNetCore.Http.Results.StatusCode(204), new global::System.Collections.Generic.KeyValuePair<string, string>[] { 
-                new global::System.Collections.Generic.KeyValuePair<string, string>("Allow", headerAllow), });
+                new global::System.Collections.Generic.KeyValuePair<string, string>("Allow", global::DarkPatterns.OpenApiCodegen.Json.Extensions.ParameterFormatting.ToParameterString(headerAllow)!), });
         
 
         /// <summary>Allows for results not specified in the API</summary>

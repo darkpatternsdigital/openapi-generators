@@ -6,6 +6,27 @@ every section between your version and the new one.
 
 Releases before C# 0.25.4 and TypeScript 0.13.0 aren't covered.
 
+## C# 0.40.0, TypeScript 0.20.0
+
+**Response headers are typed by their schema.**
+
+- MVC and Minimal API: response factories take each header as its schema's type
+  instead of `string`, such as `Ok(item, 10, null)` for an integer
+  `X-Rate-Limit`. Optional headers take a nullable type; pass null to leave one
+  out, as before.
+- C# clients and webhook clients: a response that declares headers gains a
+  `Headers` property, such as `ok.Headers.XRateLimit`, with a nested
+  `ResponseHeaders` record.
+- Generated C# needs `DarkPatterns.OpenApiCodegen.Json.Extensions` 0.23.0;
+  older references get warning `DPDAPI002`.
+- TypeScript: `StandardResponse` gains a `headers` property and a fourth type
+  parameter for its type. Code that builds a response object itself, such as a
+  hand-written mock typed with an operation's `Responses`, needs to add
+  `headers` for responses that declare headers.
+- The TypeScript adapters (fetch 0.16.0, RxJS 0.15.0, MSW 0.15.0) require
+  `@darkpatternsdigital/openapi-codegen-typescript` 0.20.0, so upgrade them
+  together.
+
 ## C# 0.39.0, TypeScript 0.19.0
 
 **Clients describe each operation's security requirements, with scopes.** See

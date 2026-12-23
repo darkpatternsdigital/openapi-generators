@@ -6,6 +6,9 @@ import { encodeURI, throwIfNullOrUndefined, toMediaType, toParameterString } fro
 {{#if Responses.RangeResponse}}
 import type { StatusCodeRange } from '@darkpatternsdigital/openapi-codegen-typescript';
 {{/if}}
+{{#if Responses.HasHeaders}}
+import { fromHeaderString } from '@darkpatternsdigital/openapi-codegen-typescript';
+{{/if}}
 {{#each Imports}}
 import {
 {{#each Members}}
@@ -69,11 +72,11 @@ export type StructuredResponses = {
     {{/each}}
 };
 export type Responses = {{#if Responses.DefaultResponse}}{{#each Responses.DefaultResponse.Content}}
-    | StandardResponse<'other', '{{MediaType}}', {{#if DataType}}{{{DataType}}}{{else}}undefined{{/if}}>{{/each}}{{/if}}{{!--
+    | StandardResponse<'other', '{{MediaType}}', {{#if DataType}}{{{DataType}}}{{else}}undefined{{/if}}{{#if ../Responses.DefaultResponse.Headers.length}}, { {{#each ../Responses.DefaultResponse.Headers}}{{{stringLiteral RawName}}}{{#unless Required}}?{{/unless}}: {{{DataType}}}; {{/each~}} }{{/if}}>{{/each}}{{/if}}{{!--
     --}}{{#each Responses.StatusResponse as |Response StatusCode|}}{{#each Response.Content}}
-    | StandardResponse<{{StatusCode}}, '{{MediaType}}', {{#if DataType}}{{{DataType}}}{{else}}undefined{{/if}}>{{/each}}{{/each}}{{!--
+    | StandardResponse<{{StatusCode}}, '{{MediaType}}', {{#if DataType}}{{{DataType}}}{{else}}undefined{{/if}}{{#if Response.Headers.length}}, { {{#each Response.Headers}}{{{stringLiteral RawName}}}{{#unless Required}}?{{/unless}}: {{{DataType}}}; {{/each~}} }{{/if}}>{{/each}}{{/each}}{{!--
     --}}{{#each Responses.RangeResponse as |Response Range|}}{{#each Response.Content}}
-    | StandardResponse<Exclude<StatusCodeRange<{{Range}}>, keyof StructuredResponses>, '{{MediaType}}', {{#if DataType}}{{{DataType}}}{{else}}undefined{{/if}}>{{/each}}{{/each}};
+    | StandardResponse<Exclude<StatusCodeRange<{{Range}}>, keyof StructuredResponses>, '{{MediaType}}', {{#if DataType}}{{{DataType}}}{{else}}undefined{{/if}}{{#if Response.Headers.length}}, { {{#each Response.Headers}}{{{stringLiteral RawName}}}{{#unless Required}}?{{/unless}}: {{{DataType}}}; {{/each~}} }{{/if}}>{{/each}}{{/each}};
 
 export const method = '{{HttpMethod}}';
 export const rawUrl = '{{{Path}}}';
@@ -197,9 +200,44 @@ export function constructResponse(res: AdapterResponseArgs) {
         mimeType: toMediaType(res.getResponseHeader("Content-Type")),
         data: res.response,
         response: res,
-        {{!-- TODO - we need response headers in this, etc. --}}
+        headers: {{#if Responses.HasHeaders}}constructResponseHeaders(res){{else}}{}{{/if}},
     }) as Responses;
 }
+{{#if Responses.HasHeaders}}
+
+{{!-- A status code's own response wins over its range, and its range over the default, as in statusCode above --}}
+function constructResponseHeaders(res: AdapterResponseArgs) {
+    {{#if Responses.StatusResponse}}
+    switch (res.status) {
+        {{#each Responses.StatusResponse as |Response StatusCode|}}
+        case {{StatusCode}}:
+            return {
+                {{#each Response.Headers}}
+                {{{stringLiteral RawName}}}: fromHeaderString(res.getResponseHeader({{{stringLiteral RawName}}}), '{{ValueType}}'{{#if IsArray}}, true{{/if}}),
+                {{/each}}
+            };
+        {{/each}}
+    }
+    {{/if}}
+    {{#if Responses.RangeResponse}}
+    switch (Math.floor(res.status / 100)) {
+        {{#each Responses.RangeResponse as |Response Range|}}
+        case {{Range}}:
+            return {
+                {{#each Response.Headers}}
+                {{{stringLiteral RawName}}}: fromHeaderString(res.getResponseHeader({{{stringLiteral RawName}}}), '{{ValueType}}'{{#if IsArray}}, true{{/if}}),
+                {{/each}}
+            };
+        {{/each}}
+    }
+    {{/if}}
+    return {
+        {{#each Responses.DefaultResponse.Headers}}
+        {{{stringLiteral RawName}}}: fromHeaderString(res.getResponseHeader({{{stringLiteral RawName}}}), '{{ValueType}}'{{#if IsArray}}, true{{/if}}),
+        {{/each}}
+    };
+}
+{{/if}}
 
 export const conversion: RequestConversion<typeof method, UrlParams, RequestParams, {{#if RequestBodies.length}}RequestBodies{{else}}{}{{/if}}, Responses, typeof callType> = {
     name: '{{{Name}}}',

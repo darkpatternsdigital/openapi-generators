@@ -117,6 +117,7 @@ public record OperationSecuritySchemeRequirement(
 public record OperationResponseHeader(
 	string? RawName,
 	string ParamName,
+	string PropertyName,
 	string? Description,
 	string DataType,
 	bool DataTypeNullable,
@@ -126,4 +127,8 @@ public record OperationResponseHeader(
 	int? MaxLength,
 	decimal? Minimum,
 	decimal? Maximum
-);
+)
+{
+	// Nullable when optional, so a missing header reads as null
+	public string PropertyDataType => Required || DataTypeNullable ? DataType : DataType + "?";
+}
